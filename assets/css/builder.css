@@ -465,3 +465,26 @@ input[type=range]:focus-visible{outline:2px solid var(--accent);outline-offset:2
 .m-ch>em{font-style:normal;font-size:13px;text-align:right;color:var(--b-gain)}
 .m-ch>em.ab{color:var(--b-loss)}
 .m-ch>strong{text-align:right;font-variant-numeric:tabular-nums}
+
+/* VirtualCam (ab 0.3.3): 480 x (32 + 270) wie VirtualCam.qml - KERS mit rotem Punkt,
+   F1 TV mit Akzentstreifen und mittiger Unterschrift, Schilder wie Tower-Zeilen. */
+.m-vc{width:480px}
+.m-vc-kopf{position:relative;display:flex;align-items:center;gap:8px;height:32px;padding:0 12px;
+  background:linear-gradient(180deg,var(--b-hb1),var(--b-hb2))}
+.m-vc-kopf i{width:8px;height:8px;border-radius:50%;background:#ff3b30;flex:0 0 auto}
+.m-vc-kopf span{flex:1;font:700 16px/1 var(--b-display);letter-spacing:.5px;text-transform:uppercase;color:var(--b-text);padding-top:2px}
+.m-vc-kopf em{font:600 11px/1 var(--b-sans);font-style:normal;letter-spacing:1px;text-transform:uppercase;color:var(--b-muted)}
+.stil-f1tv .m-vc-kopf{height:30px;background:var(--b-lapbar)}
+.stil-f1tv .m-vc-kopf::before{content:"";position:absolute;left:0;top:0;bottom:0;width:var(--b-aw);background:var(--b-accent)}
+.stil-f1tv .m-vc-kopf i{display:none}
+.stil-f1tv .m-vc-kopf span{text-align:center;font-size:15px;letter-spacing:1px;padding-top:0}
+.stil-f1tv .m-vc-kopf em{font-size:10px;letter-spacing:1.2px}
+.m-vc-bild{position:relative;height:270px;margin:0 1px 1px;overflow:hidden}
+.m-vc-bild svg{display:block;width:100%;height:100%}
+.m-vc-schild{position:absolute;display:flex;align-items:center;height:18px;transform:translate(-50%,-100%);border-radius:3px;overflow:hidden;
+  background:rgba(16,18,24,.9);font:600 11px/1 var(--b-sans);color:var(--b-text);white-space:nowrap;padding-right:7px}
+.m-vc-schild i{align-self:stretch;width:3px;margin-right:5px;background:var(--tc)}
+.m-vc-schild b{align-self:stretch;display:grid;place-items:center;width:20px;background:var(--b-pos);font-weight:600}
+.m-vc-schild b.p1{background:var(--b-p1)}
+.stil-f1tv .m-vc-schild{border-radius:2px;font-weight:700}
+.stil-f1tv .m-vc-schild i{width:2px;margin-right:6px}

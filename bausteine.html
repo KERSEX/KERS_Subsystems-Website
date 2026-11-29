@@ -25,10 +25,11 @@
 <meta property="og:image" content="https://kersex.github.io/KERS_Subsystems-Website/assets/img/vorschau-de.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="KERS Subsystems — Live-Telemetrie-Overlay für F1 26, daneben der Timing Tower und zwei Battle-Boxen">
+<meta property="og:image:alt" content="KERS Subsystems — Live-Telemetrie-Overlay für F1 26 mit Timing Tower und VirtualCam">
 <meta name="twitter:card" content="summary_large_image">
 
-<link rel="stylesheet" href="assets/css/site.css?v=25">
+<link rel="preload" href="assets/fonts/Teko.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css?v=26">
 <script>
 // Vor dem ersten Anstrich: .js schaltet die Einblend-Animationen frei, und wer
 // die Seite in der falschen Sprache aufruft, wird gleich hier umgeleitet - so
@@ -66,19 +67,36 @@ document.documentElement.className += " js";
       <span></span><span></span><span></span>
     </button>
 
-    <nav class="menu" id="menu">
-      <a href="besonders.html">Besonders</a>
-      <a href="bausteine.html" aria-current="page">Bausteine</a>
-      <a href="layout.html">Layout</a>
-      <a class="menu-builder" href="builder.html">Builder</a>
+    <nav class="menu" id="menu" aria-label="Hauptmenü">
+      <div class="gruppe" data-aktiv>
+        <button class="gruppe-knopf" type="button" aria-expanded="false" aria-controls="g-overlay">Overlay
+          <svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+        <div class="gruppe-panel" id="g-overlay">
+          <a href="virtualcam.html"><b>VirtualCam <span class="etikett">Neu</span></b><small>Bild-im-Bild mit eigener 3D-Kamera — live im Browser</small></a>
+          <a href="besonders.html"><b>Was es ausmacht</b><small>Battle-Prognose, Kamera per Tipp, Vorhersagen</small></a>
+          <a href="bausteine.html" aria-current="page"><b>Bausteine</b><small>Alle Teile des Overlays einzeln erklärt</small></a>
+          <a href="layout.html"><b>Layout & Designs</b><small>Ankerpunkte, Größe, Ebene — KERS oder F1 TV</small></a>
+        </div>
+      </div>
       <a href="regie.html">Regie</a>
+      <a href="builder.html">Builder</a>
       <a href="obs.html">OBS</a>
-      <a href="start.html">Schnellstart</a>
-      <a href="technik.html">Technik</a>
-      <a class="menu-leaks" href="leaks.html">Leaks</a>
-      <a class="sprachwahl" href="en/bausteine.html" id="sprachwahl"
-         title="Switch to English" lang="en">EN</a>
-      <a class="btn btn-sm" href="https://github.com/KERSEX/KERS_Overlay/releases/latest/download/KERS_Subsystems.exe">Download</a>
+      <div class="gruppe">
+        <button class="gruppe-knopf" type="button" aria-expanded="false" aria-controls="g-hilfe">Hilfe
+          <svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+        <div class="gruppe-panel" id="g-hilfe">
+          <a href="start.html"><b>Schnellstart</b><small>In vier Schritten zum laufenden Overlay</small></a>
+          <a href="technik.html"><b>Technik & Hilfe</b><small>Ports, Renderrate, Fehlersuche</small></a>
+          <a href="versionen.html"><b>Versionen</b><small>Was in welcher Version dazugekommen ist</small></a>
+        </div>
+      </div>
+      <a href="leaks.html">Leaks</a>
+      <span class="menu-rechts">
+        <a class="stand" href="versionen.html" title="Aktuelle Version — was neu ist">v0.3.3</a>
+        <a class="sprachwahl" href="en/bausteine.html" id="sprachwahl"
+           title="Switch to English" lang="en">EN</a>
+        <a class="btn btn-sm" href="https://github.com/KERSEX/KERS_Overlay/releases/latest/download/KERS_Subsystems.exe">Download</a>
+      </span>
     </nav>
   </div>
 </header>
@@ -87,9 +105,9 @@ document.documentElement.className += " js";
 
 <section class="seitenkopf">
   <div class="wrap">
-    <a class="zurueck" href="index.html">← Übersicht</a>
+    <nav class="pfad" aria-label="Pfad"><a href="index.html">Übersicht</a><span aria-hidden="true">/</span><span>Overlay</span><span aria-hidden="true">/</span><span>Bausteine</span></nav>
     <h1>Die Bausteine</h1>
-    <p class="sub"><span data-gen="anzahl-wort">Dreizehn</span> Teile, und du entscheidest, welche laufen. Jeder rechnet für sich, lässt sich einzeln abschalten und frei platzieren. Was gerade nichts zu zeigen hat, bleibt still.</p>
+    <p class="sub"><span data-gen="anzahl-wort">Vierzehn</span> Teile, und du entscheidest, welche laufen. Jeder rechnet für sich, lässt sich einzeln abschalten und frei platzieren. Was gerade nichts zu zeigen hat, bleibt still.</p>
   </div>
 </section>
 
@@ -104,7 +122,7 @@ document.documentElement.className += " js";
       </details>
       <details class="card">
         <summary><h3>Trackmap</h3></summary>
-        <p>Die Strecke wird an ihrer Kennung erkannt und die Kontur vorgeladen — gelernt wird nur, was noch fehlt, und einmal Gefahrenes schlägt das Mitgelieferte. Drehung und Spiegelung merkt sich das Overlay je Strecke. Alle Autos als Punkte, der Kamera-Fahrer hervorgehoben.</p>
+        <p>Die Strecke wird an ihrer Kennung erkannt und die Kontur vorgeladen — gelernt wird nur, was noch fehlt, und einmal Gefahrenes schlägt das Mitgelieferte. Drehung und Spiegelung merkt sich das Overlay je Strecke. Alle Autos als Punkte, der Kamera-Fahrer hervorgehoben. Ab 0.3.3 steht auch die Boxengasse darauf — gelernt bei der ersten Durchfahrt, Autos in der Box halb durchsichtig.</p>
       </details>
       <details class="card">
         <summary><h3>Meldungs-Banner</h3></summary>
@@ -150,6 +168,10 @@ document.documentElement.className += " js";
         <summary><h3>WM-Stand</h3></summary>
         <p>Fahrer- oder Teamwertung — oder beides im Wechsel — aus deiner eigenen Meisterschaftsdatei, mit eigenem Punkteschema. Einblendbar und umschaltbar über die Regie.</p>
       </details>
+      <details class="card">
+        <summary><h3>VirtualCam</h3></summary>
+        <p>Bild-im-Bild mit eigener 3D-Kamera: zeigt Kämpfe, Überholmanöver und Wiederholungen von woanders auf der Strecke — nie, was die Kamera im Spiel gerade zeigt. Sieben Kameras, Auto-Regie nach Wichtigkeit, steuerbar aus der Regie. <a href="virtualcam.html">Live ausprobieren →</a></p>
+      </details>
       <!-- BAUSTEINE:ENDE -->
     </div>
   </div>
@@ -158,18 +180,52 @@ document.documentElement.className += " js";
 </main>
 
 <footer class="foot">
-  <div class="wrap foot-in">
-    <p class="foot-brand"><img src="assets/img/logo.png" alt="" width="22" height="22"> KERS Subsystems</p>
-    <p class="foot-legal">Privates Projekt, kein offizielles Produkt von EA oder Codemasters. Alle Marken gehören ihren jeweiligen Eigentümern.</p>
-    <p class="foot-links">
-      <a href="https://discord.gg/69PYNucFFX" target="_blank" rel="noopener">Discord</a>
-      <a href="https://github.com/KERSEX/KERS_Overlay" target="_blank" rel="noopener">Projekt</a>
-      <a href="https://github.com/KERSEX/KERS_Overlay/releases" target="_blank" rel="noopener">Releases</a>
-      <a href="https://github.com/KERSEX/KERS_Subsystems-Website" target="_blank" rel="noopener">Diese Seite</a>
-    </p>
+  <div class="wrap">
+    <div class="foot-raster">
+      <div>
+        <a class="foot-brand" href="index.html"><img src="assets/img/logo.png" alt="" width="24" height="24"> KERS Subsystems</a>
+        <p class="foot-text">Ein Live-Telemetrie-Overlay für F1 26 — kostenlos, quelloffen und gebaut mit denen, die es benutzen.</p>
+        <a class="stand foot-stand" href="versionen.html">Version v0.3.3</a>
+      </div>
+      <div>
+        <h4>Overlay</h4>
+        <ul>
+          <li><a href="virtualcam.html">VirtualCam</a></li>
+          <li><a href="besonders.html">Was es ausmacht</a></li>
+          <li><a href="bausteine.html">Bausteine</a></li>
+          <li><a href="layout.html">Layout & Designs</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Werkzeuge</h4>
+        <ul>
+          <li><a href="regie.html">Regie</a></li>
+          <li><a href="builder.html">Design Builder</a></li>
+          <li><a href="obs.html">Aufnahme & Stream</a></li>
+          <li><a href="leaks.html">Leaks</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Hilfe</h4>
+        <ul>
+          <li><a href="start.html">Schnellstart</a></li>
+          <li><a href="technik.html">Technik & Hilfe</a></li>
+          <li><a href="versionen.html">Versionen</a></li>
+          <li><a href="https://discord.gg/69PYNucFFX" target="_blank" rel="noopener">Discord</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-unten">
+      <p>Privates Projekt, kein offizielles Produkt von EA oder Codemasters. Alle Marken gehören ihren jeweiligen Eigentümern.</p>
+      <p>
+        <a href="https://github.com/KERSEX/KERS_Overlay" target="_blank" rel="noopener">Projekt auf GitHub</a> ·
+        <a href="https://github.com/KERSEX/KERS_Overlay/releases" target="_blank" rel="noopener">Releases</a> ·
+        <a href="https://github.com/KERSEX/KERS_Subsystems-Website" target="_blank" rel="noopener">Quellcode dieser Seite</a>
+      </p>
+    </div>
   </div>
 </footer>
 
-<script src="assets/js/site.js?v=25"></script>
+<script src="assets/js/site.js?v=26"></script>
 </body>
 </html>

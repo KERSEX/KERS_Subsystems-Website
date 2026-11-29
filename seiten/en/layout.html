@@ -3,7 +3,7 @@
 
 <section class="seitenkopf">
   <div class="wrap">
-    <a class="zurueck" href="index.html">← Overview</a>
+    <nav class="pfad" aria-label="Breadcrumb"><a href="index.html">Overview</a><span aria-hidden="true">/</span><span>Overlay</span><span aria-hidden="true">/</span><span>Layout &amp; designs</span></nav>
     <h1>Layout &amp; designs</h1>
     <p class="sub">A module doesn't hang on fixed pixels but on one of nine anchor points plus an offset.</p>
   </div>
@@ -58,7 +58,7 @@
         <li><b>F1 TV.</b> A recreation of the F1 TV graphics: tower with full names and a red P1, “LAP 32 / 57”, yellow safety car banner, tyres as a round disc with their age in laps. Gap and interval take turns every 8 s, a purple stopwatch marks the fastest lap. Instead of an F1 logo, your own from the branding settings sits on top.</li>
         <li><b>Target time like on TV.</b> In qualifying, whoever would go through runs against pole — whoever would drop out runs against the time at the cut line, as a split at the next sector. After the line the card shows time, delta and new position for 5 s.</li>
         <li><b>The camera driver</b> gets a brighter row with a white stripe, a small arrow next to the tower and a white frame around their hot lap card.</li>
-        <li><b>Everything in the same style:</b> battle boxes, fastest lap, “DROP ZONE”, “RACE CONTROL” and “STRATEGY”, the standings with live points and “PIT STOP” with stationary time, tyre change and exit position.</li>
+        <li><b>Everything in the same style:</b> battle boxes, fastest lap, “DROP ZONE”, “RACE CONTROL” and “STRATEGY”, the standings with live points and “PIT STOP” with stationary time, tyre change and exit position. Since 0.3.3 also the <a href="virtualcam.html">VirtualCam</a> — header like the battle boxes, name tags like tower rows —, and the gap bar in the battle boxes sits between a driver and the car ahead.</li>
         <li><b>Your own design.</b> In <code>/settings</code>, copy a design as your own. The folder <code>data\designs\&lt;name&gt;</code> then holds <code>design.json</code> (colours, opacity, corners, fonts), a folder for your own fonts and the complete scene; every file there replaces the built-in one. Then press <em>Reload</em> on the control panel.</li>
       </ul>
       <div class="f1tv-demo" aria-hidden="true">

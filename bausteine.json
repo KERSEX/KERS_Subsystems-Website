@@ -1,7 +1,7 @@
 {
   "de": {
     "tower": "Die Rangliste mit Abstand zur Spitze, Intervall, Sektoren, Reifen und DRS. Positionswechsel gleiten, Strafen hängen als Pille an der Zeile.",
-    "trackmap": "Die Strecke wird an ihrer Kennung erkannt und die Kontur vorgeladen — gelernt wird nur, was noch fehlt, und einmal Gefahrenes schlägt das Mitgelieferte. Drehung und Spiegelung merkt sich das Overlay je Strecke. Alle Autos als Punkte, der Kamera-Fahrer hervorgehoben.",
+    "trackmap": "Die Strecke wird an ihrer Kennung erkannt und die Kontur vorgeladen — gelernt wird nur, was noch fehlt, und einmal Gefahrenes schlägt das Mitgelieferte. Drehung und Spiegelung merkt sich das Overlay je Strecke. Alle Autos als Punkte, der Kamera-Fahrer hervorgehoben. Ab 0.3.3 steht auch die Boxengasse darauf — gelernt bei der ersten Durchfahrt, Autos in der Box halb durchsichtig.",
     "racemsg": "Strafen, Flaggen, Safety Car und Untersuchungen laufen als Warteschlange über eine gemeinsame Leiste.",
     "flbanner": "Das lila Banner, wenn die schnellste Runde fällt — mit Fahrer, Team und Zeit.",
     "lights": "Die fünf Lichter, synchron zum Startvorgang des Spiels.",
@@ -12,11 +12,12 @@
     "onboard": "Die Telemetrie des Kamera-Fahrers: Gang, Drehzahl, Gas, Bremse, ERS, Reifenzustand.",
     "pitproj": "„Wo käme er nach dem Stopp raus?\" — die Position, auf die der Fahrer bei einem Stopp jetzt zurückfiele.",
     "pitcards": "Live mitlaufender Standzeit-Timer, sobald ein Auto in der Box steht.",
-    "champ": "Fahrer- oder Teamwertung — oder beides im Wechsel — aus deiner eigenen Meisterschaftsdatei, mit eigenem Punkteschema. Einblendbar und umschaltbar über die Regie."
+    "champ": "Fahrer- oder Teamwertung — oder beides im Wechsel — aus deiner eigenen Meisterschaftsdatei, mit eigenem Punkteschema. Einblendbar und umschaltbar über die Regie.",
+    "virtualcam": "Bild-im-Bild mit eigener 3D-Kamera: zeigt Kämpfe, Überholmanöver und Wiederholungen von woanders auf der Strecke — nie, was die Kamera im Spiel gerade zeigt. Sieben Kameras, Auto-Regie nach Wichtigkeit, steuerbar aus der Regie. <a href=\"virtualcam.html\">Live ausprobieren →</a>"
   },
   "en": {
     "tower": "The running order with gap to the leader, interval, sectors, tyres and DRS. Position changes glide, penalties hang off the row as a pill.",
-    "trackmap": "The circuit is recognised by its ID and the outline preloaded — only what is missing gets learned, and what you drove yourself beats what shipped. Rotation and mirroring are remembered per circuit. Every car as a dot, the camera driver highlighted.",
+    "trackmap": "The circuit is recognised by its ID and the outline preloaded — only what is missing gets learned, and what you drove yourself beats what shipped. Rotation and mirroring are remembered per circuit. Every car as a dot, the camera driver highlighted. Since 0.3.3 the pit lane is on it too — learned the first time a car drives through, cars in the pits half transparent.",
     "racemsg": "Penalties, flags, safety car and investigations queue up across one shared bar.",
     "flbanner": "The purple banner when the fastest lap falls — with driver, team and time.",
     "lights": "The five start lights, in sync with the game's start procedure.",
@@ -27,6 +28,7 @@
     "onboard": "Telemetry of the camera driver: gear, revs, throttle, brake, ERS, tyre condition.",
     "pitproj": "“Where would he come out?” — the position the driver would fall back to if he pitted now.",
     "pitcards": "A live stationary timer as soon as a car is in the pit box.",
-    "champ": "Drivers' or teams' standings — or both in turn — from your own championship file, with your own points system. Shown on demand and switched from the control page."
+    "champ": "Drivers' or teams' standings — or both in turn — from your own championship file, with your own points system. Shown on demand and switched from the control page.",
+    "virtualcam": "Picture-in-picture with its own 3D camera: shows battles, overtakes and replays from elsewhere on track — never what the camera in the game is showing. Seven cameras, an auto director by importance, controllable from the control page. <a href=\"virtualcam.html\">Try it live →</a>"
   }
 }

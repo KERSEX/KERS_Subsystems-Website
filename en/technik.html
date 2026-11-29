@@ -25,10 +25,11 @@
 <meta property="og:image" content="https://kersex.github.io/KERS_Subsystems-Website/assets/img/vorschau-en.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="KERS Subsystems — live telemetry overlay for F1 26, next to it the timing tower and two battle boxes">
+<meta property="og:image:alt" content="KERS Subsystems — live telemetry overlay for F1 26 with timing tower and VirtualCam">
 <meta name="twitter:card" content="summary_large_image">
 
-<link rel="stylesheet" href="../assets/css/site.css?v=25">
+<link rel="preload" href="../assets/fonts/Teko.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/site.css?v=26">
 <script>
 // Vor dem ersten Anstrich: .js schaltet die Einblend-Animationen frei, und wer
 // die Seite in der falschen Sprache aufruft, wird gleich hier umgeleitet - so
@@ -56,7 +57,7 @@ document.documentElement.className += " js";
 
 <header class="nav" id="nav">
   <div class="wrap nav-in">
-    <a class="brand" href="../index.html">
+    <a class="brand" href="index.html">
       <img src="../assets/img/logo.png" alt="" width="34" height="34">
       <span class="brand-txt">KERS<span class="brand-thin">Subsystems</span></span>
     </a>
@@ -66,19 +67,36 @@ document.documentElement.className += " js";
       <span></span><span></span><span></span>
     </button>
 
-    <nav class="menu" id="menu">
-      <a href="besonders.html">Highlights</a>
-      <a href="bausteine.html">Modules</a>
-      <a href="layout.html">Layout</a>
-      <a class="menu-builder" href="builder.html">Builder</a>
+    <nav class="menu" id="menu" aria-label="Main menu">
+      <div class="gruppe">
+        <button class="gruppe-knopf" type="button" aria-expanded="false" aria-controls="g-overlay">Overlay
+          <svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+        <div class="gruppe-panel" id="g-overlay">
+          <a href="virtualcam.html"><b>VirtualCam <span class="etikett">New</span></b><small>Picture-in-picture with its own 3D camera — live in your browser</small></a>
+          <a href="besonders.html"><b>Highlights</b><small>Battle forecast, camera on tap, predictions</small></a>
+          <a href="bausteine.html"><b>Modules</b><small>Every part of the overlay, one by one</small></a>
+          <a href="layout.html"><b>Layout & designs</b><small>Anchors, size, layer — KERS or F1 TV</small></a>
+        </div>
+      </div>
       <a href="regie.html">Control</a>
+      <a href="builder.html">Builder</a>
       <a href="obs.html">OBS</a>
-      <a href="start.html">Quick start</a>
-      <a href="technik.html" aria-current="page">Technical</a>
-      <a class="menu-leaks" href="leaks.html">Leaks</a>
-      <a class="sprachwahl" href="../technik.html" id="sprachwahl"
-         title="Auf Deutsch wechseln" lang="de">DE</a>
-      <a class="btn btn-sm" href="https://github.com/KERSEX/KERS_Overlay/releases/latest/download/KERS_Subsystems.exe">Download</a>
+      <div class="gruppe" data-aktiv>
+        <button class="gruppe-knopf" type="button" aria-expanded="false" aria-controls="g-hilfe">Help
+          <svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+        <div class="gruppe-panel" id="g-hilfe">
+          <a href="start.html"><b>Quick start</b><small>Four steps to a running overlay</small></a>
+          <a href="technik.html" aria-current="page"><b>Technical & help</b><small>Ports, render rate, troubleshooting</small></a>
+          <a href="versionen.html"><b>Versions</b><small>What came with which version</small></a>
+        </div>
+      </div>
+      <a href="leaks.html">Leaks</a>
+      <span class="menu-rechts">
+        <a class="stand" href="versionen.html" title="Current version — what's new">v0.3.3</a>
+        <a class="sprachwahl" href="../technik.html" id="sprachwahl"
+           title="Auf Deutsch wechseln" lang="de">DE</a>
+        <a class="btn btn-sm" href="https://github.com/KERSEX/KERS_Overlay/releases/latest/download/KERS_Subsystems.exe">Download</a>
+      </span>
     </nav>
   </div>
 </header>
@@ -87,9 +105,9 @@ document.documentElement.className += " js";
 
 <section class="seitenkopf">
   <div class="wrap">
-    <a class="zurueck" href="index.html">← Overview</a>
+    <nav class="pfad" aria-label="Breadcrumb"><a href="index.html">Overview</a><span aria-hidden="true">/</span><span>Help</span><span aria-hidden="true">/</span><span>Technical &amp; help</span></nav>
     <h1>Technical &amp; help</h1>
-    <p class="sub">What runs under the hood, and what helps when it doesn't.</p>
+    <p class="sub">What runs under the hood — from the UDP packet to its own 3D camera — and what helps when it doesn't.</p>
   </div>
 </section>
 
@@ -103,7 +121,7 @@ document.documentElement.className += " js";
         <div class="node"><b>KERS_Subsystems.exe</b><span>server and HUD in one process · port 5100</span></div>
         <div class="arrow" aria-hidden="true"></div>
         <div class="node split-node">
-          <div><b>HUD window</b><span>transparent, always on top</span></div>
+          <div><b>HUD window</b><span>transparent, always on top, on the monitor of your choice</span></div>
           <div><b>OBS window</b><span>opaque, canvas size</span></div>
           <div><b>Control &amp; settings</b><span>in the browser, from your phone too</span></div>
         </div>
@@ -114,11 +132,13 @@ document.documentElement.className += " js";
         <div><dt>Ports</dt><dd><code>5100</code> web interface · <code>20777</code> telemetry</dd></div>
         <div><dt>Program</dt><dd>One EXE of about <span data-gen="groesse">56</span>&nbsp;MB — C++20 and Qt&nbsp;6, statically linked. No Python, no Chromium, no DLLs alongside. Server and HUD run in the same process.</dd></div>
         <div><dt>Rendering</dt><dd>The QML scene, straight from the EXE. The renderer choice from 0.2.x is gone.</dd></div>
+        <div><dt>VirtualCam</dt><dd>Its own small 3D renderer on top of Qt Quick (QRhi, Direct3D&nbsp;11 on Windows): one mesh for the track, one for the car, drawn for the whole field in a single go. Deliberately not Qt Quick 3D — that is only available under the GPLv3. It renders at the monitor’s refresh rate; the frame rate can be capped.</dd></div>
         <div><dt>Render rate</dt><dd>10 to 120&nbsp;Hz. The game sends at most 60 packets/s; above that only the smooth counters run more fluidly.</dd></div>
-        <div><dt>Source</dt><dd>C++20 with Qt 6.11. <code>packaging\build.bat</code> builds the EXE; thirteen test suites cover everything from the parser to the updater, from access control to the OBS link. Checked against the old Python version over roughly 20,000 packets each from a race and a qualifying session — no deviation.</dd></div>
+        <div><dt>Source</dt><dd>C++20 with Qt 6.11. <code>packaging\build.bat</code> builds the EXE; fourteen test suites cover everything from the parser to the updater, from access control and the OBS link to the VirtualCam’s auto director. Checked against the old Python version over roughly 20,000 packets each from a race and a qualifying session — no deviation.</dd></div>
         <div><dt>Access</dt><dd>Only this PC gets to the control page, settings and camera keys as it is. Every other device enters the 6-digit code from the control panel once; devices and IPs can be blocked, and five failed attempts mean a 60&nbsp;s pause. Other websites in this PC's browser can't reach the server.</dd></div>
+        <div><dt>Interface</dt><dd><code>/api/live</code> also delivers height and heading per driver (<code>pos_y</code>, <code>heading</code>), positions to the centimetre and, with <code>session.motion_t</code>, when the motion packet arrived — that is what the VirtualCam works from.</dd></div>
         <div><dt>Updates</dt><dd>On start the program checks for a newer version. Only what GitHub delivers with a SHA-256 checksum gets installed; the old file stays behind as a fallback.</dd></div>
-        <div><dt>Your data</dt><dd>Everything personal lives in <code>data\</code> next to the EXE — settings, championship standings and window position from 0.2.x carry over unchanged. The EXE itself contains none.</dd></div>
+        <div><dt>Your data</dt><dd>Everything personal lives in <code>data\</code> next to the EXE — settings, championship standings and window position from 0.2.x carry over unchanged; learned tracks including the pit lane live in <code>data\tracks.json</code>, your own logos in <code>data\logos</code>. The EXE itself contains none.</dd></div>
         <div><dt>Licences</dt><dd>The project's own source is MIT. The EXE contains Qt&nbsp;6 statically linked (LGPL-3.0); since everything is open, it can be rebuilt against another Qt version.</dd></div>
       </dl>
     </div>
@@ -182,6 +202,33 @@ document.documentElement.className += " js";
            control</em>. If OBS runs on another PC, its address goes there too.</p>
       </details>
       <details>
+        <summary>The VirtualCam stays off.</summary>
+        <p>First check on the control page that <em>picture-in-picture</em> is on. Otherwise it fades out
+           on purpose when the game reports no camera car or everything is running close to the game
+           camera — it should never show twice what the game shows anyway. How big that zone is lives in
+           <code>/settings</code> under <em>VirtualCam › Game camera on stream</em>; <em>Ignore</em> turns
+           the block off. More on the <a href="virtualcam.html">VirtualCam</a> page.</p>
+      </details>
+      <details>
+        <summary>The HUD ends up on the wrong monitor.</summary>
+        <p>Pick the monitor under <em>Screen</em> on the control panel — the HUD lays itself full-screen
+           onto it and locks. Identical models are told apart by their position relative to the main
+           screen (left, right, above, below). On the next start it appears there again.</p>
+      </details>
+      <details>
+        <summary>My own logo doesn’t show up.</summary>
+        <p>Your own logos go into <code>data\logos</code> next to the EXE — PNG, JPG, WebP, GIF or SVG.
+           In the settings they appear under <em>Branding › Logo in tower</em> next to the bundled ones;
+           <em>Open logos folder</em> jumps straight there. If a file has the same name as a bundled logo,
+           yours wins. If the HUD runs on a second PC, it needs the file there too.</p>
+      </details>
+      <details>
+        <summary>The pit lane is missing from the track map.</summary>
+        <p>KERS learns it the first time a car drives through — a pit stop or a drive-through penalty;
+           starting from the garage doesn’t count. After that it lives with the track in
+           <code>data\tracks.json</code> and shows on the track map and in the VirtualCam.</p>
+      </details>
+      <details>
         <summary>Where do I see what the program reports?</summary>
         <p>On the control panel under <b>Log</b> — what server and HUD report, i.e. what used to be in
            the server's console window. The same lines go to <code>data\kers.log</code>; the file is
@@ -199,18 +246,52 @@ document.documentElement.className += " js";
 </main>
 
 <footer class="foot">
-  <div class="wrap foot-in">
-    <p class="foot-brand"><img src="../assets/img/logo.png" alt="" width="22" height="22"> KERS Subsystems</p>
-    <p class="foot-legal">Private project, not an official product of EA or Codemasters. All trademarks belong to their respective owners.</p>
-    <p class="foot-links">
-      <a href="https://discord.gg/69PYNucFFX" target="_blank" rel="noopener">Discord</a>
-      <a href="https://github.com/KERSEX/KERS_Overlay" target="_blank" rel="noopener">Project</a>
-      <a href="https://github.com/KERSEX/KERS_Overlay/releases" target="_blank" rel="noopener">Releases</a>
-      <a href="https://github.com/KERSEX/KERS_Subsystems-Website" target="_blank" rel="noopener">This site</a>
-    </p>
+  <div class="wrap">
+    <div class="foot-raster">
+      <div>
+        <a class="foot-brand" href="index.html"><img src="../assets/img/logo.png" alt="" width="24" height="24"> KERS Subsystems</a>
+        <p class="foot-text">A live telemetry overlay for F1 26 — free, open source and built with the people who use it.</p>
+        <a class="stand foot-stand" href="versionen.html">Version v0.3.3</a>
+      </div>
+      <div>
+        <h4>Overlay</h4>
+        <ul>
+          <li><a href="virtualcam.html">VirtualCam</a></li>
+          <li><a href="besonders.html">Highlights</a></li>
+          <li><a href="bausteine.html">Modules</a></li>
+          <li><a href="layout.html">Layout & designs</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Tools</h4>
+        <ul>
+          <li><a href="regie.html">Control</a></li>
+          <li><a href="builder.html">Design Builder</a></li>
+          <li><a href="obs.html">Recording & stream</a></li>
+          <li><a href="leaks.html">Leaks</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Help</h4>
+        <ul>
+          <li><a href="start.html">Quick start</a></li>
+          <li><a href="technik.html">Technical & help</a></li>
+          <li><a href="versionen.html">Versions</a></li>
+          <li><a href="https://discord.gg/69PYNucFFX" target="_blank" rel="noopener">Discord</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-unten">
+      <p>Private project, not an official product of EA or Codemasters. All trademarks belong to their respective owners.</p>
+      <p>
+        <a href="https://github.com/KERSEX/KERS_Overlay" target="_blank" rel="noopener">Project on GitHub</a> ·
+        <a href="https://github.com/KERSEX/KERS_Overlay/releases" target="_blank" rel="noopener">Releases</a> ·
+        <a href="https://github.com/KERSEX/KERS_Subsystems-Website" target="_blank" rel="noopener">Source of this site</a>
+      </p>
+    </div>
   </div>
 </footer>
 
-<script src="../assets/js/site.js?v=25"></script>
+<script src="../assets/js/site.js?v=26"></script>
 </body>
 </html>

@@ -9,27 +9,43 @@
     "menue_auf": "Menü öffnen",
     "menue_zu": "Menü schließen",
     "nav": {
-      "besonders": "Besonders",
+      "titel": "Hauptmenü",
+      "overlay": "Overlay",
+      "hilfe": "Hilfe",
+      "neu": "Neu",
+      "virtualcam_text": "Bild-im-Bild mit eigener 3D-Kamera — live im Browser",
+      "besonders": "Was es ausmacht",
+      "besonders_text": "Battle-Prognose, Kamera per Tipp, Vorhersagen",
       "bausteine": "Bausteine",
-      "layout": "Layout",
+      "bausteine_text": "Alle Teile des Overlays einzeln erklärt",
+      "layout": "Layout & Designs",
+      "layout_text": "Ankerpunkte, Größe, Ebene — KERS oder F1 TV",
       "regie": "Regie",
+      "builder": "Builder",
+      "builder_lang": "Design Builder",
       "obs": "OBS",
+      "obs_lang": "Aufnahme & Stream",
       "start": "Schnellstart",
-      "technik": "Technik",
+      "start_text": "In vier Schritten zum laufenden Overlay",
+      "technik": "Technik & Hilfe",
+      "technik_text": "Ports, Renderrate, Fehlersuche",
+      "versionen": "Versionen",
+      "versionen_text": "Was in welcher Version dazugekommen ist",
       "leaks": "Leaks",
-      "download": "Download",
-      "builder": "Builder"
+      "download": "Download"
     },
+    "stand_titel": "Aktuelle Version — was neu ist",
+    "fuss_text": "Ein Live-Telemetrie-Overlay für F1 26 — kostenlos, quelloffen und gebaut mit denen, die es benutzen.",
     "fuss_recht": "Privates Projekt, kein offizielles Produkt von EA oder Codemasters. Alle Marken gehören ihren jeweiligen Eigentümern.",
     "fuss": {
-      "discord": "Discord",
-      "projekt": "Projekt",
+      "version": "Version",
+      "werkzeuge": "Werkzeuge",
+      "projekt": "Projekt auf GitHub",
       "releases": "Releases",
-      "seite": "Diese Seite"
+      "seite": "Quellcode dieser Seite"
     },
     "og_locale": "de_DE",
-    "vorschau_alt": "KERS Subsystems — Live-Telemetrie-Overlay für F1 26, daneben der Timing Tower und zwei Battle-Boxen",
-    "leaks_punkt": "Neues in den Leaks"
+    "vorschau_alt": "KERS Subsystems — Live-Telemetrie-Overlay für F1 26 mit Timing Tower und VirtualCam"
   },
   "en": {
     "sprache": "en",
@@ -41,26 +57,42 @@
     "menue_auf": "Open menu",
     "menue_zu": "Close menu",
     "nav": {
+      "titel": "Main menu",
+      "overlay": "Overlay",
+      "hilfe": "Help",
+      "neu": "New",
+      "virtualcam_text": "Picture-in-picture with its own 3D camera — live in your browser",
       "besonders": "Highlights",
+      "besonders_text": "Battle forecast, camera on tap, predictions",
       "bausteine": "Modules",
-      "layout": "Layout",
+      "bausteine_text": "Every part of the overlay, one by one",
+      "layout": "Layout & designs",
+      "layout_text": "Anchors, size, layer — KERS or F1 TV",
       "regie": "Control",
+      "builder": "Builder",
+      "builder_lang": "Design Builder",
       "obs": "OBS",
+      "obs_lang": "Recording & stream",
       "start": "Quick start",
-      "technik": "Technical",
+      "start_text": "Four steps to a running overlay",
+      "technik": "Technical & help",
+      "technik_text": "Ports, render rate, troubleshooting",
+      "versionen": "Versions",
+      "versionen_text": "What came with which version",
       "leaks": "Leaks",
-      "download": "Download",
-      "builder": "Builder"
+      "download": "Download"
     },
+    "stand_titel": "Current version — what's new",
+    "fuss_text": "A live telemetry overlay for F1 26 — free, open source and built with the people who use it.",
     "fuss_recht": "Private project, not an official product of EA or Codemasters. All trademarks belong to their respective owners.",
     "fuss": {
-      "discord": "Discord",
-      "projekt": "Project",
+      "version": "Version",
+      "werkzeuge": "Tools",
+      "projekt": "Project on GitHub",
       "releases": "Releases",
-      "seite": "This site"
+      "seite": "Source of this site"
     },
     "og_locale": "en_US",
-    "vorschau_alt": "KERS Subsystems — live telemetry overlay for F1 26, next to it the timing tower and two battle boxes",
-    "leaks_punkt": "New in the leaks"
+    "vorschau_alt": "KERS Subsystems — live telemetry overlay for F1 26 with timing tower and VirtualCam"
   }
 }

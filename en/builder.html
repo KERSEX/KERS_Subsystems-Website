@@ -25,10 +25,11 @@
 <meta property="og:image" content="https://kersex.github.io/KERS_Subsystems-Website/assets/img/vorschau-en.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="KERS Subsystems — live telemetry overlay for F1 26, next to it the timing tower and two battle boxes">
+<meta property="og:image:alt" content="KERS Subsystems — live telemetry overlay for F1 26 with timing tower and VirtualCam">
 <meta name="twitter:card" content="summary_large_image">
 
-<link rel="stylesheet" href="../assets/css/site.css?v=25">
+<link rel="preload" href="../assets/fonts/Teko.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/site.css?v=26">
 <script>
 // Vor dem ersten Anstrich: .js schaltet die Einblend-Animationen frei, und wer
 // die Seite in der falschen Sprache aufruft, wird gleich hier umgeleitet - so
@@ -56,7 +57,7 @@ document.documentElement.className += " js";
 
 <header class="nav" id="nav">
   <div class="wrap nav-in">
-    <a class="brand" href="../index.html">
+    <a class="brand" href="index.html">
       <img src="../assets/img/logo.png" alt="" width="34" height="34">
       <span class="brand-txt">KERS<span class="brand-thin">Subsystems</span></span>
     </a>
@@ -66,30 +67,47 @@ document.documentElement.className += " js";
       <span></span><span></span><span></span>
     </button>
 
-    <nav class="menu" id="menu">
-      <a href="besonders.html">Highlights</a>
-      <a href="bausteine.html">Modules</a>
-      <a href="layout.html">Layout</a>
-      <a class="menu-builder" href="builder.html" aria-current="page">Builder</a>
+    <nav class="menu" id="menu" aria-label="Main menu">
+      <div class="gruppe">
+        <button class="gruppe-knopf" type="button" aria-expanded="false" aria-controls="g-overlay">Overlay
+          <svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+        <div class="gruppe-panel" id="g-overlay">
+          <a href="virtualcam.html"><b>VirtualCam <span class="etikett">New</span></b><small>Picture-in-picture with its own 3D camera — live in your browser</small></a>
+          <a href="besonders.html"><b>Highlights</b><small>Battle forecast, camera on tap, predictions</small></a>
+          <a href="bausteine.html"><b>Modules</b><small>Every part of the overlay, one by one</small></a>
+          <a href="layout.html"><b>Layout & designs</b><small>Anchors, size, layer — KERS or F1 TV</small></a>
+        </div>
+      </div>
       <a href="regie.html">Control</a>
+      <a href="builder.html" aria-current="page">Builder</a>
       <a href="obs.html">OBS</a>
-      <a href="start.html">Quick start</a>
-      <a href="technik.html">Technical</a>
-      <a class="menu-leaks" href="leaks.html">Leaks</a>
-      <a class="sprachwahl" href="../builder.html" id="sprachwahl"
-         title="Auf Deutsch wechseln" lang="de">DE</a>
-      <a class="btn btn-sm" href="https://github.com/KERSEX/KERS_Overlay/releases/latest/download/KERS_Subsystems.exe">Download</a>
+      <div class="gruppe">
+        <button class="gruppe-knopf" type="button" aria-expanded="false" aria-controls="g-hilfe">Help
+          <svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+        <div class="gruppe-panel" id="g-hilfe">
+          <a href="start.html"><b>Quick start</b><small>Four steps to a running overlay</small></a>
+          <a href="technik.html"><b>Technical & help</b><small>Ports, render rate, troubleshooting</small></a>
+          <a href="versionen.html"><b>Versions</b><small>What came with which version</small></a>
+        </div>
+      </div>
+      <a href="leaks.html">Leaks</a>
+      <span class="menu-rechts">
+        <a class="stand" href="versionen.html" title="Current version — what's new">v0.3.3</a>
+        <a class="sprachwahl" href="../builder.html" id="sprachwahl"
+           title="Auf Deutsch wechseln" lang="de">DE</a>
+        <a class="btn btn-sm" href="https://github.com/KERSEX/KERS_Overlay/releases/latest/download/KERS_Subsystems.exe">Download</a>
+      </span>
     </nav>
   </div>
 </header>
 
 <main id="inhalt">
 
-<link rel="stylesheet" href="../assets/css/builder.css?v=25">
+<link rel="stylesheet" href="../assets/css/builder.css?v=26">
 
 <section class="seitenkopf">
   <div class="wrap weit">
-    <a class="zurueck" href="index.html">← Overview</a>
+    <nav class="pfad" aria-label="Breadcrumb"><a href="index.html">Overview</a><span aria-hidden="true">/</span><span>Tools</span><span aria-hidden="true">/</span><span>Design Builder</span></nav>
     <h1>Design Builder</h1>
     <p class="sub">Colours, corners, fonts and the position of every module — live over a preview in HUD pixels. Whatever you like goes into the overlay as <code>design.json</code> and a layout.</p>
   </div>
@@ -129,23 +147,57 @@ document.documentElement.className += " js";
   </div>
 </section>
 
-<script src="../assets/js/builder.js?v=25"></script>
+<script src="../assets/js/builder.js?v=26"></script>
 
 </main>
 
 <footer class="foot">
-  <div class="wrap foot-in">
-    <p class="foot-brand"><img src="../assets/img/logo.png" alt="" width="22" height="22"> KERS Subsystems</p>
-    <p class="foot-legal">Private project, not an official product of EA or Codemasters. All trademarks belong to their respective owners.</p>
-    <p class="foot-links">
-      <a href="https://discord.gg/69PYNucFFX" target="_blank" rel="noopener">Discord</a>
-      <a href="https://github.com/KERSEX/KERS_Overlay" target="_blank" rel="noopener">Project</a>
-      <a href="https://github.com/KERSEX/KERS_Overlay/releases" target="_blank" rel="noopener">Releases</a>
-      <a href="https://github.com/KERSEX/KERS_Subsystems-Website" target="_blank" rel="noopener">This site</a>
-    </p>
+  <div class="wrap">
+    <div class="foot-raster">
+      <div>
+        <a class="foot-brand" href="index.html"><img src="../assets/img/logo.png" alt="" width="24" height="24"> KERS Subsystems</a>
+        <p class="foot-text">A live telemetry overlay for F1 26 — free, open source and built with the people who use it.</p>
+        <a class="stand foot-stand" href="versionen.html">Version v0.3.3</a>
+      </div>
+      <div>
+        <h4>Overlay</h4>
+        <ul>
+          <li><a href="virtualcam.html">VirtualCam</a></li>
+          <li><a href="besonders.html">Highlights</a></li>
+          <li><a href="bausteine.html">Modules</a></li>
+          <li><a href="layout.html">Layout & designs</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Tools</h4>
+        <ul>
+          <li><a href="regie.html">Control</a></li>
+          <li><a href="builder.html">Design Builder</a></li>
+          <li><a href="obs.html">Recording & stream</a></li>
+          <li><a href="leaks.html">Leaks</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Help</h4>
+        <ul>
+          <li><a href="start.html">Quick start</a></li>
+          <li><a href="technik.html">Technical & help</a></li>
+          <li><a href="versionen.html">Versions</a></li>
+          <li><a href="https://discord.gg/69PYNucFFX" target="_blank" rel="noopener">Discord</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-unten">
+      <p>Private project, not an official product of EA or Codemasters. All trademarks belong to their respective owners.</p>
+      <p>
+        <a href="https://github.com/KERSEX/KERS_Overlay" target="_blank" rel="noopener">Project on GitHub</a> ·
+        <a href="https://github.com/KERSEX/KERS_Overlay/releases" target="_blank" rel="noopener">Releases</a> ·
+        <a href="https://github.com/KERSEX/KERS_Subsystems-Website" target="_blank" rel="noopener">Source of this site</a>
+      </p>
+    </div>
   </div>
 </footer>
 
-<script src="../assets/js/site.js?v=25"></script>
+<script src="../assets/js/site.js?v=26"></script>
 </body>
 </html>

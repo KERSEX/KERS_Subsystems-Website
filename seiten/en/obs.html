@@ -3,7 +3,7 @@
 
 <section class="seitenkopf">
   <div class="wrap">
-    <a class="zurueck" href="index.html">← Overview</a>
+    <nav class="pfad" aria-label="Breadcrumb"><a href="index.html">Overview</a><span aria-hidden="true">/</span><span>Tools</span><span aria-hidden="true">/</span><span>Recording &amp; stream</span></nav>
     <h1>Recording &amp; stream</h1>
     <p class="sub">Capturing the transparent HUD itself doesn't work — which is why there is a second window.</p>
   </div>
@@ -60,6 +60,13 @@
       password are only needed if OBS runs on another PC or asks for one. The
       <a href="regie.html">control page</a> then shows the <em>OBS</em> card: switch scenes, show and hide
       sources, audio, transitions, stream and recording. The password stays encrypted on the PC running KERS.
+    </div>
+    <div class="callout">
+      <b>The VirtualCam comes along.</b> The picture-in-picture runs in the OBS window too — rendered at the
+      size the module has in the layout, so it stays sharp at 1440p, and opaque so the colour key doesn’t
+      eat into it. The frame rate in the settings (<em>VirtualCam</em>) applies to both windows: to save
+      GPU load, set it to 60 or 30 there.
+      <a href="virtualcam.html">To the VirtualCam</a>
     </div>
   </div>
 </section>

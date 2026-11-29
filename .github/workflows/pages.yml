@@ -29,7 +29,7 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       # Das Hauptprojekt daneben legen - daraus kommen Namen und Reihenfolge der
       # Bausteine. Im Stand des neuesten Releases, nicht des Standardzweigs: die
@@ -65,7 +65,7 @@ jobs:
           fi
           echo "ref=$ref" >> "$GITHUB_OUTPUT"
 
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           repository: KERSEX/KERS_Overlay
           ref: ${{ steps.release.outputs.ref }}
@@ -92,9 +92,9 @@ jobs:
       # Der Workflow kann das nicht selbst nachholen - der Token darf Pages nicht
       # anlegen ("Resource not accessible by integration"). Solange es fehlt,
       # bricht dieser Schritt mit "Get Pages site failed: Not Found" ab.
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: .
       - id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5

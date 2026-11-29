@@ -69,10 +69,13 @@
     { key: "hotlaps", name: "Hotlap-Boxen", szene: ["quali"] },
     { key: "lowerthird", name: "Lower-Third", sicht: "lowerthird", szene: ["rennen", "quali"] },
     { key: "danger", name: "Gefahrenzone", sicht: "danger", szene: ["quali"] },
-    { key: "onboard", name: "Onboard", sicht: "onboard", szene: ["rennen", "quali"] },
+    // Onboard und VirtualCam teilen sich im Overlay die Ecke unten links (layoutStandard) -
+    // in der Vorschau zeigt deshalb das Rennen die VirtualCam, die Quali das Onboard.
+    { key: "onboard", name: "Onboard", sicht: "onboard", szene: ["quali"] },
     { key: "pitproj", name: "Pit-Projektion", sicht: "pitproj", szene: ["rennen"] },
     { key: "pitcards", name: "Boxenstopp-Karten", szene: ["rennen"] },
-    { key: "champ", name: "WM-Stand", szene: [] }
+    { key: "champ", name: "WM-Stand", szene: [] },
+    { key: "virtualcam", name: "VirtualCam", szene: ["rennen"] }
   ];
   const TEIL = {};
   TEILE.forEach((x) => { TEIL[x.key] = x; });
@@ -140,7 +143,7 @@
     tower: e("tl", 48, 10, 30), trackmap: e("tr", 12, 12, 42), racemsg: e("tc", 0, 22, 46), flbanner: e("tc", 0, 84, 47),
     lights: e("tc", 0, 170, 80), battles: e("bc", 0, 28, 40), hotlaps: e("bc", 0, 28, 40), lowerthird: e("bc", 0, 380, 41),
     danger: e("bc", 0, 230, 46), onboard: e("bl", 24, 28, 44), pitproj: e("bl", 24, 296, 44), pitcards: e("br", 24, 28, 45),
-    champ: e("br", 24, 40, 45)
+    champ: e("br", 24, 40, 45), virtualcam: e("bl", 24, 28, 44)
   };
   const LAYOUT_VORLAGEN = [
     { id: "standard", name: t("Standard", "Default"), L: STANDARD },
@@ -148,17 +151,17 @@
       tower: e("tl", 24, 10, 30, 0.85), trackmap: e("tr", 12, 12, 42, 0.75), racemsg: e("tc", 0, 16, 46, 0.9), flbanner: e("tc", 0, 70, 47, 0.9),
       lights: e("tc", 0, 150, 80, 0.85), battles: e("bc", 0, 20, 40, 0.85), hotlaps: e("bc", 0, 20, 40, 0.85), lowerthird: e("bc", 0, 300, 41, 0.9),
       danger: e("bc", 0, 190, 46, 0.85), onboard: e("bl", 16, 20, 44, 0.85), pitproj: e("bl", 16, 248, 44, 0.85), pitcards: e("br", 16, 20, 45, 0.85),
-      champ: e("br", 16, 24, 45, 0.85) } },
+      champ: e("br", 16, 24, 45, 0.85), virtualcam: e("bl", 16, 20, 44, 0.85) } },
     { id: "gespiegelt", name: t("Gespiegelt", "Mirrored"), L: {
       tower: e("tr", 24, 10, 30), trackmap: e("tl", 12, 12, 42), racemsg: e("tc", 0, 22, 46), flbanner: e("tc", 0, 84, 47),
       lights: e("tc", 0, 170, 80), battles: e("bc", 0, 28, 40), hotlaps: e("bc", 0, 28, 40), lowerthird: e("bc", 0, 380, 41),
       danger: e("bc", 0, 230, 46), onboard: e("br", 24, 28, 44), pitproj: e("br", 24, 296, 44), pitcards: e("bl", 24, 28, 45),
-      champ: e("bl", 24, 40, 45) } },
+      champ: e("bl", 24, 40, 45), virtualcam: e("br", 24, 28, 44) } },
     { id: "stream", name: t("Stream mit Facecam", "Stream with facecam"), L: {
       tower: e("tl", 24, 10, 30, 0.9), trackmap: e("tr", 12, 12, 42, 0.8), racemsg: e("tc", 0, 22, 46), flbanner: e("tc", 0, 84, 47),
       lights: e("tc", 0, 170, 80), battles: e("bc", -150, 28, 40, 0.9), hotlaps: e("bc", -150, 28, 40, 0.9), lowerthird: e("bc", -150, 340, 41),
       danger: e("bc", -150, 220, 46), onboard: e("rc", 24, 40, 44, 0.9), pitproj: e("rc", 24, -170, 44, 0.9), pitcards: e("tr", 24, 360, 45, 0.9),
-      champ: e("rc", 270, 40, 45, 0.85) } }
+      champ: e("rc", 270, 40, 45, 0.85), virtualcam: e("rc", 24, 40, 44, 0.9) } }
   ];
 
   /* ── Schriften ─────────────────────────────────────────────────────────── */
@@ -293,6 +296,25 @@
       return '<div class="m-karte m-pc"><div class="m-kopf">Pit Stop</div><div class="m-pc-body"><span class="m-farbe" style="--tc:' + farbe(FELD[5])
         + '"></span>Hamilton<span class="m-pc-zeit">2.4<small>s</small></span></div>'
         + '<div class="m-pc-fuss"><span>M → <b>H</b></span><span>' + t("Raus auf", "Exit") + " <b>P8</b></span></div></div>";
+    },
+    virtualcam(basis) {
+      // VirtualCam (ab 0.3.3) als Standbild in den Massen von VirtualCam.qml: Kopf mit
+      // Unterschrift, darunter 480 x 270 - Strecke mit Randsteinen, zwei Autos, Schilder.
+      const f1 = basis === "f1tv", a = FELD[4], b = FELD[6];
+      const auto = (f, x, y, w) => '<g transform="translate(' + x + " " + y + ") rotate(" + w + ')"><rect x="-11" y="-4.5" width="22" height="9" rx="3" fill="'
+        + farbe(f) + '"/><rect x="5" y="-5.5" width="4" height="11" rx="1" fill="#16181e"/><rect x="-10" y="-5.5" width="3" height="11" rx="1" fill="#16181e"/></g>';
+      const schild = (f, p, x, y) => '<span class="m-vc-schild" style="left:' + x + "%;top:" + y + "%;--tc:" + farbe(f) + '">'
+        + (f1 ? "<b" + (p === 1 ? ' class="p1"' : "") + ">" + p + "</b>" : "") + "<i></i>" + (f1 ? "" : "P" + p + " ") + f[1].toUpperCase() + "</span>";
+      const bahn = "M-30 262C110 238 180 168 252 128S392 82 520 84";
+      return '<div class="m-karte m-vc"><div class="m-vc-kopf"><i></i><span>' + (f1 ? "Battle for P5" : "Fight for P5") + "</span><em>Virtual Cam</em></div>"
+        + '<div class="m-vc-bild"><svg viewBox="0 0 478 269" preserveAspectRatio="xMidYMid slice" aria-hidden="true">'
+        + '<rect width="478" height="269" fill="#14181d"/><rect width="478" height="58" fill="#0c0e13"/>'
+        + '<path d="' + bahn + '" stroke="#cdd2dc" stroke-width="66" fill="none"/>'
+        + '<path d="' + bahn + '" stroke="#30343c" stroke-width="60" fill="none"/>'
+        + '<path d="M70 214C140 186 190 140 240 112" stroke="#e2e4e8" stroke-width="7" fill="none"/>'
+        + '<path d="M70 214C140 186 190 140 240 112" stroke="#cd2626" stroke-width="7" stroke-dasharray="9 9" fill="none"/>'
+        + auto(a, 212, 156, -32) + auto(b, 176, 186, -36) + "</svg>"
+        + schild(a, 5, 44, 47) + schild(b, 6, 37, 60) + "</div></div>";
     },
     champ() {
       let h = '<div class="m-karte m-champ"><div class="m-kopf">' + t("Fahrerwertung", "Drivers' standings") + "</div>";
@@ -502,6 +524,7 @@
     buehne.classList.toggle("stil-kers", basis !== "f1tv");
     TEILE.forEach((x) => {
       if (x.key === "tower") TE.tower.inhalt.innerHTML = basis === "f1tv" ? MOCK.towerF1() : MOCK.towerKers();
+      else if (x.key === "virtualcam") TE.virtualcam.inhalt.innerHTML = MOCK.virtualcam(basis);
       else if (!TE[x.key].inhalt.firstChild) TE[x.key].inhalt.innerHTML = MOCK[x.key]();
     });
     punkteAufDieKarte();

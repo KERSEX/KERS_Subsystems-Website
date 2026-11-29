@@ -6,21 +6,36 @@
 
 @font-face { font-family:'Inter'; src:url('../fonts/Inter.woff2') format('woff2'); font-weight:100 900; font-style:normal; font-display:swap; }
 @font-face { font-family:'Teko';  src:url('../fonts/Teko.woff2')  format('woff2'); font-weight:300 700; font-style:normal; font-display:swap; }
+/* Titillium Web (OFL, liegt dem Overlay bei; Lizenz in assets/fonts/TitilliumWeb-OFL.txt) -
+   die Schrift des Designs "F1 TV" und seiner VirtualCam. */
+@font-face{font-family:'Titillium Web';src:url('../fonts/TitilliumWeb-Regular.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'Titillium Web';src:url('../fonts/TitilliumWeb-SemiBold.woff2') format('woff2');font-weight:600;font-display:swap}
+@font-face{font-family:'Titillium Web';src:url('../fonts/TitilliumWeb-Bold.woff2') format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:'Titillium Web';src:url('../fonts/TitilliumWeb-Black.woff2') format('woff2');font-weight:900;font-display:swap}
 
 :root{
   --bg:#0e0e13;
   --bg-2:#12121a;
+  --bg-3:#17171f;
   --panel:rgba(24,24,33,.9);
   --panel-alt:rgba(16,16,23,.9);
   --line:rgba(255,255,255,.09);
   --line-soft:rgba(255,255,255,.05);
+  --line-strong:rgba(255,255,255,.18);
   --text:#ffffff;
+  --text-2:#d4d4de;
   --muted:#a6a6b4;
   --accent:#e10600;
+  --accent-hell:#ff3b2f;
   --accent-glow:rgba(225,6,0,.5);
+  --gruen:#2ad04b;
   --radius:10px;
+  --radius-gross:16px;
   --shadow:0 12px 30px rgba(0,0,0,.55);
-  --wrap:1180px;
+  --shadow-gross:0 30px 70px rgba(0,0,0,.6);
+  --wrap:1200px;
+  --nav-h:68px;
+  --weich:cubic-bezier(.2,.8,.3,1);
 
   /* Teamfarben — 1:1 aus dem Overlay */
   --t-redbull:#3671C6; --t-mclaren:#FF8000; --t-ferrari:#E80020; --t-mercedes:#27F4D2;
@@ -28,17 +43,20 @@
 }
 
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:84px}
-@media (prefers-reduced-motion:reduce){ html{scroll-behavior:auto} *{animation-duration:.001ms!important;transition-duration:.001ms!important} }
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--nav-h) + 16px);color-scheme:dark}
+@media (prefers-reduced-motion:reduce){ html{scroll-behavior:auto} *{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important} }
 
+/* Ein feines Korn auf dem Hintergrund - die Flaechen wirken sonst wie Plastik. */
 body{
   font-family:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
-  background:var(--bg); color:var(--text);
-  line-height:1.65; -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;
+  color:var(--text);line-height:1.65;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
   overflow-x:hidden;
+  background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='k'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .035 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23k)'/%3E%3C/svg%3E");
 }
 img{max-width:100%;height:auto;display:block}
 a{color:inherit}
+::selection{background:rgba(225,6,0,.55);color:#fff}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
 code{font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:.88em;
   background:rgba(255,255,255,.07);border:1px solid var(--line-soft);border-radius:5px;padding:.1em .42em;color:#e8e8ef}
 
@@ -48,30 +66,76 @@ code{font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:.88em
 .skip{position:absolute;left:-9999px;top:0;background:var(--accent);color:#fff;padding:.7rem 1.2rem;z-index:200}
 .skip:focus{left:0}
 
+/* ── Seitenwechsel ────────────────────────────────────────────────────────── */
+/* Zwischen zwei Seiten blendet der Inhalt weich ueber, die Kopfzeile bleibt stehen
+   (View Transitions; wo der Browser sie nicht kennt, wechselt die Seite wie immer). */
+@view-transition{navigation:auto}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.26s}
+.nav{view-transition-name:kopf}
+@media (prefers-reduced-motion:reduce){ @view-transition{navigation:none} }
+
 /* ── Kopfzeile ────────────────────────────────────────────────────────────── */
-.nav{position:fixed;inset:0 0 auto 0;z-index:100;transition:background .3s ease,border-color .3s ease,backdrop-filter .3s ease;
-  border-bottom:1px solid transparent}
-.nav.solid{background:rgba(11,11,15,.82);backdrop-filter:blur(14px);border-bottom-color:var(--line)}
-.nav-in{display:flex;align-items:center;justify-content:space-between;gap:1rem;height:68px}
+.nav{position:fixed;inset:0 0 auto 0;z-index:100;border-bottom:1px solid transparent;
+  transition:background .3s ease,border-color .3s ease,backdrop-filter .3s ease}
+.nav.solid{background:rgba(11,11,15,.8);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);
+  border-bottom-color:var(--line)}
+/* Wie weit die Seite gelesen ist - eine rote Linie unter der Kopfzeile. */
+@supports (animation-timeline:scroll()){
+  .nav::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;transform-origin:0 50%;transform:scaleX(0);
+    background:linear-gradient(90deg,var(--accent),var(--accent-hell));box-shadow:0 0 10px var(--accent-glow);
+    animation:gelesen linear both;animation-timeline:scroll(root)}
+  @keyframes gelesen{to{transform:scaleX(1)}}
+}
+.nav-in{display:flex;align-items:center;justify-content:space-between;gap:1rem;height:var(--nav-h)}
 
 .brand{display:flex;align-items:center;gap:.6rem;text-decoration:none;flex-shrink:0}
-.brand img{filter:drop-shadow(0 0 10px var(--accent-glow))}
+.brand img{filter:drop-shadow(0 0 10px var(--accent-glow));transition:transform .4s var(--weich)}
+.brand:hover img{transform:rotate(-8deg) scale(1.06)}
 .brand-txt{font-family:'Teko',sans-serif;font-size:1.6rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;line-height:1}
 .brand-thin{color:var(--muted);font-weight:300;margin-left:.4rem}
 
-.menu{display:flex;align-items:center;gap:1.6rem}
-.menu a{text-decoration:none;font-size:.9rem;font-weight:500;color:var(--muted);transition:color .2s}
-.menu a:hover,.menu a:focus-visible{color:#fff}
-.menu .btn{color:#fff}
-/* Builder: kleiner Akzent, damit das neue Werkzeug auffaellt */
-.menu .menu-builder{color:#fff}
-.menu .menu-builder::before{content:"";display:inline-block;width:6px;height:6px;margin-right:.45rem;border-radius:2px;
-  vertical-align:.15em;background:var(--accent);box-shadow:0 0 8px var(--accent-glow)}
-/* Leaks: ein pulsierender Punkt, solange dort etwas Unveroeffentlichtes steht */
-.menu-punkt{display:inline-block;width:7px;height:7px;margin-left:.4rem;border-radius:50%;vertical-align:.18em;
-  background:var(--accent);animation:pulse 2.4s ease-out infinite}
+.menu{display:flex;align-items:center;gap:.35rem}
+.menu>a,.gruppe-knopf{position:relative;display:inline-flex;align-items:center;gap:.35rem;padding:.5rem .7rem;border-radius:8px;
+  text-decoration:none;font:500 .9rem/1 'Inter',sans-serif;color:var(--muted);background:none;border:0;cursor:pointer;
+  transition:color .2s,background .2s}
+.menu>a:hover,.menu>a:focus-visible,.gruppe-knopf:hover,.gruppe-knopf:focus-visible,.gruppe.offen>.gruppe-knopf{color:#fff;background:rgba(255,255,255,.05)}
+/* Die eigene Seite: weiss, mit rotem Strich darunter */
+.menu>a[aria-current="page"],.gruppe[data-aktiv]>.gruppe-knopf{color:#fff}
+.menu>a[aria-current="page"]::after,.gruppe[data-aktiv]>.gruppe-knopf::after{content:"";position:absolute;left:.7rem;right:.7rem;bottom:.1rem;
+  height:2px;border-radius:2px;background:var(--accent);box-shadow:0 0 8px var(--accent-glow)}
+.gruppe-knopf svg{width:10px;height:10px;transition:transform .25s var(--weich)}
+.gruppe.offen>.gruppe-knopf svg{transform:rotate(180deg)}
+.menu .menu-neu{display:inline-block;width:6px;height:6px;border-radius:2px;background:var(--accent);box-shadow:0 0 8px var(--accent-glow)}
 
-.burger{display:none;background:none;border:0;padding:.5rem;cursor:pointer}
+/* Gruppen: ein Feld mit kurzer Beschreibung je Seite. Geht ohne Skript ueber
+   :hover/:focus-within auf; das Skript ergaenzt Klick, Esc und aria-expanded. */
+.gruppe{position:relative}
+.gruppe-panel{position:absolute;left:50%;top:calc(100% + 10px);min-width:23rem;padding:.45rem;display:grid;gap:.15rem;
+  background:#121219;border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow-gross),0 0 0 1px rgba(0,0,0,.4);
+  opacity:0;visibility:hidden;transform:translate(-50%,6px);
+  transition:opacity .2s ease,transform .25s var(--weich),visibility 0s linear .25s}
+.gruppe-panel::before{content:"";position:absolute;left:0;right:0;top:-12px;height:12px}   /* Bruecke fuer die Maus */
+.gruppe:hover>.gruppe-panel,.gruppe:focus-within>.gruppe-panel,.gruppe.offen>.gruppe-panel{opacity:1;visibility:visible;
+  transform:translate(-50%,0);transition:opacity .2s ease,transform .25s var(--weich),visibility 0s}
+.gruppe.zu>.gruppe-panel{opacity:0!important;visibility:hidden!important}
+.gruppe-panel a{display:grid;gap:.1rem;padding:.65rem .85rem .7rem;border-radius:9px;text-decoration:none;position:relative;
+  transition:background .2s}
+.gruppe-panel a:hover,.gruppe-panel a:focus-visible{background:rgba(255,255,255,.06)}
+.gruppe-panel b{display:flex;align-items:center;gap:.5rem;font-size:.92rem;font-weight:600;color:#fff}
+.gruppe-panel small{font-size:.78rem;line-height:1.45;color:var(--muted)}
+.gruppe-panel a[aria-current="page"]{background:rgba(225,6,0,.1)}
+.gruppe-panel a[aria-current="page"]::before{content:"";position:absolute;left:0;top:.7rem;bottom:.7rem;width:3px;border-radius:2px;background:var(--accent)}
+.gruppe-panel .etikett{margin-left:0}
+
+.menu-rechts{display:flex;align-items:center;gap:.55rem;margin-left:.6rem}
+/* Die Version, die der Knopf daneben laedt - fuehrt zu den Versionen */
+.stand{display:inline-flex;align-items:center;gap:.4rem;padding:.3rem .6rem;border:1px solid var(--line);border-radius:999px;
+  font:600 .72rem/1 'Inter',sans-serif;letter-spacing:.4px;color:var(--muted);text-decoration:none;font-variant-numeric:tabular-nums;
+  transition:color .2s,border-color .2s,background .2s}
+.stand::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--gruen);box-shadow:0 0 8px rgba(42,208,75,.7)}
+.stand:hover,.stand:focus-visible,.stand[aria-current="page"]{color:#fff;border-color:var(--line-strong);background:rgba(255,255,255,.05)}
+
+.burger{display:none;background:none;border:0;padding:.5rem;cursor:pointer;border-radius:8px}
 .burger span{display:block;width:22px;height:2px;background:#fff;border-radius:2px;transition:transform .25s,opacity .25s}
 .burger span+span{margin-top:5px}
 .burger[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
@@ -83,8 +147,8 @@ code{font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:.88em
   position:relative;overflow:hidden;
   display:inline-block;text-decoration:none;font-weight:600;letter-spacing:.3px;
   background:var(--accent);color:#fff;border:1px solid var(--accent);
-  padding:.6rem 1.15rem;border-radius:7px;font-size:.9rem;
-  transition:transform .18s ease,box-shadow .2s ease,background .2s ease;
+  padding:.6rem 1.15rem;border-radius:8px;font-size:.9rem;cursor:pointer;
+  transition:transform .18s ease,box-shadow .2s ease,background .2s ease,border-color .2s ease;
 }
 /* Glanz, der beim Zeigen einmal durchlaeuft */
 .btn::after{content:"";position:absolute;inset:0;pointer-events:none;
@@ -94,34 +158,50 @@ code{font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:.88em
 .btn:hover,.btn:focus-visible{transform:translateY(-2px);box-shadow:0 8px 22px rgba(225,6,0,.38);background:#f21200}
 .btn-sm{padding:.45rem .9rem;font-size:.85rem}
 .btn-lg{padding:.85rem 1.7rem;font-size:1rem}
-.btn-ghost{background:transparent;border-color:var(--line);color:#fff}
-.btn-ghost:hover,.btn-ghost:focus-visible{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.3);box-shadow:none}
+.btn-ghost{background:rgba(255,255,255,.02);border-color:var(--line);color:#fff}
+.btn-ghost:hover,.btn-ghost:focus-visible{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.3);box-shadow:none}
 .btn-dl{padding-block:.7rem;line-height:1.2;min-width:14rem}
 .btn-dl small{display:block;font-size:.7rem;font-weight:500;letter-spacing:.4px;opacity:.85;margin-top:.15rem}
 @media (max-width:560px){ .btn-dl{min-width:0;width:100%} .download .cta-haupt{width:100%} }
 
+/* Ein Text-Verweis mit Pfeil, der beim Zeigen nach rechts rueckt */
+.weiter{display:inline-flex;align-items:center;gap:.4rem;font-size:.85rem;font-weight:700;letter-spacing:.4px;
+  color:var(--accent);text-decoration:none}
+.weiter::after{content:"→";transition:transform .25s var(--weich)}
+.weiter:hover::after,.weiter:focus-visible::after{transform:translateX(4px)}
+
 /* ── Hero ─────────────────────────────────────────────────────────────────── */
-.hero{position:relative;padding:11rem 0 6rem;overflow:hidden}
-.hero-glow{position:absolute;top:-25%;left:50%;width:1100px;height:1100px;transform:translateX(-50%);
-  background:radial-gradient(circle,rgba(225,6,0,.16) 0%,rgba(225,6,0,.05) 38%,transparent 68%);
+.hero{position:relative;padding:10.5rem 0 7rem;overflow:hidden;isolation:isolate}
+.hero-glow{position:absolute;top:-25%;left:50%;width:1100px;height:1100px;transform:translateX(-50%);z-index:-1;
+  background:radial-gradient(circle,rgba(225,6,0,.17) 0%,rgba(225,6,0,.05) 38%,transparent 68%);
   pointer-events:none;animation:glut 14s ease-in-out infinite}
 @keyframes glut{
   0%,100%{transform:translateX(-50%) scale(1);opacity:.85}
   50%    {transform:translateX(-46%) scale(1.12);opacity:1}
 }
-.hero-grid-bg{position:absolute;inset:0;pointer-events:none;opacity:.5;
+.hero-grid-bg{position:absolute;inset:0;pointer-events:none;opacity:.45;z-index:-1;
   background-image:linear-gradient(var(--line-soft) 1px,transparent 1px),linear-gradient(90deg,var(--line-soft) 1px,transparent 1px);
   background-size:64px 64px;
   -webkit-mask-image:radial-gradient(ellipse 80% 60% at 50% 25%,#000 30%,transparent 75%);
           mask-image:radial-gradient(ellipse 80% 60% at 50% 25%,#000 30%,transparent 75%)}
+/* Der Boden: ein Raster, das in die Tiefe laeuft und langsam auf einen zukommt -
+   mit einer roten Kante am Horizont wie Bremslichter in der Ferne. */
+.hero-boden{position:absolute;left:-20%;right:-20%;bottom:0;height:46%;z-index:-1;pointer-events:none;perspective:520px;overflow:hidden;
+  -webkit-mask-image:linear-gradient(transparent,#000 30%,#000 70%,transparent);mask-image:linear-gradient(transparent,#000 30%,#000 70%,transparent)}
+.hero-boden::before{content:"";position:absolute;inset:-60% 0 0;transform:rotateX(72deg);transform-origin:50% 100%;
+  background-image:linear-gradient(rgba(225,6,0,.22) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px);
+  background-size:80px 80px;animation:boden 2.6s linear infinite}
+.hero-boden::after{content:"";position:absolute;left:0;right:0;top:0;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(225,6,0,.7) 30%,rgba(255,90,60,.9) 50%,rgba(225,6,0,.7) 70%,transparent);
+  box-shadow:0 0 24px 4px rgba(225,6,0,.35)}
+@keyframes boden{to{background-position:0 80px,0 0}}
 .hero-in{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:3.5rem;align-items:center}
 
 @keyframes pulse{0%{transform:scale(.9);box-shadow:0 0 0 0 rgba(225,6,0,.7)}70%{transform:scale(1);box-shadow:0 0 0 6px rgba(225,6,0,0)}100%{transform:scale(.9);box-shadow:0 0 0 0 rgba(225,6,0,0)}}
 
 .hero h1{font-family:'Teko',sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:1px;
-  font-size:clamp(3rem,6.4vw,4.8rem);line-height:.94;margin-bottom:1.3rem}
-.hero h1 em{font-style:normal;color:var(--accent);text-shadow:0 0 32px var(--accent-glow);
-  display:inline-block}
+  font-size:clamp(3.1rem,6.6vw,5.1rem);line-height:.92;margin-bottom:1.3rem}
+.hero h1 em{font-style:normal;color:var(--accent);text-shadow:0 0 32px var(--accent-glow);display:inline-block}
 .lead{font-size:1.08rem;color:#cfcfda;max-width:34rem}
 .lead strong{color:#fff;font-weight:600}
 
@@ -141,21 +221,32 @@ code{font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:.88em
 
 .hero-facts{list-style:none;display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:2.4rem;
   margin-top:2.8rem;padding-top:1.8rem;border-top:1px solid var(--line)}
-.hero-facts strong{display:block;font-family:'Teko',sans-serif;font-size:2.2rem;font-weight:700;
+.hero-facts strong{display:block;font-family:'Teko',sans-serif;font-size:2.3rem;font-weight:700;
   line-height:1;color:#fff;font-variant-numeric:tabular-nums}
 .hero-facts>li>span{font-size:.8rem;color:var(--muted)}
 .hero-facts strong span{font:inherit;color:inherit}   /* Zahl kommt aus tools/bausteine.py */
 
+/* Kleine Plakette ueber der Ueberschrift: was gerade neu ist */
+.bald{display:inline-flex;align-items:center;gap:.6rem;margin-bottom:1.4rem;padding:.3rem .95rem .3rem .32rem;
+  border-radius:999px;border:1px solid rgba(225,6,0,.45);background:rgba(225,6,0,.08);
+  font-size:.86rem;font-weight:500;color:#e8e8ef;text-decoration:none;
+  transition:border-color .25s ease,background .25s ease,box-shadow .3s ease}
+.bald b{background:var(--accent);color:#fff;border-radius:999px;padding:.18rem .62rem;
+  font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.9px}
+.bald i{font-style:normal;color:var(--accent);transition:transform .25s ease}
+.bald:hover,.bald:focus-visible{border-color:var(--accent);background:rgba(225,6,0,.14);box-shadow:0 0 22px rgba(225,6,0,.22)}
+.bald:hover i,.bald:focus-visible i{transform:translateX(3px)}
+
 /* ── Tower-Nachbau ────────────────────────────────────────────────────────── */
-.hero-demo{perspective:1400px}
+.hero-demo{position:relative;perspective:1400px}
 .tower{
-  border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:visible;
+  border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow-gross);overflow:visible;
   transform:rotateY(-9deg) rotateX(3deg) translateZ(0);transform-origin:left center;
   background:rgba(14,14,19,.94);
 }
 .tower-head{display:flex;align-items:center;gap:.9rem;padding:.85rem 1.1rem;
   background:linear-gradient(90deg,rgba(22,22,30,1) 0%,rgba(40,40,50,1) 100%);
-  border-bottom:3px solid var(--accent)}
+  border-bottom:3px solid var(--accent);border-radius:var(--radius) var(--radius) 0 0}
 .live{display:inline-flex;align-items:center;gap:.45rem;font-size:.72rem;font-weight:700;letter-spacing:1.5px;color:var(--accent)}
 .live .pulse{width:9px;height:9px;border-radius:50%;background:var(--accent);box-shadow:0 0 8px var(--accent-glow);animation:pulse 1.5s infinite}
 .champ-title{font-family:'Teko',sans-serif;font-size:1.75rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;line-height:1}
@@ -218,9 +309,24 @@ code{font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:.88em
   border-radius:5px;z-index:6}
 
 .demo-caption{margin-top:.9rem;font-size:.75rem;color:var(--muted);text-align:center;letter-spacing:.3px}
+.demo-caption a{color:var(--accent);text-decoration:none;font-weight:600}
+.demo-caption a:hover{text-decoration:underline}
+
+/* Die VirtualCam im Kopfbereich: liegt vor dem Tower wie im echten HUD unten links. */
+.hero-vcam{position:absolute;left:-9%;bottom:-11%;width:min(52%,340px);z-index:8;
+  filter:drop-shadow(0 26px 40px rgba(0,0,0,.65))}
+.hero-vcam .vc{box-shadow:0 0 0 1px rgba(0,0,0,.5)}
+.hero-vcam-text{position:absolute;left:0;top:calc(100% + .55rem);display:inline-flex;align-items:center;gap:.45rem;white-space:nowrap;
+  font-size:.74rem;font-weight:600;letter-spacing:.3px;color:var(--muted);text-decoration:none;transition:color .2s}
+.hero-vcam-text b{color:#fff}
+.hero-vcam-text:hover,.hero-vcam-text:focus-visible{color:#fff}
+.hero-vcam-text i{font-style:normal;color:var(--accent);transition:transform .25s var(--weich)}
+.hero-vcam-text:hover i{transform:translateX(3px)}
+/* Die Unterschrift steht rechts neben der VirtualCam, nicht hinter ihr. */
+.hero-demo>.demo-caption{text-align:right;padding:0 .4rem 0 52%}
 
 /* ── Abschnitte ───────────────────────────────────────────────────────────── */
-.sec{padding:5.5rem 0;position:relative}
+.sec{padding:6rem 0;position:relative}
 /* Feine Kante zwischen den Abschnitten, in der Mitte am hellsten */
 .sec+.sec::before,.band+.sec::before{content:"";position:absolute;left:50%;top:0;
   transform:translateX(-50%);width:min(100% - 2.5rem,var(--wrap));height:1px;
@@ -236,13 +342,16 @@ code{font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:.88em
 .mitte .kicker,.dl-in .kicker{justify-content:center}
 .dl-in .kicker::after{max-width:6rem}
 h2{font-family:'Teko',sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:1px;
-  font-size:clamp(2.2rem,4.4vw,3.4rem);line-height:1;margin-bottom:.9rem}
+  font-size:clamp(2.3rem,4.6vw,3.6rem);line-height:.98;margin-bottom:.9rem}
+h2 em{font-style:normal;color:var(--accent);text-shadow:0 0 28px var(--accent-glow)}
 .sub{color:var(--muted);max-width:44rem;font-size:1.02rem}
 h3{font-family:'Teko',sans-serif;font-weight:600;text-transform:uppercase;letter-spacing:1.2px;font-size:1.5rem;line-height:1.1;margin-bottom:.5rem}
 
 /* Drei-Spalten-Band */
 .band{padding:3.5rem 0;background:var(--bg-2);border-block:1px solid var(--line-soft)}
 .trio{display:grid;grid-template-columns:repeat(3,1fr);gap:2.5rem}
+.trio article{position:relative;padding-left:1.4rem;border-left:1px solid var(--line)}
+.trio article::before{content:"";position:absolute;left:-1px;top:.2rem;width:2px;height:1.6rem;background:var(--accent);box-shadow:0 0 10px var(--accent-glow)}
 .trio p{color:var(--muted);font-size:.95rem}
 .trio a{color:var(--accent);text-decoration:none;font-weight:600}
 .trio a:hover{text-decoration:underline}
@@ -284,11 +393,16 @@ h3{font-family:'Teko',sans-serif;font-weight:600;text-transform:uppercase;letter
    mit leichtem Verlauf, darueber eine Kopfleiste mit eigenem Verlauf und einer
    roten Kante darunter - dasselbe Muster wie .leaderboard-header in tower.css.
    ════════════════════════════════════════════════════════════════════════════ */
-.thema,.way,.card,.steps li{
+.thema,.way,.card,.steps li,.zl-karte{
   background:linear-gradient(180deg,rgba(26,26,35,.92),rgba(16,16,23,.92));
   border:1px solid var(--line);border-radius:var(--radius);
   box-shadow:0 10px 26px rgba(0,0,0,.45);overflow:hidden;
   transition:transform .25s ease,border-color .25s ease,box-shadow .3s ease}
+/* Ein Lichtkegel folgt der Maus (--mx/--my setzt site.js) */
+.thema::after,.way::after,.card::after,.steps li::after,.zl-karte::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;
+  background:radial-gradient(420px circle at var(--mx,50%) var(--my,0%),rgba(225,6,0,.12),transparent 45%);
+  transition:opacity .3s ease}
+.thema:hover::after,.way:hover::after,.card:hover::after,.steps li:hover::after,.zl-karte:hover::after{opacity:1}
 
 /* Die Kopfleiste jedes Kastens */
 .thema>h3,.way>h3,.card>summary,.steps li>h3{
@@ -305,11 +419,11 @@ h3{font-family:'Teko',sans-serif;font-weight:600;text-transform:uppercase;letter
 .thema>p,.way>p:first-of-type,.steps li>p:first-of-type{padding-top:1.1rem}
 
 /* Anheben beim Zeigen, mit rotem Schein statt nur hellerem Rand */
-.thema:hover,.way:hover,.steps li:hover{transform:translateY(-3px);
+.thema:hover,.way:hover,.steps li:hover,.zl-karte:hover{transform:translateY(-3px);
   border-color:rgba(225,6,0,.3);box-shadow:0 14px 34px rgba(0,0,0,.5),0 0 22px rgba(225,6,0,.12)}
 
 /* ── Startseite: das Themen-Raster ────────────────────────────────────────── */
-.themen{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));
+.themen{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(270px,100%),1fr));
   gap:1.1rem;margin-top:3rem}
 .thema{display:flex;flex-direction:column;text-decoration:none;position:relative}
 .thema>p{color:var(--muted);font-size:.92rem;flex:1;margin-bottom:1rem}
@@ -318,29 +432,38 @@ h3{font-family:'Teko',sans-serif;font-weight:600;text-transform:uppercase;letter
 .thema-mehr::after{content:" →";transition:transform .25s ease;display:inline-block}
 .thema:hover .thema-mehr::after{transform:translateX(.3rem)}
 .thema:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-/* Die Builder-Kachel steht vorn und leuchtet etwas */
+/* Neues steht vorn und leuchtet etwas */
 .thema-neu{border-color:rgba(225,6,0,.38);box-shadow:0 10px 26px rgba(0,0,0,.45),0 0 26px rgba(225,6,0,.12)}
 .thema-neu>h3{border-bottom-color:var(--accent)}
-.demo-caption a{color:var(--accent);text-decoration:none;font-weight:600}
-.demo-caption a:hover{text-decoration:underline}
+/* Die Gruppe ueber einer Reihe von Kacheln */
+.themen-gruppe{grid-column:1/-1;display:flex;align-items:center;gap:.8rem;margin-top:1.2rem;
+  font-size:.72rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--muted)}
+.themen-gruppe:first-child{margin-top:0}
+.themen-gruppe::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--line),transparent)}
 
 /* ── Unterseiten: der Kopf über dem Inhalt ────────────────────────────────── */
-.seitenkopf{padding:8.5rem 0 0;position:relative}
+.seitenkopf{padding:9rem 0 0;position:relative;isolation:isolate;overflow-x:clip}   /* der Schein darf rechts nicht hinausragen */
+/* Ein ruhiger Schein oben rechts und eine Ideallinie, die durch den Kopf laeuft */
+.seitenkopf::before{content:"";position:absolute;right:-10%;top:-40%;width:900px;height:700px;z-index:-1;pointer-events:none;
+  background:radial-gradient(closest-side,rgba(225,6,0,.13),transparent 70%)}
+.seitenkopf::after{content:"";position:absolute;left:0;right:0;top:0;height:100%;z-index:-1;pointer-events:none;opacity:.5;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 320' preserveAspectRatio='none'%3E%3Cpath d='M-20 250 C 260 250 300 120 520 120 S 820 230 1000 200 S 1260 60 1460 70' fill='none' stroke='%23e10600' stroke-opacity='.35' stroke-width='1.5' stroke-dasharray='2 7'/%3E%3C/svg%3E") center/100% 100% no-repeat;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 40%,#000 85%,transparent);mask-image:linear-gradient(90deg,transparent,#000 40%,#000 85%,transparent)}
 .seitenkopf h1{font-family:'Teko',sans-serif;font-weight:700;text-transform:uppercase;
-  letter-spacing:1px;font-size:clamp(2.4rem,5vw,3.6rem);line-height:1;margin:.6rem 0 .8rem}
-.seitenkopf .sub{max-width:44rem}
-.zurueck{display:inline-block;font-size:.8rem;font-weight:600;letter-spacing:.6px;
+  letter-spacing:1px;font-size:clamp(2.6rem,5.4vw,4rem);line-height:.95;margin:.7rem 0 .9rem}
+.seitenkopf h1 em{font-style:normal;color:var(--accent);text-shadow:0 0 28px var(--accent-glow)}
+.seitenkopf .sub{max-width:46rem;font-size:1.06rem}
+.zurueck{display:inline-flex;align-items:center;gap:.45rem;font-size:.8rem;font-weight:600;letter-spacing:.6px;
   color:var(--muted);text-decoration:none;transition:color .2s}
 .zurueck:hover,.zurueck:focus-visible{color:var(--accent)}
+.pfad{display:flex;flex-wrap:wrap;align-items:center;gap:.45rem;font-size:.78rem;font-weight:600;letter-spacing:.5px;color:var(--muted)}
+.pfad a{color:var(--muted);text-decoration:none;transition:color .2s}
+.pfad a:hover,.pfad a:focus-visible{color:#fff}
+.pfad span[aria-hidden]{opacity:.5}
 /* Der erste Abschnitt sitzt direkt unter dem Kopf - sonst klafft dort eine Lücke. */
-.seitenkopf+.sec{padding-top:2.8rem}
+.seitenkopf+.sec{padding-top:3rem}
 
-/* Der aktive Punkt in der Navigation */
-.menu a[aria-current="page"]{color:#fff}
-.menu a[aria-current="page"]::after{content:"";display:block;height:2px;margin-top:3px;
-  background:var(--accent);border-radius:2px}
-
-/* Baustein-Karten - aufklappbar (<details>), zugeklappt passen alle 13 auf einen Blick */
+/* Baustein-Karten - aufklappbar (<details>), zugeklappt passen alle auf einen Blick */
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr));gap:1.1rem;margin-top:3rem;
   align-items:start}   /* start, damit nur die geoeffnete Karte waechst und nicht die ganze Reihe */
 .card{position:relative}
@@ -411,7 +534,6 @@ h3{font-family:'Teko',sans-serif;font-weight:600;text-transform:uppercase;letter
 .checks li::before{content:"";position:absolute;left:0;top:.55rem;width:11px;height:11px;border-radius:3px;
   background:var(--accent);box-shadow:0 0 10px var(--accent-glow)}
 
-.anchor-demo{}
 .anchor-frame{position:relative;aspect-ratio:16/10;background:
   linear-gradient(rgba(255,255,255,.028) 1px,transparent 1px) 0 0/32px 32px,
   linear-gradient(90deg,rgba(255,255,255,.028) 1px,transparent 1px) 0 0/32px 32px,
@@ -430,11 +552,15 @@ h3{font-family:'Teko',sans-serif;font-weight:600;text-transform:uppercase;letter
   background:rgba(24,24,33,.96);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:8px;
   box-shadow:var(--shadow);transition:left .55s cubic-bezier(.65,0,.35,1),top .55s cubic-bezier(.65,0,.35,1)}
 
-/* OBS */
+/* Karten mit Nummer: Regie, OBS, Builder */
 .ways{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:1.3rem;margin-top:3rem}
 .way{position:relative;display:flex;flex-direction:column}
 /* Sechs Karten: drei je Reihe statt vier plus zwei */
 .ways.drei{grid-template-columns:repeat(3,minmax(0,1fr))}
+/* Eine Karte ueber die ganze Breite - fuer das, was neu dazugekommen ist */
+.way.breit{grid-column:1/-1;border-color:rgba(225,6,0,.35);box-shadow:0 10px 26px rgba(0,0,0,.45),0 0 26px rgba(225,6,0,.1)}
+.way.breit>h3{border-bottom-color:var(--accent)}
+.way.breit p{max-width:62rem}
 /* Die Nummer sitzt in der Kopfleiste, gross und in der Akzentfarbe */
 .way-no{position:absolute;top:.55rem;right:1.1rem;z-index:1;
   font-family:'Teko',sans-serif;font-size:2.4rem;font-weight:700;line-height:1;
@@ -443,7 +569,8 @@ h3{font-family:'Teko',sans-serif;font-weight:600;text-transform:uppercase;letter
 .way>h3{padding-right:3.4rem}
 .way p{color:var(--muted);font-size:.95rem}
 .way>p+p{margin-top:.9rem}
-.way>p:last-child{padding-bottom:1.3rem}
+.way>p:last-child,.way>.weiter:last-child{padding-bottom:1.3rem}
+.way>.weiter{margin:1rem 1.3rem 0}
 .way-note{border-top:1px solid var(--line-soft);margin-top:1rem;padding-top:.9rem;
   font-size:.88rem!important}
 .way em{color:#fff;font-style:normal;font-weight:600}
@@ -501,7 +628,8 @@ h3{font-family:'Teko',sans-serif;font-weight:600;text-transform:uppercase;letter
 
 /* Hilfe */
 .faq{margin-top:2.5rem;display:grid;gap:.6rem}
-.faq details{background:var(--panel-alt);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.faq details{background:var(--panel-alt);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;transition:border-color .25s}
+.faq details[open]{border-color:rgba(225,6,0,.28)}
 .faq summary{cursor:pointer;padding:1.1rem 3rem 1.1rem 1.4rem;font-weight:600;font-size:1rem;position:relative;list-style:none}
 .faq summary::-webkit-details-marker{display:none}
 .faq summary::after{content:"";position:absolute;right:1.4rem;top:1.45rem;width:9px;height:9px;
@@ -515,7 +643,7 @@ h3{font-family:'Teko',sans-serif;font-weight:600;text-transform:uppercase;letter
 .help-more a:hover{text-decoration:underline}
 
 /* ── Abschluss: Community und Download in einem Abschnitt ─────────────────── */
-.download{padding:6.5rem 0 7rem;text-align:center;position:relative;overflow:hidden;
+.download{padding:7rem 0 7.5rem;text-align:center;position:relative;overflow:hidden;
   background:radial-gradient(ellipse 70% 130% at 50% 100%,rgba(225,6,0,.16),transparent 62%),var(--bg)}
 /* Derselbe atmende Schein wie im Kopfbereich - der Abschluss soll genauso leben.
    Er sitzt hinter dem Inhalt (z-index) und liegt ueber dem festen Verlauf oben. */
@@ -539,10 +667,13 @@ h3{font-family:'Teko',sans-serif;font-weight:600;text-transform:uppercase;letter
 .fakten a:hover{text-decoration:underline}
 /* Der erste Punkt bekommt die Akzentfarbe - er ist die Aussage, um die es geht */
 .fakten li:first-child{border-color:rgba(225,6,0,.4);background:rgba(225,6,0,.1);color:#fff}
-.dl-logo{filter:drop-shadow(0 0 26px var(--accent-glow));margin-bottom:1rem}
-.dl-titel{margin-bottom:.7rem}
+.dl-logo{filter:drop-shadow(0 0 26px var(--accent-glow));margin-bottom:1rem;animation:schweben 6s ease-in-out infinite}
+@keyframes schweben{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.dl-titel{margin-bottom:.7rem;font-size:clamp(2.8rem,6vw,4.4rem)}
 /* Die Version steht ueber den Knoepfen - sie gehoert zu dem, was man gleich laedt. */
-.dl-version{margin-top:1.1rem}
+.dl-version{margin-top:1.1rem;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.4rem .9rem}
+.dl-version a{font-size:.85rem;font-weight:600;color:var(--accent);text-decoration:none}
+.dl-version a:hover{text-decoration:underline}
 .download .cta-haupt{margin-top:1.6rem;gap:1rem}
 
 /* Der Teil zu Lizenz und Discord kommt nach dem Download, abgesetzt durch eine
@@ -553,96 +684,40 @@ h3{font-family:'Teko',sans-serif;font-weight:600;text-transform:uppercase;letter
   background:linear-gradient(90deg,transparent,var(--line) 30%,var(--line) 70%,transparent)}
 .dl-community h2{margin-bottom:1.1rem}
 
-/* Fuß */
-.foot{border-top:1px solid var(--line);padding:2.5rem 0;background:#0a0a0e}
-.foot-in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem}
-.foot-brand{display:flex;align-items:center;gap:.5rem;font-family:'Teko',sans-serif;font-size:1.2rem;
-  letter-spacing:1.5px;text-transform:uppercase}
-.foot-legal{font-size:.78rem;color:var(--muted);max-width:30rem;text-align:center;flex:1 1 260px}
-.foot-links{display:flex;gap:1.2rem}
-.foot-links a{font-size:.82rem;color:var(--muted);text-decoration:none}
-.foot-links a:hover{color:#fff}
+/* ── Fuss ─────────────────────────────────────────────────────────────────── */
+.foot{position:relative;border-top:1px solid var(--line);padding:3.6rem 0 2rem;background:#0a0a0e}
+.foot::before{content:"";position:absolute;left:50%;top:-1px;transform:translateX(-50%);width:min(40rem,80vw);height:1px;
+  background:linear-gradient(90deg,transparent,rgba(225,6,0,.6),transparent)}
+.foot-raster{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:2.5rem}
+.foot-brand{display:flex;align-items:center;gap:.5rem;font-family:'Teko',sans-serif;font-size:1.35rem;
+  letter-spacing:1.5px;text-transform:uppercase;text-decoration:none}
+.foot-text{margin-top:.8rem;font-size:.86rem;color:var(--muted);max-width:22rem}
+.foot-stand{display:inline-flex;margin-top:1rem}
+.foot h4{font-size:.72rem;font-weight:700;letter-spacing:1.8px;text-transform:uppercase;color:#fff;margin-bottom:.9rem}
+.foot ul{list-style:none;display:grid;gap:.45rem}
+.foot ul a{font-size:.86rem;color:var(--muted);text-decoration:none;transition:color .2s}
+.foot ul a:hover,.foot ul a:focus-visible{color:#fff}
+.foot-unten{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.6rem 2rem;margin-top:3rem;padding-top:1.4rem;
+  border-top:1px solid var(--line-soft);font-size:.76rem;color:var(--muted)}
+.foot-unten a{color:var(--muted);text-decoration:none}
+.foot-unten a:hover{color:#fff}
 
-/* ── Demnaechst: die naechste Version ankuendigen ─────────────────────────── */
-/* Steht nur, solange die Version noch nicht draussen ist (<!-- VOR x -->). */
-.bald{display:inline-flex;align-items:center;gap:.6rem;margin-bottom:1.4rem;padding:.3rem .95rem .3rem .32rem;
-  border-radius:999px;border:1px solid rgba(225,6,0,.45);background:rgba(225,6,0,.08);
-  font-size:.86rem;font-weight:500;color:#e8e8ef;text-decoration:none;
-  transition:border-color .25s ease,background .25s ease,box-shadow .3s ease}
-.bald b{background:var(--accent);color:#fff;border-radius:999px;padding:.18rem .62rem;
-  font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.9px}
-.bald i{font-style:normal;color:var(--accent);transition:transform .25s ease}
-.bald:hover,.bald:focus-visible{border-color:var(--accent);background:rgba(225,6,0,.14);
-  box-shadow:0 0 22px rgba(225,6,0,.22)}
-.bald:hover i,.bald:focus-visible i{transform:translateX(3px)}
+/* Kleines Etikett "Neu" an einer Karte oder einem Menuepunkt */
+.etikett{display:inline-block;white-space:nowrap;margin-left:.55rem;padding:.1rem .5rem .05rem;border-radius:5px;vertical-align:.18em;
+  font-family:'Inter',sans-serif;font-size:.62rem;font-weight:700;letter-spacing:.8px;text-transform:uppercase;
+  color:#fff;background:rgba(225,6,0,.85)}
 
+/* ── Rote Fläche hinter einem Abschnitt, der etwas Neues zeigt ───────────── */
 .vorschau{position:relative;overflow:hidden;
   background:linear-gradient(180deg,var(--bg) 0%,#140c10 45%,#120b0f 60%,var(--bg) 100%)}
 .vorschau::before{content:"";position:absolute;right:-18%;top:-30%;width:900px;height:900px;pointer-events:none;
   background:radial-gradient(circle,rgba(225,6,0,.14) 0%,rgba(225,6,0,.04) 40%,transparent 68%)}
 .js .vorschau::before{animation:glut 16s ease-in-out infinite}
 .vorschau>.wrap{position:relative}
-.vorschau h2 em{font-style:normal;color:var(--accent);text-shadow:0 0 28px var(--accent-glow)}
 .vorschau-raster{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:1.6rem;margin-top:2.6rem;align-items:start}
-/* Neu-Abschnitt: links der Nachbau, rechts die Karten - mittig zueinander */
-.neu-raster{align-items:center;gap:2.4rem}
 /* Designs auf der Layout-Seite: Liste links, Nachbau rechts, beide oben buendig */
 .designs-split{margin-top:2.4rem;align-items:start}
 .designs-split .checks{margin-top:0}
-
-/* Vorher / nachher als Panel */
-.vergleich{background:linear-gradient(180deg,rgba(26,26,35,.92),rgba(16,16,23,.92));
-  border:1px solid rgba(225,6,0,.3);border-radius:var(--radius);overflow:hidden;
-  box-shadow:0 14px 34px rgba(0,0,0,.5),0 0 30px rgba(225,6,0,.1)}
-.vergleich>h3{margin:0;padding:.85rem 1.3rem;background:linear-gradient(90deg,rgba(24,24,32,1) 0%,rgba(40,40,50,1) 100%);
-  border-bottom:2px solid var(--accent)}
-.balken-block{padding:1.3rem 1.3rem .4rem;display:grid;gap:1rem}
-.balken-zeile{display:grid;grid-template-columns:5.2rem minmax(0,1fr) auto;align-items:center;gap:.9rem}
-.balken-name{font-family:'Teko',sans-serif;font-size:1.25rem;font-weight:600;letter-spacing:1px;line-height:1}
-.balken-name small{display:block;font-family:'Inter',sans-serif;font-size:.68rem;font-weight:500;
-  letter-spacing:.3px;color:var(--muted);text-transform:none;margin-top:.2rem}
-.balken{height:14px;border-radius:7px;background:rgba(255,255,255,.06);overflow:hidden}
-.balken>i{display:block;height:100%;width:var(--w,100%);border-radius:7px;
-  background:linear-gradient(90deg,#4d4d58,#777784)}
-.balken-zeile.neu .balken>i{background:linear-gradient(90deg,#b00500,#ff3b2f);box-shadow:0 0 18px rgba(225,6,0,.55)}
-.balken-zeile>b{font-family:'Teko',sans-serif;font-size:1.45rem;font-weight:600;letter-spacing:.5px;
-  font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right;min-width:5.5rem}
-.balken-zeile.neu>b{color:var(--accent)}
-.balken-zeile:not(.neu)>b{color:var(--muted)}
-/* Mit Skript wachsen die Balken, sobald der Abschnitt ins Bild kommt */
-.js .vorschau .balken>i{width:0;transition:width 1.5s cubic-bezier(.2,.8,.3,1) .35s}
-.js .vorschau.in .balken>i{width:var(--w,100%)}
-.js .vorschau.in .balken-zeile.neu .balken>i{transition-delay:.75s}
-
-.tausch{list-style:none;padding:.6rem 1.3rem 1.2rem}
-.tausch li{display:grid;grid-template-columns:minmax(0,1fr) 1.4rem minmax(0,1fr);align-items:baseline;gap:.4rem;
-  padding:.62rem 0;border-top:1px solid var(--line-soft);font-size:.9rem}
-.tausch li>span{color:var(--muted);text-decoration:line-through;text-decoration-color:rgba(225,6,0,.55)}
-.tausch li>i{font-style:normal;color:var(--accent);text-align:center}
-.tausch li>b{font-weight:600;color:#fff}
-
-.neuheiten{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
-.neuheiten .way>h3{padding-right:1.3rem;font-size:1.05rem}
-.neuheiten .way p{font-size:.9rem}
-.neuheiten .way>p:first-of-type{padding-top:.9rem}
-.neuheiten .way>p:last-child{padding-bottom:1.1rem}
-
-.vorschau-fuss{margin-top:1.8rem;font-size:.88rem;color:var(--muted);display:flex;gap:.7rem;align-items:baseline}
-.vorschau-fuss::before{content:"";flex:0 0 auto;width:8px;height:8px;border-radius:50%;background:#f5b400;
-  box-shadow:0 0 10px rgba(245,180,0,.6);transform:translateY(-1px)}
-.vorschau .bild-einzeln{margin-top:1.6rem}
-.vorschau-weiter{margin-top:1.4rem}
-.vorschau-fuss a,.dl-naechste a{color:var(--accent);text-decoration:none;font-weight:600}
-.vorschau-fuss a:hover,.dl-naechste a:hover{text-decoration:underline}
-
-/* Im Abschluss: was als Naechstes kommt, unter der aktuellen Version */
-.dl-naechste{margin-top:.35rem;font-size:.86rem;color:var(--muted)}
-.dl-naechste b{color:#fff;font-weight:600}
-
-/* Kleines Etikett "Ab 0.3.0" an einer Karte */
-.etikett{display:inline-block;white-space:nowrap;margin-left:.55rem;padding:.1rem .5rem .05rem;border-radius:5px;vertical-align:.18em;
-  font-family:'Inter',sans-serif;font-size:.62rem;font-weight:700;letter-spacing:.8px;text-transform:uppercase;
-  color:#fff;background:rgba(225,6,0,.85)}
 
 /* ── Leaks: was gerade entsteht ──────────────────────────────────────────── */
 .leak-stand{list-style:none;display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.5rem}
@@ -666,26 +741,21 @@ h3{font-family:'Teko',sans-serif;font-weight:600;text-transform:uppercase;letter
 .leak-leer{text-align:center}
 .leak-leer .sub{margin-inline:auto}
 .leak-leer .cta{justify-content:center}
-
-@media (max-width:1000px){
-  .vorschau-raster{grid-template-columns:1fr}
-}
-@media (max-width:600px){
-  .neuheiten{grid-template-columns:1fr}
-  .balken-zeile{grid-template-columns:4.4rem minmax(0,1fr) auto;gap:.7rem}
-  .balken-zeile>b{min-width:4.6rem;font-size:1.3rem}
-  .tausch li{font-size:.85rem}
-}
+/* Ein Radar, das ruhig weitersucht - solange die Pipeline leer ist */
+.radar{position:relative;width:180px;height:180px;margin:0 auto 2.2rem;border-radius:50%;
+  background:radial-gradient(circle,transparent 0 29%,rgba(255,255,255,.06) 29.5% 30%,transparent 30.5% 59%,rgba(255,255,255,.06) 59.5% 60%,transparent 60.5%),
+    radial-gradient(circle,rgba(225,6,0,.08),transparent 70%);
+  border:1px solid var(--line)}
+.radar::before{content:"";position:absolute;inset:0;border-radius:50%;
+  background:conic-gradient(from 0deg,rgba(225,6,0,.55),rgba(225,6,0,0) 25%,transparent);animation:radar 3.2s linear infinite}
+.radar::after{content:"";position:absolute;left:50%;top:50%;width:8px;height:8px;margin:-4px;border-radius:50%;background:var(--accent);
+  box-shadow:0 0 12px var(--accent-glow)}
+@keyframes radar{to{transform:rotate(1turn)}}
 
 /* ── Nachbau des Designs "F1 TV" ─────────────────────────────────────────── */
 /* Masse, Farben und Verhalten aus designs/f1tv im Overlay: design.json,
    Tower.qml, F1TowerRow.qml, F1Reifen.qml. 340 px breit, 34 px je Zeile, roter
-   P1, Reifen als dunkle Scheibe mit zwei Boegen. Schrift: Titillium Web (OFL,
-   liegt dem Overlay bei; Lizenz in assets/fonts/TitilliumWeb-OFL.txt). */
-@font-face{font-family:'Titillium Web';src:url('../fonts/TitilliumWeb-Regular.woff2') format('woff2');font-weight:400;font-display:swap}
-@font-face{font-family:'Titillium Web';src:url('../fonts/TitilliumWeb-SemiBold.woff2') format('woff2');font-weight:600;font-display:swap}
-@font-face{font-family:'Titillium Web';src:url('../fonts/TitilliumWeb-Bold.woff2') format('woff2');font-weight:700;font-display:swap}
-@font-face{font-family:'Titillium Web';src:url('../fonts/TitilliumWeb-Black.woff2') format('woff2');font-weight:900;font-display:swap}
+   P1, Reifen als dunkle Scheibe mit zwei Boegen. */
 .f1tv-demo{display:flex;flex-direction:column;align-items:center;gap:.9rem}
 .f1tv{position:relative;width:340px;zoom:var(--f1-zoom,1.1);color:#fff;
   font-family:'Titillium Web',system-ui,sans-serif;font-variant-numeric:tabular-nums;
@@ -783,6 +853,189 @@ h3{font-family:'Teko',sans-serif;font-weight:600;text-transform:uppercase;letter
 .lupe-zu:hover,.lupe-zu:focus-visible{background:var(--accent);border-color:var(--accent)}
 @media (max-width:600px){ .lupe-zu{top:.4rem;right:.4rem} }
 
+/* ── VirtualCam: Nachbau des Bild-im-Bild (assets/js/vcam.js) ─────────────── */
+/* Masse wie VirtualCam.qml im Overlay - 480 px breit, Kopf 32 px, Bild 16:9,
+   Schilder 18 px -, ueber Container-Einheiten in jeder Groesse gleich. Bis das
+   Skript da ist, steht schon der Rahmen mit Kopf (siehe .vc-platzhalter). */
+.vc,.vc-platzhalter{container-type:inline-size;position:relative;width:100%;overflow:hidden;isolation:isolate;
+  border-radius:10px;background:rgba(14,14,19,.94);border:1px solid rgba(255,255,255,.09);
+  box-shadow:0 22px 50px rgba(0,0,0,.55)}
+.vc-platzhalter::before{content:"VIRTUAL CAM";display:flex;align-items:center;justify-content:flex-end;height:max(26px,6.667cqw);
+  padding:0 max(9px,2.5cqw);font:600 max(8px,2.29cqw)/1 'Inter',sans-serif;letter-spacing:1px;color:#a6a6b4;
+  background:linear-gradient(#1b1b22,#111116)}
+.vc-platzhalter::after{content:"";display:block;margin:0 1px 1px;aspect-ratio:16/9;
+  background:linear-gradient(160deg,#121520,#0c0e13 60%);animation:vc-warten 1.6s ease-in-out infinite alternate}
+@keyframes vc-warten{to{opacity:.6}}
+.vc-kopf{position:relative;display:flex;align-items:center;gap:8px;gap:1.67cqw;height:32px;height:max(26px,6.667cqw);
+  padding:0 12px;padding:0 max(9px,2.5cqw);background:linear-gradient(#1b1b22,#111116)}
+.vc-punkt{flex:none;display:grid;place-items:center;width:8px;height:8px;border-radius:50%;background:#ff3b30;
+  animation:vc-live 1.6s ease-out infinite}
+@keyframes vc-live{0%{box-shadow:0 0 0 0 rgba(255,59,48,.7)}80%,100%{box-shadow:0 0 0 7px rgba(255,59,48,0)}}
+.vc-punkt b{display:none;font:900 11px/1 'Inter',sans-serif;font-size:max(8px,2.29cqw);letter-spacing:1px;color:#fff}
+.vc-replay .vc-punkt{width:auto;height:auto;padding:.32em .5em;border-radius:3px;animation:none}
+.vc-replay .vc-punkt b{display:block}
+.vc-titel{flex:1;min-width:0;padding-top:.14em;font-family:'Teko',sans-serif;font-weight:700;font-size:16px;font-size:max(13px,3.333cqw);
+  line-height:1;letter-spacing:.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vc-name{flex:none;font:600 11px/1 'Inter',sans-serif;font-size:max(8px,2.29cqw);letter-spacing:1px;color:#a6a6b4}
+.vc-bild{position:relative;margin:0 1px 1px;aspect-ratio:16/9;background:#0c0e13;overflow:hidden}
+.vc-bild canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.vc-schilder{position:absolute;inset:0;pointer-events:none}
+.vc-schild{position:absolute;display:flex;align-items:center;height:18px;height:max(14px,3.75cqw);margin-top:-.83cqw;
+  transform:translate(-50%,-100%);border-radius:3px;overflow:hidden;white-space:nowrap;
+  background:rgba(16,18,24,.65);color:#a6a6b4;font:600 11px/1 'Inter',sans-serif;font-size:max(9px,2.29cqw)}
+.vc-schild.haupt{background:rgba(16,18,24,.9);color:#fff}
+.vc-schild i{align-self:stretch;flex:none;width:3px;border-radius:1.5px}
+.vc-schild span{padding:0 .64em 0 .45em}
+.vc-ohne{display:none;position:absolute;inset:0;place-items:center;padding:1rem;text-align:center;font-size:.85rem;color:#a6a6b4}
+.vc-ohne-gl .vc-ohne{display:grid}
+.vc-play{display:none;position:absolute;left:50%;top:50%;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;
+  border:1px solid rgba(255,255,255,.25);background:rgba(14,14,19,.7);backdrop-filter:blur(6px);cursor:pointer;
+  transition:transform .2s ease,background .2s ease}
+.vc-play span{display:block;margin-left:22px;width:0;height:0;border-style:solid;border-width:10px 0 10px 16px;
+  border-color:transparent transparent transparent #fff}
+.vc-play:hover,.vc-play:focus-visible{transform:scale(1.08);background:var(--accent)}
+.vc-steht:not(.vc-ohne-gl) .vc-play{display:block}
+
+/* F1-TV-Look (designs/f1tv/qml/parts/VirtualCam.qml): Kopf wie die Battle-Boxen mit
+   rotem Akzent und mittiger Unterschrift, Schilder wie Tower-Zeilen. */
+.vc-f1tv{border-radius:4px;background:rgba(29,30,37,.9);border-color:rgba(255,255,255,.06)}
+.vc-f1tv .vc-kopf{height:30px;height:max(24px,6.25cqw);background:#2a2b33}
+.vc-f1tv .vc-kopf::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:#e10600}
+.vc-f1tv .vc-punkt{display:none}
+.vc-f1tv.vc-replay .vc-punkt{display:grid;border-radius:2px;background:#e10600}
+.vc-f1tv .vc-punkt b{font-family:'Titillium Web',sans-serif}
+.vc-f1tv .vc-titel{padding-top:0;text-align:center;text-transform:uppercase;letter-spacing:1px;
+  font-family:'Titillium Web',sans-serif;font-weight:700;font-size:15px;font-size:max(12px,3.125cqw)}
+.vc-f1tv .vc-name{font-family:'Titillium Web',sans-serif;font-size:max(8px,2.083cqw);letter-spacing:1.2px;color:#9b9da8}
+.vc-f1tv .vc-schild{border-radius:2px;background:rgba(18,19,23,.72);font-family:'Titillium Web',sans-serif;font-weight:700;letter-spacing:.3px}
+.vc-f1tv .vc-schild.haupt{background:rgba(18,19,23,.92)}
+.vc-f1tv .vc-schild b{align-self:stretch;flex:none;display:grid;place-items:center;width:max(15px,4.17cqw);
+  background:#14151a;color:#fff;font-weight:600;font-variant-numeric:tabular-nums}
+.vc-f1tv .vc-schild b.p1{background:#e10600}
+.vc-f1tv .vc-schild i{width:2px;border-radius:0}
+.vc-f1tv .vc-schild span{padding:0 .64em 0 .55em}
+
+/* ── Die Buehne: grosse VirtualCam mit Bedienung wie in der Regie ─────────── */
+.vcam-sec{overflow:hidden;background:
+  radial-gradient(ellipse 60% 50% at 30% 40%,rgba(225,6,0,.1),transparent 70%),
+  linear-gradient(180deg,var(--bg),#0f0d12 50%,var(--bg))}
+.vcam-raster{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:3.2rem;align-items:center;margin-top:2.8rem}
+.buehne{position:relative;min-width:0}
+.buehne-bild{position:relative;border-radius:14px;padding:6px;
+  background:linear-gradient(140deg,rgba(225,6,0,.5),rgba(255,255,255,.08) 30%,rgba(255,255,255,.04) 70%,rgba(225,6,0,.35));
+  box-shadow:0 40px 90px rgba(0,0,0,.6),0 0 60px rgba(225,6,0,.12)}
+.buehne-bild>.vc,.buehne-bild>.vc-platzhalter{border-radius:9px}
+.buehne-bild>.vc.vc-f1tv{border-radius:4px}
+.leiste{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem;margin-top:1rem}
+.leiste-titel{margin-right:.2rem;font-size:.68rem;font-weight:700;letter-spacing:1.6px;text-transform:uppercase;color:var(--muted)}
+.leiste-trenner{width:1px;height:1.4rem;margin:0 .4rem;background:var(--line)}
+.chip{display:inline-flex;align-items:center;justify-content:center;gap:.35rem;min-height:2.1rem;padding:.35rem .8rem;border-radius:8px;
+  border:1px solid var(--line);background:rgba(255,255,255,.03);color:#d8d8e2;font:600 .8rem/1 'Inter',sans-serif;cursor:pointer;
+  transition:background .2s,border-color .2s,color .2s,transform .15s}
+.chip:hover,.chip:focus-visible{background:rgba(255,255,255,.08);border-color:var(--line-strong);color:#fff}
+.chip:active{transform:scale(.97)}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff;box-shadow:0 4px 16px rgba(225,6,0,.35)}
+.wahl{min-height:2.1rem;padding:.35rem 2rem .35rem .75rem;border-radius:8px;border:1px solid var(--line);color:#fff;
+  font:600 .8rem/1 'Inter',sans-serif;cursor:pointer;appearance:none;-webkit-appearance:none;
+  background:rgba(255,255,255,.03) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23e10600' stroke-width='1.6'/%3E%3C/svg%3E") right .7rem center/10px no-repeat}
+.wahl:hover,.wahl:focus-visible{border-color:var(--line-strong)}
+.wahl option{background:#1c1d24;color:#fff}
+.buehne-info{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.4rem 1rem;margin-top:.8rem;
+  font-size:.78rem;color:var(--muted)}
+.buehne-info b{color:#fff;font-weight:600}
+.buehne-info .live-zeile{display:inline-flex;align-items:center;gap:.5rem}
+.buehne-info .live-zeile::before{content:"";width:7px;height:7px;border-radius:50%;background:#ff3b30;animation:vc-live 1.6s ease-out infinite}
+.lauf{display:inline-grid;place-items:center;width:2.1rem;height:2.1rem;border-radius:8px;border:1px solid var(--line);
+  background:rgba(255,255,255,.03);cursor:pointer;transition:background .2s,border-color .2s}
+.lauf:hover,.lauf:focus-visible{background:rgba(255,255,255,.08);border-color:var(--line-strong)}
+.lauf::before{content:"";width:10px;height:12px;border-left:3px solid #fff;border-right:3px solid #fff}
+.lauf.steht::before{width:0;height:0;border-style:solid;border-width:6px 0 6px 10px;border-color:transparent transparent transparent #fff;margin-left:2px}
+
+.vcam-text .sub{margin-bottom:1.6rem}
+.vcam-punkte{list-style:none;display:grid;gap:1.05rem;margin:0 0 2rem}
+.vcam-punkte li{display:grid;grid-template-columns:2.4rem 1fr;gap:.9rem;align-items:start}
+.vcam-punkte .ico{display:grid;place-items:center;width:2.4rem;height:2.4rem;border-radius:10px;
+  background:rgba(225,6,0,.1);border:1px solid rgba(225,6,0,.3);color:var(--accent-hell)}
+.vcam-punkte svg{width:1.15rem;height:1.15rem}
+.vcam-punkte b{display:block;color:#fff;font-weight:600;font-size:.98rem;margin-bottom:.1rem}
+.vcam-punkte span{color:var(--muted);font-size:.9rem;line-height:1.55}
+
+/* Die Karte daneben: wo das Spielbild ist und was die VirtualCam meidet */
+.karte-panel{background:linear-gradient(180deg,rgba(26,26,35,.92),rgba(16,16,23,.92));border:1px solid var(--line);
+  border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
+.karte-panel>h3{margin:0;padding:.75rem 1.1rem;font-size:1.2rem;background:linear-gradient(90deg,rgba(24,24,32,1),rgba(40,40,50,1));
+  border-bottom:2px solid rgba(225,6,0,.5)}
+.karte-panel canvas{display:block;width:100%;aspect-ratio:4/3;background:radial-gradient(circle at 50% 40%,#15151d,#0c0c11)}
+.karte-legende{list-style:none;display:flex;flex-wrap:wrap;gap:.4rem 1rem;padding:.8rem 1.1rem 1rem;font-size:.76rem;color:var(--muted)}
+.karte-legende li{display:inline-flex;align-items:center;gap:.4rem}
+.karte-legende i{width:10px;height:10px;border-radius:50%}
+.karte-legende .l-spiel{border:2px solid #ff3b30}
+.karte-legende .l-zone{background:rgba(225,6,0,.5);border-radius:3px}
+.karte-legende .l-vcam{border:2px solid #fff}
+.karte-legende .l-tv{width:6px;height:6px;border-radius:1px;background:rgba(255,255,255,.5)}
+
+/* Die VirtualCam-Seite: Buehne und Karte nebeneinander */
+.vcam-labor{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:1.6rem;align-items:start;margin-top:2.4rem}
+.labor-seite{display:grid;gap:1.2rem}
+.labor-gruppe{display:grid;gap:.45rem}
+.labor-gruppe label,.labor-gruppe>span{font-size:.68rem;font-weight:700;letter-spacing:1.6px;text-transform:uppercase;color:var(--muted)}
+.labor-gruppe .wahl{width:100%}
+
+/* Kameras als Raster */
+.kameras{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(230px,100%),1fr));gap:1rem;margin-top:2.6rem}
+.kamera{position:relative;display:grid;gap:.35rem;padding:1.15rem 1.2rem 1.25rem;border-radius:var(--radius);border:1px solid var(--line);
+  background:linear-gradient(180deg,rgba(26,26,35,.92),rgba(16,16,23,.92));text-align:left;color:inherit;font:inherit;cursor:pointer;
+  transition:border-color .25s,transform .25s,box-shadow .3s}
+.kamera:hover,.kamera:focus-visible{border-color:rgba(225,6,0,.4);transform:translateY(-2px);box-shadow:0 14px 30px rgba(0,0,0,.45)}
+.kamera[aria-pressed="true"]{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent),0 14px 30px rgba(0,0,0,.45)}
+.kamera b{font-family:'Teko',sans-serif;font-size:1.45rem;font-weight:600;letter-spacing:1px;text-transform:uppercase;line-height:1}
+.kamera span{font-size:.86rem;color:var(--muted);line-height:1.5}
+.kamera i{position:absolute;right:1rem;top:1rem;font-style:normal;font-size:.62rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;
+  color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:.15rem .5rem}
+.kamera[aria-pressed="true"] i{color:#fff;border-color:var(--accent);background:var(--accent)}
+
+/* Sperrzonen als Tabelle */
+.zonen{width:100%;border-collapse:collapse;margin-top:1.8rem;font-size:.9rem}
+.zonen th,.zonen td{padding:.8rem .9rem;text-align:left;border-bottom:1px solid var(--line-soft)}
+.zonen th{font-size:.7rem;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;color:var(--muted)}
+.zonen td{color:var(--muted);font-variant-numeric:tabular-nums}
+.zonen td:first-child{color:#fff;font-weight:600}
+.zonen tr.vorgabe td:first-child::after{content:attr(data-vorgabe);margin-left:.5rem;font-size:.62rem;font-weight:700;letter-spacing:.8px;
+  text-transform:uppercase;color:#fff;background:var(--accent);border-radius:4px;padding:.1rem .4rem}
+.tabelle-rollen{overflow-x:auto}
+
+/* ── Zeitleiste: was neu ist ───────────────────────────────────────────────── */
+.zeitleiste{list-style:none;position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.1rem;margin-top:3rem;padding-top:2.1rem}
+.zeitleiste::before{content:"";position:absolute;left:0;right:0;top:.55rem;height:2px;
+  background:linear-gradient(90deg,var(--accent),rgba(225,6,0,.35) 30%,var(--line) 60%,transparent)}
+.zeitleiste>li{position:relative}
+.zeitleiste>li::before{content:"";position:absolute;left:1.2rem;top:-1.95rem;width:12px;height:12px;border-radius:50%;
+  background:var(--bg);border:2px solid rgba(255,255,255,.35)}
+.zeitleiste>li.aktuell::before{background:var(--accent);border-color:var(--accent);box-shadow:0 0 0 5px rgba(225,6,0,.18),0 0 18px var(--accent-glow);
+  animation:pulse 2.4s ease-out infinite}
+.zl-karte{position:relative;display:flex;flex-direction:column;height:100%;padding:1.2rem 1.25rem 1.25rem;text-decoration:none}
+.zl-kopf{display:flex;align-items:baseline;justify-content:space-between;gap:.6rem;margin-bottom:.6rem}
+.zl-version{font-family:'Teko',sans-serif;font-size:2rem;font-weight:700;line-height:1;color:#fff;font-variant-numeric:tabular-nums}
+.zl-datum{font-size:.72rem;font-weight:600;letter-spacing:.8px;text-transform:uppercase;color:var(--muted)}
+.zl-karte h3{font-size:1.3rem;margin-bottom:.35rem}
+.zl-karte p{font-size:.88rem;color:var(--muted);flex:1}
+.aktuell .zl-karte{border-color:rgba(225,6,0,.45);box-shadow:0 10px 26px rgba(0,0,0,.45),0 0 30px rgba(225,6,0,.14)}
+.aktuell .zl-version{color:var(--accent);text-shadow:0 0 22px var(--accent-glow)}
+.zl-mehr{margin-top:1.8rem}
+
+/* Die Versionen-Seite: eine Version je Block */
+.version{position:relative;display:grid;grid-template-columns:11rem minmax(0,1fr);gap:2.2rem;padding:2.6rem 0;border-top:1px solid var(--line-soft)}
+.version:first-child{border-top:0;padding-top:0}
+.version-kopf{position:sticky;top:calc(var(--nav-h) + 1.5rem);align-self:start}
+.version-kopf b{display:block;font-family:'Teko',sans-serif;font-size:3.2rem;font-weight:700;line-height:.9;font-variant-numeric:tabular-nums}
+.version-kopf span{display:block;margin-top:.4rem;font-size:.78rem;font-weight:600;letter-spacing:.8px;text-transform:uppercase;color:var(--muted)}
+.version-kopf .etikett{margin:.7rem 0 0}
+.version.aktuell .version-kopf b{color:var(--accent);text-shadow:0 0 26px var(--accent-glow)}
+.version h2{font-size:clamp(1.9rem,3.4vw,2.6rem)}
+.version .checks{margin-top:1.2rem}
+.version .checks li{font-size:.93rem}
+.version-fuss{margin-top:1.3rem;display:flex;flex-wrap:wrap;gap:.6rem 1.4rem}
+
 /* ── Einblenden beim Scrollen — ausschliesslich mit Skript ────────────────── */
 .js .reveal{opacity:0;transform:translateY(24px);
   transition:opacity .7s cubic-bezier(.2,.8,.3,1),transform .7s cubic-bezier(.2,.8,.3,1)}
@@ -806,39 +1059,81 @@ h3{font-family:'Teko',sans-serif;font-weight:600;text-transform:uppercase;letter
 .js .hero-copy>*:nth-child(5){animation-delay:.46s}
 .js .hero-copy>*:nth-child(6){animation-delay:.56s}
 .js .hero-demo{opacity:0;animation:herein 1s cubic-bezier(.2,.8,.3,1) .35s forwards}
+.js .hero-vcam{opacity:0;transform:translateY(24px);animation:herein .9s cubic-bezier(.2,.8,.3,1) .9s forwards}
 
 /* ── Schmalere Fenster ────────────────────────────────────────────────────── */
+@media (max-width:1100px){
+  .vcam-raster{grid-template-columns:1fr;gap:2.4rem}
+  .vcam-labor{grid-template-columns:1fr}
+  .labor-seite{grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr))}
+  .zeitleiste{grid-template-columns:repeat(2,minmax(0,1fr));padding-top:0}
+  .zeitleiste::before,.zeitleiste>li::before{display:none}
+  .foot-raster{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .foot-raster>:first-child{grid-column:1/-1}
+}
 @media (max-width:1000px){
   .hero-in,.split{grid-template-columns:1fr;gap:3rem}
   .tower{transform:none}
   .trio{grid-template-columns:1fr;gap:1.8rem}
   .ways,.ways.drei{grid-template-columns:1fr}
   .hero{padding:8.5rem 0 4.5rem}
+  .hero-vcam{position:relative;left:auto;bottom:auto;width:min(100%,420px);margin:1.6rem 0 2.2rem auto}
+  .hero-demo>.demo-caption{text-align:center;padding:0}
+  .vorschau-raster{grid-template-columns:1fr}
+  .version{grid-template-columns:1fr;gap:1rem}
+  .version-kopf{position:static;display:flex;align-items:baseline;flex-wrap:wrap;gap:.4rem 1rem}
+  .version-kopf b{font-size:2.6rem}
+  .version-kopf span,.version-kopf .etikett{margin:0}
 }
-/* Das Menue klappt ein, sobald die neun Eintraege nicht mehr in eine Zeile passen
-   (mit "Builder" und "Leaks" ist das knapp unter 1240 px). */
-@media (max-width:1240px){
+/* Das Menue klappt ein, sobald die Eintraege nicht mehr in eine Zeile passen. */
+@media (max-width:1060px){
   .burger{display:block}
-  .menu{position:fixed;inset:68px 0 auto 0;flex-direction:column;align-items:stretch;gap:0;
-    background:rgba(11,11,15,.97);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);
-    padding:.5rem 1.25rem 1.25rem;transform:translateY(-120%);transition:transform .3s ease;visibility:hidden}
-  .menu.open{transform:none;visibility:visible}
-  .menu a{padding:.85rem 0;border-bottom:1px solid var(--line-soft);font-size:1rem}
-  .menu .btn{margin-top:.9rem;text-align:center;border-bottom:0}
-  .menu .sprachwahl{margin-top:.9rem;align-self:flex-start;border-bottom:0}
-  .menu a[aria-current="page"]::after{display:none}
+  /* absolute statt fixed: der Glaseffekt (backdrop-filter) der Kopfzeile macht sie zum
+     Bezugsrahmen fester Kinder - "fixed" schrumpfte das Menue nach dem Scrollen auf ihre Hoehe. */
+  .menu{position:absolute;left:0;right:0;top:100%;height:calc(100vh - var(--nav-h));height:calc(100dvh - var(--nav-h));
+    flex-direction:column;align-items:stretch;gap:0;overflow-y:auto;overscroll-behavior:contain;
+    background:rgba(11,11,15,.98);backdrop-filter:blur(16px);border-top:1px solid var(--line);
+    padding:.6rem 1.25rem 2rem;transform:translateY(-8px);opacity:0;visibility:hidden;
+    transition:opacity .25s ease,transform .3s var(--weich),visibility 0s linear .3s}
+  .menu.open{transform:none;opacity:1;visibility:visible;transition:opacity .25s ease,transform .3s var(--weich),visibility 0s}
+  .menu>a,.gruppe-knopf{display:flex;width:100%;padding:.95rem .2rem;border-radius:0;border-bottom:1px solid var(--line-soft);font-size:1.02rem}
+  .menu>a[aria-current="page"]::after,.gruppe[data-aktiv]>.gruppe-knopf::after{display:none}
+  .menu>a[aria-current="page"]{color:var(--accent)}
+  /* Im Menue sind die Gruppen immer offen - eine Ueberschrift, darunter die Seiten. */
+  .gruppe-knopf{pointer-events:none;padding-bottom:.4rem;border-bottom:0;font-size:.7rem;font-weight:700;letter-spacing:1.8px;
+    text-transform:uppercase;color:var(--muted)!important;background:none!important;margin-top:.6rem}
+  .gruppe-knopf svg{display:none}
+  .gruppe-panel{position:static;min-width:0;padding:0 0 .6rem;transform:none;opacity:1;visibility:visible;background:none;border:0;
+    box-shadow:none;backdrop-filter:none;border-bottom:1px solid var(--line-soft);transition:none}
+  .gruppe.zu>.gruppe-panel{opacity:1!important;visibility:visible!important}
+  .gruppe-panel::before{display:none}
+  .gruppe-panel a{padding:.6rem .2rem .65rem .9rem}
+  .gruppe-panel a[aria-current="page"]::before{left:0}
+  .menu-rechts{flex-wrap:wrap;margin:1.3rem 0 0;gap:.7rem}
+  .menu-rechts .btn{flex:1 1 100%;text-align:center;padding:.8rem}
 }
 @media (max-width:880px){
-  .seitenkopf{padding-top:7rem}
+  .seitenkopf{padding-top:7.5rem}
 }
-
 @media (max-width:760px){
   .sec{padding:4.5rem 0}
   .hero-facts{gap:1.5rem}
   .specs>div{grid-template-columns:1fr;gap:.2rem}
-  .steps li{padding:1.5rem 1.3rem 1.5rem 1.3rem}
-  .steps li::before{position:static;display:block;margin-bottom:.4rem}
+  .steps li{padding:0}
   .tower-cols,.trow{grid-template-columns:26px 4px minmax(0,1fr) 58px 34px}
   .t-int,.t-sec,.t-drs,.tower-cols .c-sec,.tower-cols .c-drs{display:none}
-  .foot-in{flex-direction:column;text-align:center}
+  .zeitleiste{grid-template-columns:1fr}
+  .foot-raster{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .leiste-trenner{display:none}
 }
+@media (max-width:560px){
+  .hero-facts{grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+  .hero-facts strong{font-size:1.75rem;white-space:nowrap}
+  .zonen{font-size:.82rem}
+  .zonen th,.zonen td{padding:.65rem .45rem}
+  .brand-thin{display:none}
+}
+
+/* Verweise im Fliesstext */
+.checks a,.sub a:not(.weiter),.way p a,.faq p a,.specs a,.card p a,.callout>a{color:var(--accent);font-weight:600;text-decoration:none}
+.checks a:hover,.sub a:not(.weiter):hover,.way p a:hover,.faq p a:hover,.specs a:hover,.card p a:hover{text-decoration:underline}

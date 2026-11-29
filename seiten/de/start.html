@@ -3,7 +3,7 @@
 
 <section class="seitenkopf">
   <div class="wrap">
-    <a class="zurueck" href="index.html">← Übersicht</a>
+    <nav class="pfad" aria-label="Pfad"><a href="index.html">Übersicht</a><span aria-hidden="true">/</span><span>Hilfe</span><span aria-hidden="true">/</span><span>Schnellstart</span></nav>
     <h1>Schnellstart</h1>
     <p class="sub">Vier Schritte, dann läuft es. Keine Installation, keine Konten.</p>
   </div>
@@ -19,7 +19,7 @@
         <p>Die <code>KERS_Subsystems.exe</code> in einen eigenen Ordner legen — der Knopf oben lädt sie direkt.
            Keine Installation. Beim ersten Start entsteht daneben ein Ordner <code>data\</code> —
            dort liegen deine Einstellungen, Fensterlage, WM-Stände, eigenen Layouts, die selbst
-           gefahrenen Streckenkonturen und die Aufzeichnungen.</p>
+           gefahrenen Streckenkonturen samt Boxengasse, die Aufzeichnungen und in <code>data\logos</code> deine eigenen Logos.</p>
       </li>
       <li>
         <h3>Telemetrie einschalten</h3>
@@ -43,14 +43,17 @@
         <p class="urls-note"><b>Beim ersten Start</b> fragt die Windows-Firewall, ob das Programm im
            Netzwerk erreichbar sein darf. Für Regie und Settings vom Handy oder zweiten PC
            <b>Private Netzwerke</b> erlauben — nur am eigenen Rechner geht es auch ohne.</p>
+        <p class="urls-note"><b>Mehrere Monitore?</b> Im Schaltbrett unter <em>Bildschirm</em> den Monitor
+           fürs HUD wählen — es legt sich bildschirmfüllend darauf und erscheint beim nächsten Start
+           wieder dort.</p>
       </li>
       <li>
         <h3>Einrichten</h3>
         <p>Zwei Seiten im Browser — im Schaltbrett je ein Knopf, oder direkt aufgerufen,
            sobald der Server läuft:</p>
         <div class="urls">
-          <div><code>/regie</code><span>Das ganze Feld, Kamera-Tipp, Kamera setzen, die Einblendungen und OBS</span></div>
-          <div><code>/settings</code><span>Design, Branding, Farben, Deckkraft, Sichtbarkeit, Layout, WM-Punkte, OBS</span></div>
+          <div><code>/regie</code><span>Das ganze Feld, Kamera-Tipp, Kamera setzen, die Einblendungen, VirtualCam und OBS</span></div>
+          <div><code>/settings</code><span>Design, Branding, Farben, Deckkraft, Sichtbarkeit, Layout, WM-Punkte, VirtualCam, OBS</span></div>
         </div>
         <p class="urls-note"><b>Vom Handy, Tablet oder zweiten PC</b> fragt die Seite beim ersten Aufruf
            nach einem Code — er steht im Schaltbrett unter <em>Zugriff</em>. Einmal eingegeben, bleibt
@@ -66,9 +69,9 @@
       die alte bleibt als Rückfallebene liegen, bis die neue einmal gestartet ist.
       Eine bestimmte Version wählst du im Schaltbrett gezielt aus.
     </div>
-    <div class="callout">
-      <b>Schon 0.2.x im Einsatz?</b> Dann bringt dich der Update-Knopf ganz normal auf
-      0.3.0. Einstellungen, WM-Stände und Fensterlage bleiben, die alte Datei räumt die neue beim
+    <div class="callout" id="update">
+      <b>Schon 0.2.x im Einsatz?</b> Dann bringt dich der Update-Knopf ganz normal auf die neue
+      C++-Version. Einstellungen, WM-Stände und Fensterlage bleiben, die alte Datei räumt die neue beim
       ersten Start selbst weg. Zurück auf eine 0.2.x geht im Schaltbrett genauso.
     </div>
   </div>

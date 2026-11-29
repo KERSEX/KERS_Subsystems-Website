@@ -1,13 +1,15 @@
 /* ═══════════════════════════════════════════════════════════════════════════
    KERS Subsystems — Projektseite
-   Kopfzeile, Einblenden beim Scrollen, die Galerie mit ihrer Lupe und die
-   Schaustücke (Timing-Tower-Nachbau, Ankerraster, Battle-Box).
+   Kopfzeile mit Menuegruppen, Einblenden beim Scrollen, die Galerie mit ihrer
+   Lupe und die Schaustücke (Timing-Tower-Nachbau, Ankerraster, Battle-Box,
+   F1 TV). Die VirtualCam steckt in vcam.js und wird erst bei Bedarf geholt.
    Kein Framework, keine externen Quellen — die Seite lädt komplett aus sich selbst.
    ═══════════════════════════════════════════════════════════════════════════ */
 (function () {
   "use strict";
 
   var sanft = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var SKRIPT = document.currentScript ? document.currentScript.src : "";
 
   /* ── Kopfzeile: Hintergrund ab dem ersten Scrollen ───────────────────────── */
   var nav = document.getElementById("nav");
@@ -53,21 +55,96 @@
     }
   } catch (e) {}
 
-  /* ── Menü auf schmalen Fenstern ──────────────────────────────────────────── */
+  /* ── Menü: Gruppen und schmale Fenster ───────────────────────────────────── */
   var burger = document.getElementById("burger");
   var menu = document.getElementById("menu");
+  function menueZu() {
+    menu.classList.remove("open");
+    burger.setAttribute("aria-expanded", "false");
+    burger.setAttribute("aria-label", burger.dataset.auf || "Menü öffnen");
+  }
   burger.addEventListener("click", function () {
     var offen = menu.classList.toggle("open");
     burger.setAttribute("aria-expanded", String(offen));
     burger.setAttribute("aria-label",
       offen ? (burger.dataset.zu || "Menü schließen") : (burger.dataset.auf || "Menü öffnen"));
   });
-  menu.addEventListener("click", function (e) {
-    if (e.target.tagName === "A") {
-      menu.classList.remove("open");
-      burger.setAttribute("aria-expanded", "false");
-    }
+  menu.addEventListener("click", function (e) { if (e.target.closest("a")) menueZu(); });
+
+  // Gruppen oeffnen ohne Skript per :hover/:focus-within. Hier kommen Klick (fuer
+  // Touch), Esc und aria-expanded dazu. Nach Esc bleibt eine Gruppe zu (.zu), bis
+  // Maus oder Fokus sie verlassen - sonst oeffnete :hover sie sofort wieder.
+  var gruppen = Array.prototype.slice.call(document.querySelectorAll(".gruppe"));
+  function gruppeSetzen(g, auf) {
+    g.classList.toggle("offen", auf);
+    g.querySelector(".gruppe-knopf").setAttribute("aria-expanded", String(auf));
+  }
+  gruppen.forEach(function (g) {
+    var knopf = g.querySelector(".gruppe-knopf");
+    knopf.addEventListener("click", function () {
+      var auf = !g.classList.contains("offen") || g.classList.contains("zu");
+      gruppen.forEach(function (x) { if (x !== g) gruppeSetzen(x, false); });
+      g.classList.toggle("zu", !auf);
+      gruppeSetzen(g, auf);
+    });
+    g.addEventListener("mouseleave", function () { g.classList.remove("zu"); gruppeSetzen(g, false); });
+    g.addEventListener("focusout", function (e) {
+      if (!g.contains(e.relatedTarget)) { g.classList.remove("zu"); gruppeSetzen(g, false); }
+    });
   });
+  document.addEventListener("keydown", function (e) {
+    if (e.key !== "Escape") return;
+    gruppen.forEach(function (g) {
+      if (!g.classList.contains("offen") && !g.matches(":hover") && !g.contains(document.activeElement)) return;
+      gruppeSetzen(g, false);
+      g.classList.add("zu");
+      if (g.contains(document.activeElement)) g.querySelector(".gruppe-knopf").focus();
+    });
+    if (menu.classList.contains("open")) { menueZu(); burger.focus(); }
+  });
+  document.addEventListener("click", function (e) {
+    gruppen.forEach(function (g) { if (!g.contains(e.target)) gruppeSetzen(g, false); });
+  });
+
+  /* ── Lichtkegel auf den Kaesten ──────────────────────────────────────────── */
+  // Ein roter Schein folgt der Maus ueber Kacheln und Karten (CSS: --mx/--my).
+  if (!sanft && window.matchMedia("(hover: hover)").matches) {
+    document.addEventListener("pointermove", function (e) {
+      var k = e.target.closest && e.target.closest(".thema, .way, .card, .steps li, .zl-karte");
+      if (!k) return;
+      var r = k.getBoundingClientRect();
+      k.style.setProperty("--mx", (e.clientX - r.left).toFixed(0) + "px");
+      k.style.setProperty("--my", (e.clientY - r.top).toFixed(0) + "px");
+    }, { passive: true });
+  }
+
+  /* ── VirtualCam: das Skript erst holen, wenn eine in die Naehe kommt ─────── */
+  // vcam.js (WebGL-Nachbau des Bild-im-Bild) und die Streckenkonturen wiegen
+  // zusammen rund 90 KB - die braucht nur, wer bis dorthin scrollt. Bis dahin
+  // steht der leere Rahmen (.vc-platzhalter).
+  var vcams = document.querySelectorAll("[data-vcam]");
+  if (vcams.length) {
+    vcams.forEach(function (el) { if (!el.classList.contains("vc")) el.classList.add("vc-platzhalter"); });
+    var vcamGeladen = false;
+    var vcamLaden = function () {
+      if (vcamGeladen) return;
+      vcamGeladen = true;
+      var basis = SKRIPT.replace(/site\.js(\?.*)?$/, ""), v = (SKRIPT.match(/[?&]v=([^&]+)/) || [])[1];
+      function holen(name, weiter) {
+        var s = document.createElement("script");
+        s.src = basis + name + (v ? "?v=" + v : "");
+        if (weiter) s.onload = weiter;
+        document.body.appendChild(s);
+      }
+      holen("vcam-strecken.js", function () { holen("vcam.js"); });
+    };
+    if ("IntersectionObserver" in window) {
+      var vcamWache = new IntersectionObserver(function (e) {
+        if (e.some(function (x) { return x.isIntersecting; })) { vcamWache.disconnect(); vcamLaden(); }
+      }, { rootMargin: "700px 0px" });
+      vcams.forEach(function (el) { vcamWache.observe(el); });
+    } else vcamLaden();
+  }
 
   /* ── Einblenden beim Scrollen ────────────────────────────────────────────── */
   // Alles, was weiter unten steht, kommt beim Herunterscrollen herein: die
@@ -134,9 +211,9 @@
 
   /* ── Wechselnder Halbsatz in der Ueberschrift ────────────────────────────── */
   var wechsel = document.getElementById("wechsel");
-  if (wechsel && !sanft) {
-    var SAETZE = ["in Zahlen.", "in Echtzeit.", "auf einen Blick.",
-                  "auf den Punkt.", "sofort lesbar."];
+  if (wechsel && !sanft && (wechsel.dataset.saetze || "").indexOf("|") > 0) {
+    // Die Halbsaetze stehen am Element (data-saetze), je Sprache eigene.
+    var SAETZE = (wechsel.dataset.saetze || wechsel.textContent).split("|");
     var stelle = 0;
 
     setInterval(function () {
@@ -308,24 +385,6 @@
       }
     }, 1600);
   })();
-
-  /* ── Vorher/nachher: Balken im Verhaeltnis der Groessen ─────────────────── */
-  // Die heutige Groesse traegt der Bau aus dem Release ein, die kommende steht
-  // fest im Text - das Verhaeltnis rechnet deshalb erst der Browser aus. Ohne
-  // Skript gilt, was im HTML als Naeherung steht.
-  document.querySelectorAll(".balken-block").forEach(function (block) {
-    var zeilen = Array.prototype.slice.call(block.querySelectorAll(".balken-zeile"));
-    var werte = zeilen.map(function (z) {
-      var zahl = z.querySelector("b") && z.querySelector("b").textContent.match(/\d+/);
-      return zahl ? parseInt(zahl[0], 10) : 0;
-    });
-    var groesste = Math.max.apply(null, werte);
-    if (!groesste) return;
-    zeilen.forEach(function (z, i) {
-      var balken = z.querySelector(".balken>i");
-      if (balken) balken.style.setProperty("--w", Math.max(3, werte[i] / groesste * 100).toFixed(1) + "%");
-    });
-  });
 
   /* ── Galerie: Reiter folgen dem Streifen ─────────────────────────────────── */
   // Ohne Skript sind die Reiter Sprungmarken in einen wischbaren Streifen. Hier

@@ -28,6 +28,7 @@
 <meta property="og:image:alt" content="{{T:vorschau_alt}}">
 <meta name="twitter:card" content="summary_large_image">
 
+<link rel="preload" href="{{WURZEL}}assets/fonts/Teko.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{{WURZEL}}assets/css/site.css?v={{V}}">
 <script>
 // Vor dem ersten Anstrich: .js schaltet die Einblend-Animationen frei, und wer
@@ -56,7 +57,7 @@ document.documentElement.className += " js";
 
 <header class="nav" id="nav">
   <div class="wrap nav-in">
-    <a class="brand" href="{{WURZEL}}index.html">
+    <a class="brand" href="index.html">
       <img src="{{WURZEL}}assets/img/logo.png" alt="" width="34" height="34">
       <span class="brand-txt">KERS<span class="brand-thin">Subsystems</span></span>
     </a>
@@ -66,19 +67,36 @@ document.documentElement.className += " js";
       <span></span><span></span><span></span>
     </button>
 
-    <nav class="menu" id="menu">
-      <a href="besonders.html"{{AKTIV:besonders}}>{{T:nav.besonders}}</a>
-      <a href="bausteine.html"{{AKTIV:bausteine}}>{{T:nav.bausteine}}</a>
-      <a href="layout.html"{{AKTIV:layout}}>{{T:nav.layout}}</a>
-      <a class="menu-builder" href="builder.html"{{AKTIV:builder}}>{{T:nav.builder}}</a>
+    <nav class="menu" id="menu" aria-label="{{T:nav.titel}}">
+      <div class="gruppe"{{GRUPPE:besonders,bausteine,layout,virtualcam}}>
+        <button class="gruppe-knopf" type="button" aria-expanded="false" aria-controls="g-overlay">{{T:nav.overlay}}
+          <svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+        <div class="gruppe-panel" id="g-overlay">
+          <a href="virtualcam.html"{{AKTIV:virtualcam}}><b>VirtualCam<!-- VOR 0.3.4 --> <span class="etikett">{{T:nav.neu}}</span><!-- ENDE --></b><small>{{T:nav.virtualcam_text}}</small></a>
+          <a href="besonders.html"{{AKTIV:besonders}}><b>{{T:nav.besonders}}</b><small>{{T:nav.besonders_text}}</small></a>
+          <a href="bausteine.html"{{AKTIV:bausteine}}><b>{{T:nav.bausteine}}</b><small>{{T:nav.bausteine_text}}</small></a>
+          <a href="layout.html"{{AKTIV:layout}}><b>{{T:nav.layout}}</b><small>{{T:nav.layout_text}}</small></a>
+        </div>
+      </div>
       <a href="regie.html"{{AKTIV:regie}}>{{T:nav.regie}}</a>
+      <a href="builder.html"{{AKTIV:builder}}>{{T:nav.builder}}</a>
       <a href="obs.html"{{AKTIV:obs}}>{{T:nav.obs}}</a>
-      <a href="start.html"{{AKTIV:start}}>{{T:nav.start}}</a>
-      <a href="technik.html"{{AKTIV:technik}}>{{T:nav.technik}}</a>
-      <a class="menu-leaks" href="leaks.html"{{AKTIV:leaks}}>{{T:nav.leaks}}</a>
-      <a class="sprachwahl" href="{{ANDERE_SEITE}}" id="sprachwahl"
-         title="{{T:wechsel_titel}}" lang="{{T:andere}}">{{T:andere_kurz}}</a>
-      <a class="btn btn-sm" href="https://github.com/KERSEX/KERS_Overlay/releases/latest/download/KERS_Subsystems.exe">{{T:nav.download}}</a>
+      <div class="gruppe"{{GRUPPE:start,technik,versionen}}>
+        <button class="gruppe-knopf" type="button" aria-expanded="false" aria-controls="g-hilfe">{{T:nav.hilfe}}
+          <svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+        <div class="gruppe-panel" id="g-hilfe">
+          <a href="start.html"{{AKTIV:start}}><b>{{T:nav.start}}</b><small>{{T:nav.start_text}}</small></a>
+          <a href="technik.html"{{AKTIV:technik}}><b>{{T:nav.technik}}</b><small>{{T:nav.technik_text}}</small></a>
+          <a href="versionen.html"{{AKTIV:versionen}}><b>{{T:nav.versionen}}</b><small>{{T:nav.versionen_text}}</small></a>
+        </div>
+      </div>
+      <a href="leaks.html"{{AKTIV:leaks}}>{{T:nav.leaks}}</a>
+      <span class="menu-rechts">
+        <a class="stand" href="versionen.html" title="{{T:stand_titel}}"{{AKTIV:versionen}}>v{{STAND}}</a>
+        <a class="sprachwahl" href="{{ANDERE_SEITE}}" id="sprachwahl"
+           title="{{T:wechsel_titel}}" lang="{{T:andere}}">{{T:andere_kurz}}</a>
+        <a class="btn btn-sm" href="https://github.com/KERSEX/KERS_Overlay/releases/latest/download/KERS_Subsystems.exe">{{T:nav.download}}</a>
+      </span>
     </nav>
   </div>
 </header>
@@ -90,15 +108,49 @@ document.documentElement.className += " js";
 </main>
 
 <footer class="foot">
-  <div class="wrap foot-in">
-    <p class="foot-brand"><img src="{{WURZEL}}assets/img/logo.png" alt="" width="22" height="22"> KERS Subsystems</p>
-    <p class="foot-legal">{{T:fuss_recht}}</p>
-    <p class="foot-links">
-      <a href="https://discord.gg/69PYNucFFX" target="_blank" rel="noopener">{{T:fuss.discord}}</a>
-      <a href="https://github.com/KERSEX/KERS_Overlay" target="_blank" rel="noopener">{{T:fuss.projekt}}</a>
-      <a href="https://github.com/KERSEX/KERS_Overlay/releases" target="_blank" rel="noopener">{{T:fuss.releases}}</a>
-      <a href="https://github.com/KERSEX/KERS_Subsystems-Website" target="_blank" rel="noopener">{{T:fuss.seite}}</a>
-    </p>
+  <div class="wrap">
+    <div class="foot-raster">
+      <div>
+        <a class="foot-brand" href="index.html"><img src="{{WURZEL}}assets/img/logo.png" alt="" width="24" height="24"> KERS Subsystems</a>
+        <p class="foot-text">{{T:fuss_text}}</p>
+        <a class="stand foot-stand" href="versionen.html">{{T:fuss.version}} v{{STAND}}</a>
+      </div>
+      <div>
+        <h4>{{T:nav.overlay}}</h4>
+        <ul>
+          <li><a href="virtualcam.html">VirtualCam</a></li>
+          <li><a href="besonders.html">{{T:nav.besonders}}</a></li>
+          <li><a href="bausteine.html">{{T:nav.bausteine}}</a></li>
+          <li><a href="layout.html">{{T:nav.layout}}</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>{{T:fuss.werkzeuge}}</h4>
+        <ul>
+          <li><a href="regie.html">{{T:nav.regie}}</a></li>
+          <li><a href="builder.html">{{T:nav.builder_lang}}</a></li>
+          <li><a href="obs.html">{{T:nav.obs_lang}}</a></li>
+          <li><a href="leaks.html">{{T:nav.leaks}}</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>{{T:nav.hilfe}}</h4>
+        <ul>
+          <li><a href="start.html">{{T:nav.start}}</a></li>
+          <li><a href="technik.html">{{T:nav.technik}}</a></li>
+          <li><a href="versionen.html">{{T:nav.versionen}}</a></li>
+          <li><a href="https://discord.gg/69PYNucFFX" target="_blank" rel="noopener">Discord</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-unten">
+      <p>{{T:fuss_recht}}</p>
+      <p>
+        <a href="https://github.com/KERSEX/KERS_Overlay" target="_blank" rel="noopener">{{T:fuss.projekt}}</a> ·
+        <a href="https://github.com/KERSEX/KERS_Overlay/releases" target="_blank" rel="noopener">{{T:fuss.releases}}</a> ·
+        <a href="https://github.com/KERSEX/KERS_Subsystems-Website" target="_blank" rel="noopener">{{T:fuss.seite}}</a>
+      </p>
+    </div>
   </div>
 </footer>
 

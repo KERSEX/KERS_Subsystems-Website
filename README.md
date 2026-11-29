@@ -5,9 +5,10 @@ Live-Telemetrie-Overlay für F1 26.
 
 **→ https://kersex.github.io/KERS_Subsystems-Website/**
 
-Statische Seite, eine Datei plus Assets — kein Build-Schritt, keine Abhängigkeiten,
-keine externen Quellen zur Laufzeit. Schriften, Logo und Skript liegen im Repo,
-damit die Seite ohne CDN auskommt.
+Statische Seite aus HTML, CSS und JavaScript — kein Framework, keine Abhängigkeiten,
+keine externen Quellen zur Laufzeit. Schriften, Bilder und Skripte liegen im Repo,
+damit die Seite ohne CDN auskommt. Zusammengesetzt wird sie von zwei kleinen
+Python-Skripten (siehe *Seiten bauen*).
 
 ## Ansehen
 
@@ -27,18 +28,22 @@ seiten/en/*.html      dasselbe auf Englisch
 tools/seiten.py       setzt Rahmen und Inhalt zusammen → *.html und en/*.html
 tools/bausteine.py    schreibt Bausteinliste und Version aus dem Overlay in seiten/
 bausteine.json        die Beschreibungen der Bausteine je Sprache (Handarbeit)
+tools/strecken.py     holt Streckenkonturen aus dem Overlay für die VirtualCam
 assets/css/site.css   Farben und Layout — Tokens 1:1 aus dem Overlay (core.css)
-assets/js/site.js     Kopfzeile, Einblenden, Tower- und Battle-Nachbau, Ankerraster
+assets/js/site.js     Kopfzeile mit Menügruppen, Einblenden, Tower-, Battle- und
+                      F1-TV-Nachbau, Ankerraster, Galerie; lädt vcam.js bei Bedarf
+assets/js/vcam.js     die VirtualCam im Browser (WebGL), siehe unten
+assets/js/vcam-strecken.js  Streckenkonturen dafür — erzeugt von tools/strecken.py
 assets/css/builder.css  Design Builder: Bedienung (bb-*) und Vorschau-Bausteine (m-*)
 assets/js/builder.js  Design Builder: Vorschau, Ziehen, Vorlagen, Export/Import
-assets/fonts/         Inter und Teko (woff2), aus dem Overlay übernommen
-assets/img/           Logo, Icon, Favicon
+assets/fonts/         Inter, Teko und Titillium Web (woff2), aus dem Overlay übernommen
+assets/img/           Logo, Icon, Favicon, Link-Vorschau; bilder/ Aufnahmen aus dem Overlay
 *.html                erzeugt — nicht von Hand ändern, sondern seiten/ bearbeiten
 ```
 
-Die Seite besteht aus einer Startseite mit den Themen als Kacheln und je einer
-Unterseite dahinter: `besonders`, `bausteine`, `layout`, `builder`, `regie`, `obs`,
-`start` und `technik`.
+Die Seite besteht aus einer Startseite und je einer Unterseite pro Thema, im Menü
+in Gruppen: **Overlay** (`virtualcam`, `besonders`, `bausteine`, `layout`), dazu
+`regie`, `builder`, `obs`, **Hilfe** (`start`, `technik`, `versionen`) und `leaks`.
 
 ## Design Builder
 
@@ -58,6 +63,44 @@ Bausteinliste oder die Standard-Lage, müssen `KERS`, `F1TV`, `TEILE` und
 `STANDARD` oben in `assets/js/builder.js` nachgezogen werden. Der Builder lädt
 nichts hoch; gemerkt wird nur im `localStorage` (`kers-builder-v1`) und im
 Teilen-Link (`#d=…`).
+
+## VirtualCam im Browser
+
+`assets/js/vcam.js` baut das Bild-im-Bild aus dem Overlay (ab 0.3.3,
+`src/hud/vcam*.cpp`) mit WebGL nach: dieselben prozeduralen Netze (Auto nach den
+2026er Regeln, Strecke auf Gelände mit Randsteinen und Start/Ziel-Strich), dieselben
+Kameras (Vogel, Heli, Verfolger, Onboard, Heck, TV mit denselben Standorten), die
+Auto-Regie mit Punkten, Sperrzone um das Spielbild und Wiederholungen, die
+Namensschilder samt Entzerren und beide Looks (KERS und F1 TV). Erfunden ist nur das
+Rennen darauf — ein kleines Modell mit Tempoprofil aus der Kurvenkrümmung,
+Windschatten-Überholen und einem Gummiband, das das Feld beisammenhält.
+
+Die Strecken sind echte Konturen aus `static/tracks.json` des Overlays:
+
+```bash
+python3 tools/strecken.py --overlay /tmp/overlay   # schreibt assets/js/vcam-strecken.js
+```
+
+Welche Strecken, steht in `AUSWAHL` dort. Die Höhe kennt `tracks.json` nicht (das
+Overlay lernt sie im Rennen) — `HOEHEN` setzt grobe Stützstellen, Kreuzungen wie
+in Suzuka bekommen eine Brücke. Die Seite schreibt dazu, dass Rennen und Höhen
+nachgestellt sind. Ändert sich im Overlay etwas an Netzen, Kameras oder Regie,
+gehört es hier nachgezogen.
+
+Eingebunden wird eine VirtualCam mit einem leeren Element:
+
+```html
+<div data-vcam data-strecke="7"></div>            <!-- optional: data-design="f1tv", data-kamera="heli", data-saat="7" -->
+```
+
+`site.js` holt `vcam-strecken.js` und `vcam.js` erst, wenn so ein Element in die Nähe
+kommt; bis dahin steht ein leerer Rahmen. Bedienelemente stehen im umgebenden
+`[data-vcam-buehne]` oder irgendwo mit `data-vcam-steuert="<id>"`:
+`[data-vc-kamera]`, `[data-vc-design]`, `select[data-vc-strecke|ziel|spielkamera]`,
+`canvas[data-vc-karte]` (Karte mit Sperrzone), `[data-vc-info="kamera|motiv"]`,
+`[data-vc-lauf]`. Gerechnet wird nur, solange die VirtualCam sichtbar ist; bei
+„weniger Bewegung“ steht sie, bis jemand auf Abspielen drückt. `?vcsaat=N` in der
+Adresse macht das Rennen wiederholbar — praktisch für Aufnahmen.
 
 ## Zwei Sprachen
 
@@ -89,7 +132,9 @@ python3 tools/seiten.py --pruefen  # meldet nur, ob etwas abweicht
 ```
 
 Geändert wird immer in `seiten/` — die Dateien im Wurzelverzeichnis werden dabei
-überschrieben. Das Cache-Kennzeichen `?v=N` steht als `VERSION` oben in
+überschrieben. Im Rahmen stehen außer Titel, Inhalt und Texten `{{STAND}}` (die
+Version aus `seiten/stand.json`, etwa für das Versions-Schild im Menü) und
+`{{GRUPPE:a,b}}` (markiert eine Menügruppe, wenn eine ihrer Seiten offen ist). Das Cache-Kennzeichen `?v=N` steht als `VERSION` oben in
 `tools/seiten.py`; nach einer Änderung an CSS oder JS dort hochzählen.
 
 ## Veröffentlichen
@@ -194,9 +239,14 @@ nicht erschienen sind, bleiben stehen. Das fertige HTML ändert sich dabei nicht
 
 * **Leaks** — `seiten/{de,en}/leaks.html` zeigt, was gerade entsteht. Ein neuer
   Eintrag steht in einer `VOR`-Weiche auf die kommende Version, dann verschwindet
-  er mit dem Release von selbst. Solange einer drin steht, trägt der Eintrag
-  „Leaks" im Menü einen roten Punkt (`seiten/rahmen.html`, ebenfalls per
-  `VOR`-Weiche); ist die Seite leer, zeigt sie den Hinweis aus dem `SONST`-Teil.
+  er mit dem Release von selbst; ist die Seite leer, zeigt sie den Hinweis aus dem
+  `SONST`-Teil. Einen roten Punkt am Menüeintrag gibt
+  `<!-- VOR x.y.z --><span class="menu-neu"></span><!-- ENDE -->` in `seiten/rahmen.html`.
+
+* **Eine neue Version** — oben auf `seiten/{de,en}/versionen.html` einen Block
+  dazu, auf der Startseite die Zeitleiste unter `#neu` um einen Eintrag nach vorn
+  schieben. Was „Neu“ heißt (Plakette im Kopf, Etiketten, `aktuell`), steht in
+  `VOR`-Weichen auf die übernächste Version und verschwindet so von selbst.
 
 * **Schnellstart** — die vier Schritte unter `#start`, Gegenstück zur README dort.
 * **Farben** — `:root` in `site.css`, gespiegelt aus `static/css/core.css`.

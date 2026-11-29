@@ -25,6 +25,8 @@ Platzhalter im Rahmen:
     {{URL}} {{BASIS}}                       Adresse dieser Seite / der Seite (absolut)
     {{T:pfad.zum.text}}                     Text aus seiten/texte.json
     {{AKTIV:name}}                          aria-current auf der eigenen Seite
+    {{GRUPPE:name,name}}                    data-aktiv, wenn die Seite in der Liste steht
+    {{STAND}}                               Version des neuesten Releases (stand.json)
 
 Text, der erst ab einer bestimmten Version des Overlays stimmt, steht in einer
 Weiche - in Inhaltsdateien wie im Rahmen, auch mitten im Satz:
@@ -58,7 +60,7 @@ QUELLEN = WURZEL / "seiten"
 # Cache-Kennzeichen an CSS und JS. Hochzaehlen, wenn sich eine der beiden Dateien
 # aendert - sonst behalten Browser die alte Version (GitHub Pages laesst sie
 # zwischenspeichern).
-VERSION = "25"
+VERSION = "26"
 
 # Deutsch liegt oben, damit die Adresse ohne Sprachkuerzel auskommt; Englisch
 # darunter. Die Reihenfolge bestimmt auch, was x-default bekommt.
@@ -182,6 +184,10 @@ def baue(rahmen: str, sprache: str, name: str, inhalt: str, texte: dict,
     seite = re.sub(r"\{\{T:([a-z_.]+)\}\}", lambda m: hole(texte[sprache], m.group(1)), seite)
     seite = re.sub(r"\{\{AKTIV:([a-z]+)\}\}",
                    lambda m: ' aria-current="page"' if m.group(1) == name else "", seite)
+    # Eine Menuegruppe leuchtet, wenn eine ihrer Seiten gerade offen ist.
+    seite = re.sub(r"\{\{GRUPPE:([a-z,]+)\}\}",
+                   lambda m: ' data-aktiv' if name in m.group(1).split(",") else "", seite)
+    seite = seite.replace("{{STAND}}", stand)
 
     offen = re.findall(r"\{\{[^}]+\}\}", seite)
     if offen:

@@ -1,0 +1,281 @@
+<!-- titel: VirtualCam — KERS Subsystems -->
+<!-- beschreibung: Die VirtualCam von KERS Subsystems: ein Bild-im-Bild mit eigener 3D-Kamera, das zeigt, was woanders auf der Strecke passiert — sieben Kameras, Auto-Regie, Wiederholungen. Hier live im Browser zum Ausprobieren. -->
+
+<section class="seitenkopf">
+  <div class="wrap">
+    <nav class="pfad" aria-label="Pfad"><a href="index.html">Übersicht</a><span aria-hidden="true">/</span><span>Overlay</span><span aria-hidden="true">/</span><span>VirtualCam</span></nav>
+    <h1>Die <em>VirtualCam</em></h1>
+    <p class="sub">Ein Bild-im-Bild mit eigener 3D-Kamera. Es zeigt, was <em>woanders</em> auf der Strecke
+      passiert — Kämpfe, Überholmanöver, Wiederholungen — und nie, was die Kamera im Spiel gerade
+      ohnehin zeigt. Unten läuft ein Nachbau, live in deinem Browser gerechnet.</p>
+  </div>
+</section>
+
+<!-- ══════════════ AUSPROBIEREN ══════════════ -->
+<section class="sec" id="ausprobieren">
+  <div class="wrap">
+    <div class="vcam-labor" data-vcam-buehne>
+      <div class="buehne">
+        <div class="buehne-bild">
+          <div data-vcam id="vc-labor" data-strecke="7" role="img" aria-label="VirtualCam im Browser: ein erfundenes Rennen auf einer echten Streckenkontur aus KERS"></div>
+        </div>
+        <div class="leiste" role="group" aria-label="Kamera">
+          <span class="leiste-titel">Kamera</span>
+          <button class="chip" type="button" data-vc-kamera="auto" aria-pressed="true">Auto</button>
+          <button class="chip" type="button" data-vc-kamera="vogel" aria-pressed="false">Vogel</button>
+          <button class="chip" type="button" data-vc-kamera="heli" aria-pressed="false">Heli</button>
+          <button class="chip" type="button" data-vc-kamera="verfolger" aria-pressed="false">Verfolger</button>
+          <button class="chip" type="button" data-vc-kamera="onboard" aria-pressed="false">Onboard</button>
+          <button class="chip" type="button" data-vc-kamera="heck" aria-pressed="false">Heck</button>
+          <button class="chip" type="button" data-vc-kamera="tv" aria-pressed="false">TV</button>
+        </div>
+        <div class="buehne-info">
+          <span class="live-zeile">Gerade: <b data-vc-info="kamera">Auto</b> — <span data-vc-info="motiv">—</span></span>
+          <button class="lauf" type="button" data-vc-lauf aria-label="Anhalten"></button>
+        </div>
+      </div>
+      <div class="labor-seite">
+        <div class="labor-gruppe">
+          <span>Design</span>
+          <div class="leiste" style="margin:0">
+            <button class="chip" type="button" data-vc-design="kers" aria-pressed="true">KERS</button>
+            <button class="chip" type="button" data-vc-design="f1tv" aria-pressed="false">F1 TV</button>
+          </div>
+        </div>
+        <div class="labor-gruppe">
+          <label for="vc-ziel">Ziel</label>
+          <select class="wahl" id="vc-ziel" data-vc-ziel><option value="-1">Auto-Regie</option></select>
+        </div>
+        <div class="labor-gruppe">
+          <label for="vc-strecke">Strecke</label>
+          <select class="wahl" id="vc-strecke" data-vc-strecke></select>
+        </div>
+        <div class="labor-gruppe">
+          <label for="vc-spiel">Spielkamera im Stream</label>
+          <select class="wahl" id="vc-spiel" data-vc-spielkamera>
+            <option value="tv">TV-Kameras (120 m vor/hinter, 60 m Luftlinie)</option>
+            <option value="verfolger">Verfolger / Heli (120 m vor, 30 m hinter)</option>
+            <option value="onboard">Onboard / Cockpit (100 m vor, 15 m hinter)</option>
+            <option value="ignorieren">Ignorieren (alles zeigen)</option>
+          </select>
+        </div>
+        <div class="karte-panel">
+          <h3>Spielbild &amp; Sperrzone</h3>
+          <canvas data-vc-karte aria-hidden="true"></canvas>
+          <ul class="karte-legende">
+            <li><i class="l-spiel"></i>Auto im Spielbild</li>
+            <li><i class="l-zone"></i>Sperrzone</li>
+            <li><i class="l-vcam"></i>VirtualCam</li>
+            <li><i class="l-tv"></i>TV-Kamera</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <p class="demo-caption">Nachbau im Browser: echte Streckenkonturen aus KERS, dieselben Netze, Kameras und Regeln wie im Overlay — das Rennen und die Höhen sind erfunden. Im Spiel kommt alles aus der Telemetrie.</p>
+  </div>
+</section>
+
+<!-- ══════════════ DIE HARTE REGEL ══════════════ -->
+<section class="sec" id="regel">
+  <div class="wrap">
+    <div class="split" style="align-items:start">
+      <div>
+        <p class="kicker">Die harte Regel</p>
+        <h2>Nie, was das Spiel <em>gerade zeigt.</em></h2>
+        <p class="sub">Das Spiel meldet nicht, wohin seine Kamera schaut. Deshalb gilt als „im Spielbild“:
+          das Auto, auf dem die Kamera im Spiel steht, und alles in einer Zone darum — vor und hinter
+          ihm auf der Strecke getrennt, dazu Luftlinie, weil Streckenteile nebeneinander liegen.</p>
+        <ul class="checks">
+          <li><b>Einstellbar:</b> Wie groß die Zone ist, hängt an der Kamera, die in deinem Stream meistens läuft — in <code>/settings</code> unter <em>VirtualCam › Spielkamera im Stream</em>. Oben in der Karte siehst du sie.</li>
+          <li><b>Kein Flackern:</b> Wer einmal gesperrt war, ist erst ein Drittel weiter wieder frei.</li>
+          <li><b>Von Hand geht alles:</b> Ein Fahrer, den du in der Regie als Ziel wählst, darf auch im Spielbild sein.</li>
+          <li><b>Lieber aus als doppelt:</b> Ist das Kamera-Auto unbekannt oder alles in der Nähe, blendet sich das Bild-im-Bild aus.</li>
+        </ul>
+      </div>
+      <div class="tabelle-rollen">
+        <table class="zonen">
+          <thead><tr><th>Spielkamera</th><th>vor dem Auto</th><th>dahinter</th><th>Luftlinie</th></tr></thead>
+          <tbody>
+            <tr class="vorgabe"><td data-vorgabe="Vorgabe">TV-Kameras</td><td>120 m</td><td>120 m</td><td>60 m</td></tr>
+            <tr><td>Verfolger / Heli</td><td>120 m</td><td>30 m</td><td>40 m</td></tr>
+            <tr><td>Onboard / Cockpit</td><td>100 m</td><td>15 m</td><td>25 m</td></tr>
+            <tr><td>Ignorieren</td><td>—</td><td>—</td><td>—</td></tr>
+          </tbody>
+        </table>
+        <p class="callout"><b>Ignorieren</b> sperrt nichts: Dann darf das Bild-im-Bild alles zeigen, auch das
+          Kamera-Auto — und es wiederholt auch, was im Spielbild war.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ KAMERAS ══════════════ -->
+<section class="sec" id="kameras">
+  <div class="wrap">
+    <p class="kicker">Kameras</p>
+    <h2>Sieben Kameras, eine Regie.</h2>
+    <p class="sub">In der Regie wählst du eine Kamera fest — oder <em>Auto</em>, dann schneidet die
+      VirtualCam nach Lage. Welche gerade läuft, steht im Bild bewusst nicht dabei. Tipp eine an,
+      um sie oben auszuprobieren.</p>
+    <div class="kameras" data-vcam-steuert="vc-labor">
+      <button class="kamera" type="button" data-vc-kamera="auto" data-vc-zeigen aria-pressed="true">
+        <b>Auto</b><span>Vor und in der Kurve die TV-Kamera dort, auf der Geraden im Wechsel Heli, Verfolger und TV — im engen Kampf (unter 0,5 s) auch Onboard und Heck. Eine Einstellung läuft 4 bis 10 s; ein Überholmanöver wird nicht zerschnitten.</span></button>
+      <button class="kamera" type="button" data-vc-kamera="vogel" data-vc-zeigen aria-pressed="false">
+        <b>Vogel</b><span>Fast senkrecht von oben, die Fahrtrichtung zeigt im Bild nach oben. Die Schilder stehen dann vor der Nase statt über dem Auto.</span></button>
+      <button class="kamera" type="button" data-vc-kamera="heli" data-vc-zeigen aria-pressed="false">
+        <b>Heli</b><span>Hoch, seitlich, mit langem Teleobjektiv — fliegt weich hinterher und zoomt so weit, dass der Kampf ins Bild passt.</span></button>
+      <button class="kamera" type="button" data-vc-kamera="verfolger" data-vc-zeigen aria-pressed="false">
+        <b>Verfolger</b><span>Schräg von hinten oben, 40 m hinter und 30 m über dem Auto — zieht der Fahrtrichtung zügig nach.</span></button>
+      <button class="kamera" type="button" data-vc-kamera="onboard" data-vc-zeigen aria-pressed="false">
+        <b>Onboard</b><span>Die T-Kamera über dem Helm: Halo, Lenkrad, Vorderreifen. Im Kampf beim Angreifer, solange einer vor ihm fährt.</span></button>
+      <button class="kamera" type="button" data-vc-kamera="heck" data-vc-zeigen aria-pressed="false">
+        <b>Heck</b><span>Auf der Airbox, Blick zurück über den Heckflügel — auf den, der von hinten angreift.</span></button>
+      <button class="kamera" type="button" data-vc-kamera="tv" data-vc-zeigen aria-pressed="false">
+        <b>TV</b><span>Feste Kameras: eine an jeder Kurve (außen am Scheitel, Schikanen teilen sich eine), auf langen Geraden alle 500 m. Immer 20 m über dem höchsten Punkt im Umkreis — sie schaut nie von unten auf die Strecke.</span></button>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ AUTO-REGIE ══════════════ -->
+<section class="sec" id="auto-regie">
+  <div class="wrap">
+    <p class="kicker">Auto-Regie</p>
+    <h2>Was die Regie sucht.</h2>
+    <p class="sub">Die Auto-Regie vergibt Punkte: je weiter vorn, je enger und je mehr der Abstand gerade
+      schrumpft, desto lieber. Ein Motiv bleibt mindestens 8 und höchstens 25 Sekunden; gewechselt wird
+      nur, wenn ein neues deutlich spannender ist.</p>
+    <div class="ways drei">
+      <article class="way">
+        <span class="way-no">01</span>
+        <h3>Kämpfe</h3>
+        <p>Aufeinanderfolgende Plätze mit weniger als einer Sekunde Abstand. Die Kamera sitzt beim
+           Angreifer — bei P2 gegen P3 auf P3, bei P1 bis P3 auf P2 —, seine Gegner davor und dahinter
+           kommen mit ins Bild. Oben steht <code>FIGHT FOR P6</code>.</p>
+      </article>
+      <article class="way">
+        <span class="way-no">02</span>
+        <h3>Überholmanöver</h3>
+        <p>Ein frischer Platztausch zweier dicht fahrender Autos. Im gezeigten Kampf wechselt nur die
+           Unterschrift: <code>OVERTAKE FOR P3 · NAME</code> — die Kamera ist dann auf dem, der überholt.</p>
+      </article>
+      <article class="way">
+        <span class="way-no">03</span>
+        <h3>Boxen, Quali, Spitze</h3>
+        <p>Boxenstopps (<code>PIT STOP · NAME</code>, Vogel und Heli im Wechsel), in der Quali die
+           schnellen Runden (<code>HOT LAP · NAME</code>), sonst der Führende oder der beste freie Fahrer.</p>
+      </article>
+      <article class="way">
+        <span class="way-no">04</span>
+        <h3>Startrunde</h3>
+        <p>In Runde 1 ist der Streamer ohnehin vorn — die Regie schaut dann ins Feld ab P10. Ist dort
+           keiner frei, nimmt sie doch das ganze Feld.</p>
+      </article>
+      <article class="way">
+        <span class="way-no">05</span>
+        <h3>Ruhe, wo Ruhe ist</h3>
+        <p>Unter Safety Car, VSC und in der Einführungsrunde gibt es keine Kämpfe. Nach der Zielflagge
+           fahren die Autos nur noch aus — keine Kämpfe, Überholmanöver oder Unfälle mehr.</p>
+      </article>
+      <article class="way">
+        <span class="way-no">06</span>
+        <h3>Spa und Co.</h3>
+        <p>Liegt die Startlinie hinter der Ziellinie (Spa: rund 400 m), meldet das Spiel in Runde 1
+           falsche Rundenmeter. Die VirtualCam nimmt dort die Lage auf der Strecke.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ WIEDERHOLUNGEN ══════════════ -->
+<section class="sec" id="wiederholungen">
+  <div class="wrap split" style="align-items:start">
+    <div>
+      <p class="kicker">Wiederholungen</p>
+      <h2>Verpasst? Kommt <em>gleich noch mal.</em></h2>
+      <p class="sub">Was das Spielbild nicht gezeigt hat, läuft ein paar Sekunden später noch einmal —
+        mit dem ganzen Feld von damals, aus der TV-Kamera am Ort oder dem Heli, und mit
+        <code>REPLAY</code> oben links.</p>
+    </div>
+    <ul class="checks">
+      <li><b>Überholmanöver</b> — höchstens eins je 30 Sekunden, und zwar das um den besseren Platz.</li>
+      <li><b>Unfälle und Dreher</b> — an einer Stelle, die sonst schnell ist, plötzlich fast stehend. Sie kommen rund 10 s später; fährt das Auto bis dahin in die Box, hat es nur für die Einfahrt gebremst, und es gibt keine Wiederholung.</li>
+      <li><b>Ausfälle auf der Strecke</b> — ein DNF draußen, nicht in der Boxengasse.</li>
+      <li><b>Nur, was fehlte:</b> Wiederholt wird nur, was das Spielbild in dem Moment nicht gezeigt hat. Wählt die Regie einen Fahrer, gibt es keine Wiederholungen.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ══════════════ STRECKE UND AUTOS ══════════════ -->
+<section class="sec" id="welt">
+  <div class="wrap">
+    <p class="kicker">Strecke &amp; Autos</p>
+    <h2>Gebaut aus der Telemetrie.</h2>
+    <p class="sub">Keine Modelldateien, keine Lizenzen: Strecke und Autos baut KERS selbst — aus der
+      gelernten Kontur und dem Motion-Paket des Spiels.</p>
+    <div class="ways">
+      <article class="way">
+        <h3>Die Strecke</h3>
+        <p>Das Höhenprofil lernt KERS aus dem Motion-Paket. Die Strecke steht auf dunklem Gelände, damit
+           höher gelegene Stücke nicht als Band in der Luft schweben; dazu rot-weiße Randsteine — innen
+           über die ganze Kurve, außen am Ausgang.</p>
+      </article>
+      <article class="way">
+        <h3>Die Boxengasse</h3>
+        <p>Gelernt bei der ersten Durchfahrt eines Autos — Boxenstopp oder Durchfahrtsstrafe — samt
+           Ein- und Ausfahrt, gespeichert mit der Strecke in <code>data\tracks.json</code>. Sie steht
+           auch auf der Trackmap; Autos in der Box stehen dort halb durchsichtig.</p>
+      </article>
+      <article class="way">
+        <h3>Die Autos</h3>
+        <p>Nach den Regeln von 2026: 3,4 m Radstand, 1,9 m breit, rund 5,3 m lang. Glatte Nase,
+           Frontflügel mit drei Elementen, Heckflügel ohne Beam-Wing mit roten Lichtern, freie Räder,
+           Halo — in Teamfarben, und sie neigen sich mit dem Höhenprofil.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ EINSTELLEN ══════════════ -->
+<section class="sec" id="einstellen">
+  <div class="wrap">
+    <p class="kicker">Einstellen &amp; steuern</p>
+    <h2>Drei Stellen, alles drin.</h2>
+    <div class="ways drei">
+      <article class="way">
+        <span class="way-no">01</span>
+        <h3>Regie</h3>
+        <p>Die Karte <em>VirtualCam</em>: Bild-im-Bild an und aus, die Kamera (Auto, Vogel, Heli,
+           Verfolger, Onboard, Heck, TV) und das Ziel — Auto-Regie oder ein bestimmter Fahrer.
+           <em>Alles ausblenden</em> nimmt das Bild-im-Bild mit.</p>
+        <a class="weiter" href="regie.html">Zur Regie</a>
+      </article>
+      <article class="way">
+        <span class="way-no">02</span>
+        <h3>Einstellungen</h3>
+        <p>In <code>/settings</code> unter <em>VirtualCam</em>: die <em>Bildrate</em> — <em>Bildschirm</em>
+           rechnet jedes Bild des Monitors, 20 bis 120 begrenzen nach oben und sparen Grafiklast — und
+           die <em>Spielkamera im Stream</em>.</p>
+      </article>
+      <article class="way">
+        <span class="way-no">03</span>
+        <h3>Layout</h3>
+        <p>Ab Werk unten links, im HUD und im OBS-Fenster. Verschieben und skalieren wie jeder andere
+           Baustein über <em>Layout bearbeiten</em> — oder vorher im Design Builder.</p>
+        <a class="weiter" href="builder.html">Zum Design Builder</a>
+      </article>
+    </div>
+    <p class="callout"><b>Flüssig statt im Paket-Takt:</b> Gerechnet wird im Bildtakt des Monitors, und die
+      Autos fahren zwischen zwei Datenpaketen gleichmäßig weiter — dafür zeigt das Bild-im-Bild rund
+      50–80 ms später. Gezeichnet wird mit einem eigenen kleinen 3D-Zeichner; Qt Quick 3D gibt es nur unter
+      GPLv3, KERS bleibt MIT und die EXE schlank.</p>
+    <div class="callout">
+      <b>Im Design F1 TV</b> sieht die VirtualCam aus wie die Battle-Boxen: Kopf mit rotem Akzent und
+      mittiger Unterschrift („BATTLE FOR P1“), Schilder wie Tower-Zeilen mit Platz (P1 rot), Teamfarbe,
+      Teamlogo und Namen.
+      <div class="cta" data-vcam-steuert="vc-labor" style="margin-top:1rem">
+        <button class="btn btn-sm" type="button" data-vc-design="f1tv" data-vc-zeigen>Oben im F1-TV-Look ansehen</button>
+        <a class="btn btn-ghost btn-sm" href="layout.html#designs">Mehr zu den Designs</a>
+      </div>
+    </div>
+  </div>
+</section>

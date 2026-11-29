@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Versionen — KERS Subsystems</title>
+<meta name="description" content="Was in welcher Version von KERS Subsystems dazugekommen ist: VirtualCam in 0.3.3, Monitor-Auswahl in 0.3.2, F1-TV-Design und OBS-Steuerung in 0.3.1, die Umstellung auf C++ in 0.3.0.">
+<meta name="theme-color" content="#0e0e13">
+<link rel="icon" href="assets/img/favicon.ico" sizes="any">
+<link rel="icon" href="assets/img/icon.png" type="image/png">
+<link rel="apple-touch-icon" href="assets/img/icon.png">
+
+<link rel="alternate" hreflang="de" href="https://kersex.github.io/KERS_Subsystems-Website/versionen.html">
+<link rel="alternate" hreflang="en" href="https://kersex.github.io/KERS_Subsystems-Website/en/versionen.html">
+<link rel="alternate" hreflang="x-default" href="https://kersex.github.io/KERS_Subsystems-Website/versionen.html">
+
+<link rel="canonical" href="https://kersex.github.io/KERS_Subsystems-Website/versionen.html">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="KERS Subsystems">
+<meta property="og:title" content="Versionen — KERS Subsystems">
+<meta property="og:description" content="Was in welcher Version von KERS Subsystems dazugekommen ist: VirtualCam in 0.3.3, Monitor-Auswahl in 0.3.2, F1-TV-Design und OBS-Steuerung in 0.3.1, die Umstellung auf C++ in 0.3.0.">
+<meta property="og:url" content="https://kersex.github.io/KERS_Subsystems-Website/versionen.html">
+<meta property="og:locale" content="de_DE">
+<meta property="og:image" content="https://kersex.github.io/KERS_Subsystems-Website/assets/img/vorschau-de.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="KERS Subsystems — Live-Telemetrie-Overlay für F1 26 mit Timing Tower und VirtualCam">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="preload" href="assets/fonts/Teko.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css?v=26">
+<script>
+// Vor dem ersten Anstrich: .js schaltet die Einblend-Animationen frei, und wer
+// die Seite in der falschen Sprache aufruft, wird gleich hier umgeleitet - so
+// sieht niemand kurz die andere Sprache aufblitzen.
+document.documentElement.className += " js";
+(function () {
+  try {
+    var hier = "de", gewaehlt = localStorage.getItem("kers-sprache");
+    if (!gewaehlt) {
+      // Ohne eigene Wahl entscheidet die Sprache des Geräts: Deutsch bleibt
+      // Deutsch, alles andere bekommt Englisch.
+      var geraet = (navigator.languages && navigator.languages[0]) || navigator.language || "";
+      gewaehlt = /^de\b/i.test(geraet) ? "de" : "en";
+      if (gewaehlt === hier) return;               // schon richtig, nichts tun
+      sessionStorage.setItem("kers-umgeleitet", "1");
+    }
+    if (gewaehlt !== hier) location.replace("en/versionen.html");
+  } catch (e) { /* ohne Speicher bleibt die Seite, wie sie ist */ }
+})();
+</script>
+</head>
+<body>
+
+<a class="skip" href="#inhalt">Zum Inhalt springen</a>
+
+<header class="nav" id="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="index.html">
+      <img src="assets/img/logo.png" alt="" width="34" height="34">
+      <span class="brand-txt">KERS<span class="brand-thin">Subsystems</span></span>
+    </a>
+
+    <button class="burger" id="burger" aria-expanded="false" aria-controls="menu"
+            aria-label="Menü öffnen" data-auf="Menü öffnen" data-zu="Menü schließen">
+      <span></span><span></span><span></span>
+    </button>
+
+    <nav class="menu" id="menu" aria-label="Hauptmenü">
+      <div class="gruppe">
+        <button class="gruppe-knopf" type="button" aria-expanded="false" aria-controls="g-overlay">Overlay
+          <svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+        <div class="gruppe-panel" id="g-overlay">
+          <a href="virtualcam.html"><b>VirtualCam <span class="etikett">Neu</span></b><small>Bild-im-Bild mit eigener 3D-Kamera — live im Browser</small></a>
+          <a href="besonders.html"><b>Was es ausmacht</b><small>Battle-Prognose, Kamera per Tipp, Vorhersagen</small></a>
+          <a href="bausteine.html"><b>Bausteine</b><small>Alle Teile des Overlays einzeln erklärt</small></a>
+          <a href="layout.html"><b>Layout & Designs</b><small>Ankerpunkte, Größe, Ebene — KERS oder F1 TV</small></a>
+        </div>
+      </div>
+      <a href="regie.html">Regie</a>
+      <a href="builder.html">Builder</a>
+      <a href="obs.html">OBS</a>
+      <div class="gruppe" data-aktiv>
+        <button class="gruppe-knopf" type="button" aria-expanded="false" aria-controls="g-hilfe">Hilfe
+          <svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+        <div class="gruppe-panel" id="g-hilfe">
+          <a href="start.html"><b>Schnellstart</b><small>In vier Schritten zum laufenden Overlay</small></a>
+          <a href="technik.html"><b>Technik & Hilfe</b><small>Ports, Renderrate, Fehlersuche</small></a>
+          <a href="versionen.html" aria-current="page"><b>Versionen</b><small>Was in welcher Version dazugekommen ist</small></a>
+        </div>
+      </div>
+      <a href="leaks.html">Leaks</a>
+      <span class="menu-rechts">
+        <a class="stand" href="versionen.html" title="Aktuelle Version — was neu ist" aria-current="page">v0.3.3</a>
+        <a class="sprachwahl" href="en/versionen.html" id="sprachwahl"
+           title="Switch to English" lang="en">EN</a>
+        <a class="btn btn-sm" href="https://github.com/KERSEX/KERS_Overlay/releases/latest/download/KERS_Subsystems.exe">Download</a>
+      </span>
+    </nav>
+  </div>
+</header>
+
+<main id="inhalt">
+
+<section class="seitenkopf">
+  <div class="wrap">
+    <nav class="pfad" aria-label="Pfad"><a href="index.html">Übersicht</a><span aria-hidden="true">/</span><span>Hilfe</span><span aria-hidden="true">/</span><span>Versionen</span></nav>
+    <h1>Versionen</h1>
+    <p class="sub">Was in welcher Version dazugekommen ist — die Kurzfassung. Das Programm aktualisiert
+      sich selbst; die vollständigen Notizen jeder Version stehen bei den
+      <a class="weiter" href="https://github.com/KERSEX/KERS_Overlay/releases" target="_blank" rel="noopener">Releases auf GitHub</a></p>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+
+    <article class="version aktuell" id="v033">
+      <div class="version-kopf"><b>0.3.3</b><span>November 2026</span><span class="etikett">Aktuell</span></div>
+      <div>
+        <h2>VirtualCam</h2>
+        <p class="sub">Ein Bild-im-Bild mit eigener 3D-Kamera, das zeigt, was woanders auf der Strecke
+          passiert — im HUD und im OBS-Fenster.</p>
+        <ul class="checks">
+          <li><b>Eigene 3D-Ansicht:</b> Autos in Teamfarben, Strecke mit Höhenprofil, Namensschilder, die sich nicht verdecken. Oben steht, was man sieht — <code>FIGHT FOR P6</code>, <code>OVERTAKE FOR P3 · NAME</code>, <code>PIT STOP · NAME</code> und mehr.</li>
+          <li><b>Sieben Kameras:</b> Vogel, Verfolger, Heli, Onboard, Heck und feste TV-Kameras an jeder Kurve. Die Auto-Kamera wählt nach Lage; im Kampf sitzt sie beim Angreifer.</li>
+          <li><b>Auto-Regie nach Wichtigkeit</b> — und nie ein Auto, das gerade im Spielbild ist. Wie groß die Sperrzone ist, stellst du über die Spielkamera im Stream ein.</li>
+          <li><b>Wiederholungen</b> von Überholmanövern, Unfällen und Ausfällen, die das Spielbild nicht gezeigt hat.</li>
+          <li><b>Die Boxengasse</b> lernt KERS bei der ersten Durchfahrt; sie steht auch auf der Trackmap, Autos in der Box halb durchsichtig darauf.</li>
+          <li><b>Steuerung in der Regie</b> mit der Karte <em>VirtualCam</em>, Bildrate und Spielkamera in den Einstellungen.</li>
+          <li><b>Eigene Logos:</b> einfach in <code>data\logos</code> neben die EXE legen — sie stehen dann in den Einstellungen unter <em>Branding › Logo im Tower</em>.</li>
+          <li><b>F1 TV:</b> Der Abstandsbalken in den Battle-Boxen sitzt jetzt zwischen dem Fahrer und seinem Vordermann.</li>
+        </ul>
+        <div class="version-fuss"><a class="weiter" href="virtualcam.html">Die VirtualCam ausprobieren</a></div>
+      </div>
+    </article>
+
+    <article class="version" id="v032">
+      <div class="version-kopf"><b>0.3.2</b><span>November 2026</span></div>
+      <div>
+        <h2>Monitor wählen</h2>
+        <ul class="checks">
+          <li><b>Bildschirm im Schaltbrett:</b> Bei mehreren Monitoren legt die Auswahl das HUD bildschirmfüllend auf den gewünschten und sperrt es. Gleiche Modelle unterscheidet die Lage zum Hauptbildschirm (links, rechts, oben, unten); beim nächsten Start erscheint es wieder dort.</li>
+          <li><b>Schlanker:</b> Die sechs Liga-Logos <code>GFL_*.png</code> sind nicht mehr eingebaut — die EXE ist dadurch rund 1,7 MB kleiner.</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="version" id="v031">
+      <div class="version-kopf"><b>0.3.1</b><span>Oktober 2026</span></div>
+      <div>
+        <h2>F1-TV-Look, OBS und Zugriff</h2>
+        <ul class="checks">
+          <li><b>Designs:</b> neben KERS der Nachbau der F1-TV-Grafik — volle Namen, Reifen mit Alter, Intervall und Abstand im Wechsel, Zielzeit wie im Fernsehen.</li>
+          <li><b>OBS-Steuerung in der Regie</b> mit wählbaren Docks, dazu der Twitch-Chat direkt — auch in Browsern, die die Einbettung sperren.</li>
+          <li><b>Zugriff mit Code</b> für alle Geräte außer diesem PC, Geräte- und IP-Sperren.</li>
+          <li><b>Team-WM und eigene Punkte</b> pro WM-Datei.</li>
+          <li><b>Hotlap-Karten bleiben stehen:</b> Nach der Linie steht die Zeit 5 s lang da. Und kein erfundener lila S3 mehr.</li>
+          <li><b>Updates nur noch mit Prüfsumme</b> (SHA-256).</li>
+        </ul>
+        <div class="version-fuss"><a class="weiter" href="layout.html#designs">Die Designs</a><a class="weiter" href="regie.html">Die Regie</a></div>
+      </div>
+    </article>
+
+    <article class="version" id="v030">
+      <div class="version-kopf"><b>0.3.0</b><span>Oktober 2026</span></div>
+      <div>
+        <h2>Neu in C++</h2>
+        <ul class="checks">
+          <li><b>Ein Programm statt zwei:</b> Der Server läuft im selben Prozess wie das HUD — kein Konsolenfenster mehr, dafür das Log im Schaltbrett.</li>
+          <li><b>Eine Datei, ein Viertel so groß:</b> rund 56 MB statt 232 MB bei 0.2.6, natives C++ mit Qt.</li>
+          <li><b>Der Server startet mit</b>, und kein Browser geht mehr von selbst auf — Regie und Einstellungen öffnen die Knöpfe im Schaltbrett.</li>
+          <li><b>Eine Quelle auf dem UDP-Port:</b> Läuft noch ein zweiter Server, meldet das Schaltbrett „Port belegt“, statt dass sich zwei Programme die Pakete teilen.</li>
+          <li><b>Die Trackmap bleibt</b> nach dem Wechsel von der Quali ins Rennen stehen.</li>
+        </ul>
+        <div class="version-fuss"><a class="weiter" href="start.html#update">Von 0.2.x umsteigen</a></div>
+      </div>
+    </article>
+
+    <article class="version" id="v02">
+      <div class="version-kopf"><b>0.2</b><span>bis September 2026</span></div>
+      <div>
+        <h2>Die Python-Fassung</h2>
+        <p class="sub">Wo alles anfing: Server und HUD als zwei Programme, gebaut in Python. Timing Tower,
+          Trackmap, Battle-Boxen, Regie und Einstellungen im Browser sind hier entstanden. Die letzte
+          Python-Version war 0.2.6; ihr Code liegt im Projekt weiter als Vorlage.</p>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-raster">
+      <div>
+        <a class="foot-brand" href="index.html"><img src="assets/img/logo.png" alt="" width="24" height="24"> KERS Subsystems</a>
+        <p class="foot-text">Ein Live-Telemetrie-Overlay für F1 26 — kostenlos, quelloffen und gebaut mit denen, die es benutzen.</p>
+        <a class="stand foot-stand" href="versionen.html">Version v0.3.3</a>
+      </div>
+      <div>
+        <h4>Overlay</h4>
+        <ul>
+          <li><a href="virtualcam.html">VirtualCam</a></li>
+          <li><a href="besonders.html">Was es ausmacht</a></li>
+          <li><a href="bausteine.html">Bausteine</a></li>
+          <li><a href="layout.html">Layout & Designs</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Werkzeuge</h4>
+        <ul>
+          <li><a href="regie.html">Regie</a></li>
+          <li><a href="builder.html">Design Builder</a></li>
+          <li><a href="obs.html">Aufnahme & Stream</a></li>
+          <li><a href="leaks.html">Leaks</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Hilfe</h4>
+        <ul>
+          <li><a href="start.html">Schnellstart</a></li>
+          <li><a href="technik.html">Technik & Hilfe</a></li>
+          <li><a href="versionen.html">Versionen</a></li>
+          <li><a href="https://discord.gg/69PYNucFFX" target="_blank" rel="noopener">Discord</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-unten">
+      <p>Privates Projekt, kein offizielles Produkt von EA oder Codemasters. Alle Marken gehören ihren jeweiligen Eigentümern.</p>
+      <p>
+        <a href="https://github.com/KERSEX/KERS_Overlay" target="_blank" rel="noopener">Projekt auf GitHub</a> ·
+        <a href="https://github.com/KERSEX/KERS_Overlay/releases" target="_blank" rel="noopener">Releases</a> ·
+        <a href="https://github.com/KERSEX/KERS_Subsystems-Website" target="_blank" rel="noopener">Quellcode dieser Seite</a>
+      </p>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/site.js?v=26"></script>
+</body>
+</html>
