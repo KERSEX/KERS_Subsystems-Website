@@ -54,6 +54,8 @@ body{
   background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='k'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .035 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23k)'/%3E%3C/svg%3E");
 }
 img{max-width:100%;height:auto;display:block}
+/* hidden gilt immer - sonst ueberstimmt ein display:flex das Attribut (Schilder der VirtualCam) */
+[hidden]{display:none!important}
 a{color:inherit}
 ::selection{background:rgba(225,6,0,.55);color:#fff}
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
@@ -919,8 +921,10 @@ h3{font-family:'Teko',sans-serif;font-weight:600;text-transform:uppercase;letter
 .vcam-sec{overflow:hidden;background:
   radial-gradient(ellipse 60% 50% at 30% 40%,rgba(225,6,0,.1),transparent 70%),
   linear-gradient(180deg,var(--bg),#0f0d12 50%,var(--bg))}
-.vcam-raster{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:3.2rem;align-items:center;margin-top:2.8rem}
+.vcam-raster{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:3.2rem;align-items:start;margin-top:2.8rem}
+/* Die Buehne bleibt beim Lesen des Texts daneben im Bild */
 .buehne{position:relative;min-width:0}
+@media (min-width:1101px){ .vcam-raster>.buehne{position:sticky;top:calc(var(--nav-h) + 1.5rem)} }
 .buehne-bild{position:relative;border-radius:14px;padding:6px;
   background:linear-gradient(140deg,rgba(225,6,0,.5),rgba(255,255,255,.08) 30%,rgba(255,255,255,.04) 70%,rgba(225,6,0,.35));
   box-shadow:0 40px 90px rgba(0,0,0,.6),0 0 60px rgba(225,6,0,.12)}
