@@ -134,6 +134,64 @@
     } else vcamLaden();
   }
 
+  /* ── Die Eckdaten zaehlen einmal hoch ────────────────────────────────────── */
+  // Nur die reine Zahl wird hochgezaehlt; alles drumherum (Bindestrich, "Hz")
+  // bleibt stehen, sonst zappelt die Zeile in der Breite.
+  if (!sanft && "IntersectionObserver" in window) {
+    var zahlen = new IntersectionObserver(function (eintraege) {
+      eintraege.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        zahlen.unobserve(e.target);
+        zaehleHoch(e.target);
+      });
+    }, { threshold: 0.4 });
+    document.querySelectorAll(".hero-facts strong").forEach(function (el) {
+      var text = el.textContent;
+      if (/\d/.test(text) && !/[-–]/.test(text)) zahlen.observe(el);
+    });
+  }
+
+  function zaehleHoch(el) {
+    var text = el.textContent;
+    // Die letzte Zahl im Text ist die, die zaehlt (bei "10-120 Hz" also 120).
+    var treffer = text.match(/(\d+)(?!.*\d)/);
+    if (!treffer) return;
+    var ziel = parseInt(treffer[1], 10);
+    if (ziel < 2) return;                        // bei 0 oder 1 lohnt es nicht
+    var vorher = text.slice(0, treffer.index), nachher = text.slice(treffer.index + treffer[1].length);
+    var start = performance.now(), dauer = 900;
+
+    (function schritt(jetzt) {
+      var t = Math.min(1, (jetzt - start) / dauer);
+      var weich = 1 - Math.pow(1 - t, 3);        // schnell los, sanft aus
+      el.textContent = vorher + Math.round(ziel * weich) + nachher;
+      if (t < 1) requestAnimationFrame(schritt);
+      else el.textContent = text;                // am Ende exakt der Originaltext
+    })(start);
+  }
+
+  /* ── Wechselnder Halbsatz in der Ueberschrift ────────────────────────────── */
+  var wechsel = document.getElementById("wechsel");
+  if (wechsel && !sanft && (wechsel.dataset.saetze || "").indexOf("|") > 0) {
+    // Die Halbsaetze stehen am Element (data-saetze), je Sprache eigene.
+    var SAETZE = (wechsel.dataset.saetze || wechsel.textContent).split("|");
+    var stelle = 0;
+
+    setInterval(function () {
+      stelle = (stelle + 1) % SAETZE.length;
+      // Ausblenden, Text tauschen, wieder einblenden - zwei Haelften derselben Bewegung.
+      wechsel.animate([{ opacity: 1, transform: "translateY(0)" },
+                       { opacity: 0, transform: "translateY(-.22em)" }],
+                      { duration: 260, easing: "cubic-bezier(.4, 0, 1, 1)" })
+        .onfinish = function () {
+          wechsel.textContent = SAETZE[stelle];
+          wechsel.animate([{ opacity: 0, transform: "translateY(.22em)" },
+                           { opacity: 1, transform: "translateY(0)" }],
+                          { duration: 320, easing: "cubic-bezier(0, 0, .2, 1)" });
+        };
+    }, 3200);
+  }
+
   /* ── Bausteine weich auf- und zuklappen ──────────────────────────────────── */
   // <details> kennt von sich aus keine Animation - es springt. Deshalb faengt das
   // Skript den Klick ab, faehrt die Hoehe des Textes hoch bzw. runter und setzt

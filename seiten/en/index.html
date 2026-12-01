@@ -2,24 +2,39 @@
 <!-- beschreibung: KERS Subsystems is a free telemetry overlay for F1 26 with a timing tower, track map, battle boxes, pit stop cards and the VirtualCam. It runs as a window on top of the game and as a separate window for OBS. -->
 
 <section class="hero" id="top">
+  <div class="hero-glow" aria-hidden="true"></div>
+  <div class="hero-grid-bg" aria-hidden="true"></div>
+  <div class="hero-boden" aria-hidden="true"></div>
+
   <div class="wrap hero-in">
     <div class="hero-copy">
-      <p class="hero-stand"><!-- VOR 0.3.4 -->Version 0.3.3 · November 2026 · <a href="#virtualcam">new: VirtualCam</a><!-- SONST -->Version {{STAND}} · <a href="versionen.html">what's new</a><!-- ENDE --></p>
-      <h1>Telemetry overlay for F1&nbsp;26</h1>
-      <p class="lead">KERS Subsystems reads the UDP telemetry from <strong>F1&nbsp;26</strong> and draws an
-        overlay from it: timing tower, track map, battle boxes, pit stops and penalties. On top of that
-        there is the VirtualCam, a 3D camera of its own for what is happening elsewhere on track.</p>
-      <p class="lead">The overlay sits as a borderless window on top of the game. For recording and
-        streaming it opens a second window that OBS picks up with a window capture.</p>
+      <!-- VOR 0.3.4 --><a class="bald" href="#virtualcam"><b>New</b>0.3.3: the VirtualCam, picture-in-picture with its own 3D camera <i aria-hidden="true">→</i></a><!-- SONST --><a class="bald" href="versionen.html"><b>New</b>What version {{STAND}} brings <i aria-hidden="true">→</i></a><!-- ENDE -->
+      <h1>Your race,<br><em id="wechsel" data-saetze="in numbers.|in real time.|at a glance.|from every angle.|instantly readable.">in numbers.</em></h1>
+      <p class="lead">
+        KERS Subsystems listens to the telemetry stream from <strong>F1&nbsp;26</strong> and turns it
+        into an overlay that makes the situation readable at a glance: timing tower, track map,
+        battles, pit stops, penalties, plus its own 3D camera for what happens elsewhere.
+        As a frameless window on top of the game and as its own window for recording in OBS.
+      </p>
       <div class="cta">
-        <a class="btn btn-lg" href="https://github.com/KERSEX/KERS_Overlay/releases/latest/download/KERS_Subsystems.exe">Download for Windows</a>
-        <a class="btn btn-ghost btn-lg" href="start.html">Set up in 4 steps</a>
+        <a class="btn btn-lg" href="https://github.com/KERSEX/KERS_Overlay/releases/latest/download/KERS_Subsystems.exe">
+          Download latest version
+        </a>
+        <a class="btn btn-ghost btn-lg" href="start.html">How it runs, in 4 steps</a>
       </div>
-      <p class="eckdaten">One EXE of about <span data-gen="groesse">56</span>&nbsp;MB, nothing to install.
-        Free and open source, help is on <a href="https://discord.gg/69PYNucFFX" target="_blank" rel="noopener">Discord</a>.</p>
+      <ul class="merkmale">
+        <li>Free, no account</li>
+        <li>Native C++, a single file of about <span data-gen="groesse">56</span>&nbsp;MB, no browser running in the background</li>
+        <li>Direct support from the developer via <a href="https://discord.gg/69PYNucFFX" target="_blank" rel="noopener">Discord</a></li>
+      </ul>
+      <ul class="hero-facts">
+        <li><strong><span data-gen="anzahl">14</span></strong><span>modules, each switchable</span></li>
+        <li><strong><span data-gen="groesse">56</span>&nbsp;MB</strong><span>one EXE, no installation</span></li>
+        <li><strong>10–120&nbsp;Hz</strong><span>overlay render rate</span></li>
+      </ul>
     </div>
 
-    <!-- Tower replica, animated - with the VirtualCam in front, bottom left as in the HUD -->
+    <!-- Mock-up of the timing tower, animated - in front of it the VirtualCam, bottom left as in the HUD -->
     <div class="hero-demo">
       <div class="tower" id="tower" aria-hidden="true">
         <div class="tower-head">
@@ -34,9 +49,10 @@
         <div class="tower-body" id="towerBody"></div>
       </div>
       <div class="hero-vcam">
-        <div data-vcam data-strecke="17" role="img" aria-label="VirtualCam: replica of the picture-in-picture, rendered in the browser"></div>
+        <div data-vcam data-strecke="17" role="img" aria-label="VirtualCam: a mock-up of the picture-in-picture, rendered live in your browser"></div>
+        <a class="hero-vcam-text" href="#virtualcam"><b>VirtualCam</b>, rendered live in your browser <i aria-hidden="true">→</i></a>
       </div>
-      <div class="demo-caption">Replica in the browser with made-up values. In use they come from the game.</div>
+      <div class="demo-caption">Mock-up. In use the values come from the game.</div>
     </div>
   </div>
 </section>

@@ -29,7 +29,7 @@
 <meta name="twitter:card" content="summary_large_image">
 
 <link rel="preload" href="assets/fonts/Teko.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/site.css?v=28">
+<link rel="stylesheet" href="assets/css/site.css?v=29">
 <script>
 // Vor dem ersten Anstrich: .js schaltet die Einblend-Animationen frei, und wer
 // die Seite in der falschen Sprache aufruft, wird gleich hier umgeleitet - so
@@ -104,21 +104,36 @@ document.documentElement.className += " js";
 <main id="inhalt">
 
 <section class="hero" id="top">
+  <div class="hero-glow" aria-hidden="true"></div>
+  <div class="hero-grid-bg" aria-hidden="true"></div>
+  <div class="hero-boden" aria-hidden="true"></div>
+
   <div class="wrap hero-in">
     <div class="hero-copy">
-      <p class="hero-stand">Version 0.3.3 · November 2026 · <a href="#virtualcam">neu: VirtualCam</a></p>
-      <h1>Telemetrie-Overlay für F1&nbsp;26</h1>
-      <p class="lead">KERS Subsystems liest die UDP-Telemetrie von <strong>F1&nbsp;26</strong> und zeichnet daraus
-        ein Overlay: Timing Tower, Trackmap, Battle-Boxen, Boxenstopps und Strafen. Dazu kommt die
-        VirtualCam, eine eigene 3D-Kamera für das, was gerade woanders auf der Strecke passiert.</p>
-      <p class="lead">Das Overlay liegt als rahmenloses Fenster über dem Spiel. Für Aufnahme und Stream
-        öffnet es ein zweites Fenster, das OBS per Fensteraufnahme holt.</p>
+      <a class="bald" href="#virtualcam"><b>Neu</b>0.3.3: die VirtualCam, Bild-im-Bild mit eigener 3D-Kamera <i aria-hidden="true">→</i></a>
+      <h1>Dein Rennen,<br><em id="wechsel" data-saetze="in Zahlen.|in Echtzeit.|auf einen Blick.|aus jedem Winkel.|sofort lesbar.">in Zahlen.</em></h1>
+      <p class="lead">
+        KERS Subsystems hört auf den Telemetrie-Strom von <strong>F1&nbsp;26</strong> und macht daraus
+        ein Overlay, das die Lage sofort lesbar macht: Timing Tower, Trackmap, Kampfgruppen,
+        Boxenstopps, Strafen, dazu eine eigene 3D-Kamera für das, was woanders passiert.
+        Als rahmenloses Fenster über dem Spiel und als eigenes Fenster für die Aufnahme in OBS.
+      </p>
       <div class="cta">
-        <a class="btn btn-lg" href="https://github.com/KERSEX/KERS_Overlay/releases/latest/download/KERS_Subsystems.exe">Download für Windows</a>
-        <a class="btn btn-ghost btn-lg" href="start.html">Einrichten in 4 Schritten</a>
+        <a class="btn btn-lg" href="https://github.com/KERSEX/KERS_Overlay/releases/latest/download/KERS_Subsystems.exe">
+          Neuste Version laden
+        </a>
+        <a class="btn btn-ghost btn-lg" href="start.html">So läuft es in 4 Schritten</a>
       </div>
-      <p class="eckdaten">Eine EXE mit rund <span data-gen="groesse">56</span>&nbsp;MB, keine Installation.
-        Kostenlos und quelloffen, Hilfe gibt es im <a href="https://discord.gg/69PYNucFFX" target="_blank" rel="noopener">Discord</a>.</p>
+      <ul class="merkmale">
+        <li>Kostenlos, ohne Konto</li>
+        <li>Natives C++, eine Datei mit rund <span data-gen="groesse">56</span>&nbsp;MB, kein Browser im Hintergrund</li>
+        <li>Direkter Support vom Entwickler über <a href="https://discord.gg/69PYNucFFX" target="_blank" rel="noopener">Discord</a></li>
+      </ul>
+      <ul class="hero-facts">
+        <li><strong><span data-gen="anzahl">14</span></strong><span>Bausteine, einzeln schaltbar</span></li>
+        <li><strong><span data-gen="groesse">56</span>&nbsp;MB</strong><span>eine EXE, ohne Installation</span></li>
+        <li><strong>10–120&nbsp;Hz</strong><span>Overlay-Renderrate</span></li>
+      </ul>
     </div>
 
     <!-- Nachbau des Timing Towers, animiert - davor die VirtualCam wie im HUD unten links -->
@@ -136,9 +151,10 @@ document.documentElement.className += " js";
         <div class="tower-body" id="towerBody"></div>
       </div>
       <div class="hero-vcam">
-        <div data-vcam data-strecke="17" role="img" aria-label="VirtualCam: Nachbau des Bild-im-Bild, im Browser gerechnet"></div>
+        <div data-vcam data-strecke="17" role="img" aria-label="VirtualCam: Nachbau des Bild-im-Bild, live im Browser gerechnet"></div>
+        <a class="hero-vcam-text" href="#virtualcam"><b>VirtualCam</b>, live im Browser gerechnet <i aria-hidden="true">→</i></a>
       </div>
-      <div class="demo-caption">Nachbau im Browser mit erfundenen Werten. Im Betrieb kommen sie aus dem Spiel.</div>
+      <div class="demo-caption">Nachbau. Im Betrieb kommen die Werte aus dem Spiel.</div>
     </div>
   </div>
 </section>
@@ -376,6 +392,6 @@ document.documentElement.className += " js";
   </div>
 </footer>
 
-<script src="assets/js/site.js?v=28"></script>
+<script src="assets/js/site.js?v=29"></script>
 </body>
 </html>

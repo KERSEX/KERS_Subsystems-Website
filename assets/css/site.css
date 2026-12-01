@@ -67,7 +67,18 @@ code{font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:.88em
 .skip:focus{left:0}
 
 /* ── Kopfzeile ────────────────────────────────────────────────────────────── */
-.nav{position:fixed;inset:0 0 auto 0;z-index:100;background:var(--bg);border-bottom:1px solid var(--line)}
+.nav{position:fixed;inset:0 0 auto 0;z-index:100;border-bottom:1px solid transparent;
+  transition:background .3s ease,border-color .3s ease,backdrop-filter .3s ease}
+.nav.solid{background:rgba(11,11,15,.8);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);
+  border-bottom-color:var(--line)}
+/* Wie weit die Seite gelesen ist - eine rote Linie unter der Kopfzeile. */
+@supports (animation-timeline:scroll()){
+  .nav::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;transform-origin:0 50%;transform:scaleX(0);
+    background:linear-gradient(90deg,var(--accent),var(--accent-hell));box-shadow:0 0 10px var(--accent-glow);
+    animation:gelesen linear both;animation-timeline:scroll(root)}
+  @keyframes gelesen{to{transform:scaleX(1)}}
+}
+
 
 .nav-in{display:flex;align-items:center;justify-content:space-between;gap:1rem;height:var(--nav-h)}
 
@@ -144,32 +155,80 @@ code{font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:.88em
 .weiter:hover,.weiter:focus-visible{text-decoration:underline}
 
 /* ── Hero ─────────────────────────────────────────────────────────────────── */
-.hero{position:relative;padding:8.5rem 0 5rem;border-bottom:1px solid var(--line)}
-.hero-in{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:3.5rem;align-items:start}
+.hero{position:relative;padding:10.5rem 0 7rem;overflow:hidden;isolation:isolate}
+.hero-glow{position:absolute;top:-25%;left:50%;width:1100px;height:1100px;transform:translateX(-50%);z-index:-1;
+  background:radial-gradient(circle,rgba(225,6,0,.17) 0%,rgba(225,6,0,.05) 38%,transparent 68%);
+  pointer-events:none;animation:glut 14s ease-in-out infinite}
+@keyframes glut{
+  0%,100%{transform:translateX(-50%) scale(1);opacity:.85}
+  50%    {transform:translateX(-46%) scale(1.12);opacity:1}
+}
+.hero-grid-bg{position:absolute;inset:0;pointer-events:none;opacity:.45;z-index:-1;
+  background-image:linear-gradient(var(--line-soft) 1px,transparent 1px),linear-gradient(90deg,var(--line-soft) 1px,transparent 1px);
+  background-size:64px 64px;
+  -webkit-mask-image:radial-gradient(ellipse 80% 60% at 50% 25%,#000 30%,transparent 75%);
+          mask-image:radial-gradient(ellipse 80% 60% at 50% 25%,#000 30%,transparent 75%)}
+/* Der Boden: ein Raster, das in die Tiefe laeuft und langsam auf einen zukommt -
+   mit einer roten Kante am Horizont wie Bremslichter in der Ferne. */
+.hero-boden{position:absolute;left:-20%;right:-20%;bottom:0;height:46%;z-index:-1;pointer-events:none;perspective:520px;overflow:hidden;
+  -webkit-mask-image:linear-gradient(transparent,#000 30%,#000 70%,transparent);mask-image:linear-gradient(transparent,#000 30%,#000 70%,transparent)}
+.hero-boden::before{content:"";position:absolute;inset:-60% 0 0;transform:rotateX(72deg);transform-origin:50% 100%;
+  background-image:linear-gradient(rgba(225,6,0,.22) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px);
+  background-size:80px 80px;animation:boden 2.6s linear infinite}
+.hero-boden::after{content:"";position:absolute;left:0;right:0;top:0;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(225,6,0,.7) 30%,rgba(255,90,60,.9) 50%,rgba(225,6,0,.7) 70%,transparent);
+  box-shadow:0 0 24px 4px rgba(225,6,0,.35)}
+@keyframes boden{to{background-position:0 80px,0 0}}
+.hero-in{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:3.5rem;align-items:center}
 
 @keyframes pulse{0%{transform:scale(.9);box-shadow:0 0 0 0 rgba(225,6,0,.7)}70%{transform:scale(1);box-shadow:0 0 0 6px rgba(225,6,0,0)}100%{transform:scale(.9);box-shadow:0 0 0 0 rgba(225,6,0,0)}}
 
-h1{font-weight:700;letter-spacing:-.02em;line-height:1.1;font-size:clamp(2.1rem,4.2vw,3rem);margin-bottom:1.1rem}
-.hero h1{margin-top:.2rem}
-.lead{font-size:1.06rem;color:#cfcfda;max-width:34rem}
-.lead+.lead{margin-top:.9rem}
+.hero h1{font-family:'Teko',sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:1px;
+  font-size:clamp(3.1rem,6.6vw,5.1rem);line-height:.92;margin-bottom:1.3rem}
+.hero h1 em{font-style:normal;color:var(--accent);text-shadow:0 0 32px var(--accent-glow);display:inline-block}
+.lead{font-size:1.08rem;color:#cfcfda;max-width:34rem}
 .lead strong{color:#fff;font-weight:600}
 
-.cta{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.8rem}
+.cta{display:flex;flex-wrap:wrap;gap:.85rem;margin-top:2rem}
 
-/* Die Zeile ueber der Ueberschrift: welche Version, von wann */
-.hero-stand{font:500 .82rem/1.4 ui-monospace,'SF Mono',Menlo,Consolas,monospace;color:var(--muted)}
-.hero-stand a{color:#fff;text-decoration:none;border-bottom:1px solid var(--line-strong)}
-.hero-stand a:hover{border-bottom-color:#fff}
-/* Die Eckdaten unter den Knoepfen, eine Zeile */
-.eckdaten{margin-top:1.2rem;font-size:.86rem;color:var(--muted)}
-.eckdaten a{color:var(--muted)}
-.eckdaten a:hover{color:#fff}
+/* Drei Merkmale unter den Knoepfen im Kopfbereich */
+.merkmale{list-style:none;display:grid;gap:.45rem;margin-top:1.6rem}
+.merkmale li{position:relative;padding-left:1.5rem;font-size:.88rem;color:var(--muted)}
+.merkmale li::before{content:"";position:absolute;left:0;top:.42rem;width:7px;height:7px;
+  border-radius:2px;background:var(--accent);box-shadow:0 0 8px var(--accent-glow)}
+.merkmale a{color:var(--accent);text-decoration:none;font-weight:600}
+.merkmale a:hover{text-decoration:underline}
+/* Der Hauptknopf steht allein in seiner Zeile - so sitzt er wirklich mittig
+   und nicht nur als mittleres von drei verschieden breiten Elementen. */
+.cta-haupt{justify-content:center;margin-top:2.2rem}
+.cta-haupt+.cta{margin-top:1rem;justify-content:center}
+
+.hero-facts{list-style:none;display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:2.4rem;
+  margin-top:2.8rem;padding-top:1.8rem;border-top:1px solid var(--line)}
+.hero-facts strong{display:block;font-family:'Teko',sans-serif;font-size:2.3rem;font-weight:700;
+  line-height:1;color:#fff;font-variant-numeric:tabular-nums}
+.hero-facts>li>span{font-size:.8rem;color:var(--muted)}
+.hero-facts strong span{font:inherit;color:inherit}   /* Zahl kommt aus tools/bausteine.py */
+
+/* Kleine Plakette ueber der Ueberschrift: was gerade neu ist */
+.bald{display:inline-flex;align-items:center;gap:.6rem;margin-bottom:1.4rem;padding:.3rem .95rem .3rem .32rem;
+  border-radius:999px;border:1px solid rgba(225,6,0,.45);background:rgba(225,6,0,.08);
+  font-size:.86rem;font-weight:500;color:#e8e8ef;text-decoration:none;
+  transition:border-color .25s ease,background .25s ease,box-shadow .3s ease}
+.bald b{background:var(--accent);color:#fff;border-radius:999px;padding:.18rem .62rem;
+  font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.9px}
+.bald i{font-style:normal;color:var(--accent);transition:transform .25s ease}
+.bald:hover,.bald:focus-visible{border-color:var(--accent);background:rgba(225,6,0,.14);box-shadow:0 0 22px rgba(225,6,0,.22)}
+.bald:hover i,.bald:focus-visible i{transform:translateX(3px)}
+
+/* Ueberschrift der Unterseiten (der Hero hat seine eigene oben) */
+h1{font-weight:700;letter-spacing:-.02em;line-height:1.1;font-size:clamp(2.1rem,4.2vw,3rem);margin-bottom:1.1rem}
 
 /* ── Tower-Nachbau ────────────────────────────────────────────────────────── */
-.hero-demo{position:relative}
+.hero-demo{position:relative;perspective:1400px}
 .tower{
-  border:1px solid var(--line);border-radius:var(--radius);overflow:visible;
+  border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow-gross);overflow:visible;
+  transform:rotateY(-9deg) rotateX(3deg) translateZ(0);transform-origin:left center;
   background:rgba(14,14,19,.94);
 }
 .tower-head{display:flex;align-items:center;gap:.9rem;padding:.85rem 1.1rem;
@@ -241,10 +300,17 @@ h1{font-weight:700;letter-spacing:-.02em;line-height:1.1;font-size:clamp(2.1rem,
 .demo-caption a:hover{text-decoration:underline}
 
 /* Die VirtualCam im Kopfbereich: liegt vor dem Tower wie im echten HUD unten links. */
-.hero-vcam{position:absolute;left:2%;bottom:-4.5rem;width:min(50%,330px);z-index:8}
-.hero-vcam .vc{box-shadow:0 10px 28px rgba(0,0,0,.6)}
+.hero-vcam{position:absolute;left:2%;bottom:-11%;width:min(52%,340px);z-index:8;
+  filter:drop-shadow(0 26px 40px rgba(0,0,0,.65))}
+.hero-vcam .vc{box-shadow:0 0 0 1px rgba(0,0,0,.5)}
+.hero-vcam-text{position:absolute;left:0;top:calc(100% + .55rem);display:inline-flex;align-items:center;gap:.45rem;white-space:nowrap;
+  font-size:.74rem;font-weight:600;letter-spacing:.3px;color:var(--muted);text-decoration:none;transition:color .2s}
+.hero-vcam-text b{color:#fff}
+.hero-vcam-text:hover,.hero-vcam-text:focus-visible{color:#fff}
+.hero-vcam-text i{font-style:normal;color:var(--accent);transition:transform .25s var(--weich)}
+.hero-vcam-text:hover i{transform:translateX(3px)}
 /* Die Unterschrift steht rechts neben der VirtualCam, nicht hinter ihr. */
-.hero-demo>.demo-caption{text-align:right;padding:0 .2rem 0 50%}
+.hero-demo>.demo-caption{text-align:right;padding:0 .4rem 0 58%}
 
 /* ── Abschnitte ───────────────────────────────────────────────────────────── */
 .sec{padding:5rem 0;position:relative}
@@ -301,8 +367,14 @@ h3{font-weight:600;font-size:1.05rem;line-height:1.35;margin-bottom:.4rem}
 .way>p:first-of-type,.steps li>p:first-of-type{padding-top:.5rem}
 
 /* ── Unterseiten: der Kopf über dem Inhalt ────────────────────────────────── */
-.seitenkopf{padding:8rem 0 0;position:relative}
+.seitenkopf{padding:8rem 0 0;position:relative;isolation:isolate;overflow-x:clip}   /* der Schein darf rechts nicht hinausragen */
 
+/* Ein ruhiger Schein oben rechts und eine Ideallinie, die durch den Kopf laeuft */
+.seitenkopf::before{content:"";position:absolute;right:-10%;top:-40%;width:900px;height:700px;z-index:-1;pointer-events:none;
+  background:radial-gradient(closest-side,rgba(225,6,0,.13),transparent 70%)}
+.seitenkopf::after{content:"";position:absolute;left:0;right:0;top:0;height:100%;z-index:-1;pointer-events:none;opacity:.5;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 320' preserveAspectRatio='none'%3E%3Cpath d='M-20 250 C 260 250 300 120 520 120 S 820 230 1000 200 S 1260 60 1460 70' fill='none' stroke='%23e10600' stroke-opacity='.35' stroke-width='1.5' stroke-dasharray='2 7'/%3E%3C/svg%3E") center/100% 100% no-repeat;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 40%,#000 85%,transparent);mask-image:linear-gradient(90deg,transparent,#000 40%,#000 85%,transparent)}
 .seitenkopf h1{margin:.8rem 0 .8rem}
 .seitenkopf .sub{max-width:46rem;font-size:1.05rem}
 .zurueck{display:inline-flex;align-items:center;gap:.45rem;font-size:.8rem;font-weight:600;letter-spacing:.6px;
@@ -800,6 +872,19 @@ h3{font-weight:600;font-size:1.05rem;line-height:1.35;margin-bottom:.4rem}
 .version .checks li{font-size:.93rem}
 .version-fuss{margin-top:1.3rem;display:flex;flex-wrap:wrap;gap:.6rem 1.4rem}
 
+@keyframes herein{to{opacity:1;transform:none}}
+/* Ebenso der Kopfbereich der Startseite. */
+.js .hero-copy>*{opacity:0;transform:translateY(18px);
+  animation:herein .8s cubic-bezier(.2,.8,.3,1) forwards}
+.js .hero-copy>*:nth-child(1){animation-delay:.06s}
+.js .hero-copy>*:nth-child(2){animation-delay:.16s}
+.js .hero-copy>*:nth-child(3){animation-delay:.26s}
+.js .hero-copy>*:nth-child(4){animation-delay:.36s}
+.js .hero-copy>*:nth-child(5){animation-delay:.46s}
+.js .hero-copy>*:nth-child(6){animation-delay:.56s}
+.js .hero-demo{opacity:0;animation:herein 1s cubic-bezier(.2,.8,.3,1) .35s forwards}
+.js .hero-vcam{opacity:0;transform:translateY(24px);animation:herein .9s cubic-bezier(.2,.8,.3,1) .9s forwards}
+
 /* ── Schmalere Fenster ────────────────────────────────────────────────────── */
 @media (max-width:1100px){
   .vcam-raster{grid-template-columns:1fr;gap:2.4rem}
@@ -812,8 +897,9 @@ h3{font-weight:600;font-size:1.05rem;line-height:1.35;margin-bottom:.4rem}
   .hero-in,.split{grid-template-columns:1fr;gap:3rem}
   .trio{grid-template-columns:1fr;gap:1.8rem}
   .ways,.ways.drei{grid-template-columns:1fr}
-  .hero{padding:7rem 0 4rem}
-  .hero-vcam{position:relative;left:auto;bottom:auto;width:min(100%,420px);margin:1.2rem 0 0 auto}
+  .tower{transform:none}
+  .hero{padding:8.5rem 0 4.5rem}
+  .hero-vcam{position:relative;left:auto;bottom:auto;width:min(100%,420px);margin:1.6rem 0 2.2rem auto}
   .hero-demo>.demo-caption{text-align:center;padding:0}
   .vorschau-raster{grid-template-columns:1fr}
   .version{grid-template-columns:1fr;gap:1rem}
@@ -853,6 +939,7 @@ h3{font-weight:600;font-size:1.05rem;line-height:1.35;margin-bottom:.4rem}
 }
 @media (max-width:760px){
   .sec{padding:3.8rem 0}
+  .hero-facts{gap:1.5rem}
   .specs>div{grid-template-columns:1fr;gap:.2rem}
   .steps li{padding:0}
   .tower-cols,.trow{grid-template-columns:26px 4px minmax(0,1fr) 58px 34px}
@@ -861,6 +948,8 @@ h3{font-weight:600;font-size:1.05rem;line-height:1.35;margin-bottom:.4rem}
   .leiste-trenner{display:none}
 }
 @media (max-width:560px){
+  .hero-facts{grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+  .hero-facts strong{font-size:1.75rem;white-space:nowrap}
   .zonen{font-size:.82rem}
   .zonen th,.zonen td{padding:.65rem .45rem}
   .brand-thin{display:none}
