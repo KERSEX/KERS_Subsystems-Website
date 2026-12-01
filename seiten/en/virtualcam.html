@@ -1,13 +1,13 @@
 <!-- titel: VirtualCam — KERS Subsystems -->
-<!-- beschreibung: The VirtualCam in KERS Subsystems: a picture-in-picture with its own 3D camera that shows what happens elsewhere on track — seven cameras, an auto director, replays. Try it live in your browser here. -->
+<!-- beschreibung: The VirtualCam in KERS Subsystems: a picture-in-picture with its own 3D camera that shows what happens elsewhere on track. Seven cameras, an auto director, replays. Try it live in your browser here. -->
 
 <section class="seitenkopf">
   <div class="wrap">
     <nav class="pfad" aria-label="Breadcrumb"><a href="index.html">Overview</a><span aria-hidden="true">/</span><span>Overlay</span><span aria-hidden="true">/</span><span>VirtualCam</span></nav>
-    <h1>The <em>VirtualCam</em></h1>
+    <h1>VirtualCam</h1>
     <p class="sub">A picture-in-picture with its own 3D camera. It shows what happens <em>elsewhere</em>
-      on track — battles, overtakes, replays — and never what the camera in the game is showing anyway.
-      Below runs a mock-up, rendered live in your browser.</p>
+      on track: battles, overtakes, replays. Whatever the camera in the game is showing, it leaves out.
+      Below runs a mock-up that your browser renders live.</p>
   </div>
 </section>
 
@@ -30,7 +30,7 @@
           <button class="chip" type="button" data-vc-kamera="tv" aria-pressed="false">TV</button>
         </div>
         <div class="buehne-info">
-          <span class="live-zeile">Now: <b data-vc-info="kamera">Auto</b> — <span data-vc-info="motiv">—</span></span>
+          <span class="live-zeile">Now: <b data-vc-info="kamera">Auto</b> · <span data-vc-info="motiv">–</span></span>
           <button class="lauf" type="button" data-vc-lauf aria-label="Pause"></button>
         </div>
       </div>
@@ -71,7 +71,7 @@
         </div>
       </div>
     </div>
-    <p class="demo-caption">Mock-up in the browser: real track outlines from KERS, the same meshes, cameras and rules as the overlay — the race and the elevation are made up. In the game, everything comes from telemetry.</p>
+    <p class="demo-caption">Mock-up in the browser: real track outlines from KERS, the same meshes, cameras and rules as the overlay. The race and the elevation are made up. In the game, everything comes from telemetry.</p>
   </div>
 </section>
 
@@ -80,13 +80,12 @@
   <div class="wrap">
     <div class="split" style="align-items:start">
       <div>
-        <p class="kicker">The hard rule</p>
-        <h2>Never what the game <em>is showing.</em></h2>
+        <h2>What the VirtualCam never shows</h2>
         <p class="sub">The game doesn’t report where its camera is looking. So “in the game camera” means:
-          the car the in-game camera is on, plus everything in a zone around it — ahead and behind on
+          the car the in-game camera is on, plus everything in a zone around it. The zone is measured ahead and behind on
           track separately, plus a radius, because parts of a track run side by side.</p>
         <ul class="checks">
-          <li><b>Adjustable:</b> how big the zone is depends on the camera your stream mostly uses — in <code>/settings</code> under <em>VirtualCam › Game camera on stream</em>. The map above shows it.</li>
+          <li><b>Adjustable:</b> how big the zone is depends on the camera your stream mostly uses. You set it in <code>/settings</code> under <em>VirtualCam › Game camera on stream</em>. The map above shows it.</li>
           <li><b>No flicker:</b> once a car was blocked, it only becomes free again a third further away.</li>
           <li><b>By hand, anything goes:</b> a driver you pick as the target on the control page may also be in the game camera.</li>
           <li><b>Off rather than twice:</b> if the camera car is unknown or everything is close by, the picture-in-picture fades out.</li>
@@ -103,7 +102,7 @@
           </tbody>
         </table>
         <p class="callout"><b>Ignore</b> blocks nothing: the picture-in-picture may then show everything,
-          including the camera car — and it also replays what was in the game camera.</p>
+          including the camera car, and it also replays what was in the game camera.</p>
       </div>
     </div>
   </div>
@@ -112,26 +111,25 @@
 <!-- ══════════════ KAMERAS ══════════════ -->
 <section class="sec" id="kameras">
   <div class="wrap">
-    <p class="kicker">Cameras</p>
-    <h2>Seven cameras, one director.</h2>
-    <p class="sub">On the control page you pick a fixed camera — or <em>Auto</em>, and the VirtualCam
+    <h2>Cameras</h2>
+    <p class="sub">On the control page you pick a fixed camera or <em>Auto</em>. Then the VirtualCam
       cuts by situation. Which one is running is deliberately not shown in the picture. Tap one to
       try it above.</p>
     <div class="kameras" data-vcam-steuert="vc-labor">
       <button class="kamera" type="button" data-vc-kamera="auto" data-vc-zeigen aria-pressed="true">
-        <b>Auto</b><span>Before and in a corner, the TV camera there; on the straight, heli, chase and TV in turn — in a close fight (under 0.5 s) also onboard and rear. A shot runs 4 to 10 s; an overtake is never cut.</span></button>
+        <b>Auto</b><span>Before and in a corner, the TV camera there; on the straight, heli, chase and TV in turn, in a close fight (under 0.5 s) also onboard and rear. A shot runs 4 to 10 s; an overtake is never cut.</span></button>
       <button class="kamera" type="button" data-vc-kamera="vogel" data-vc-zeigen aria-pressed="false">
         <b>Bird</b><span>Almost straight down from above, the direction of travel pointing up in the picture. The name tags then sit in front of the nose instead of above the car.</span></button>
       <button class="kamera" type="button" data-vc-kamera="heli" data-vc-zeigen aria-pressed="false">
-        <b>Heli</b><span>High, off to the side, with a long telephoto lens — it follows smoothly and zooms so the fight fits the frame.</span></button>
+        <b>Heli</b><span>High, off to the side, with a long telephoto lens. It follows smoothly and zooms so the fight fits the frame.</span></button>
       <button class="kamera" type="button" data-vc-kamera="verfolger" data-vc-zeigen aria-pressed="false">
-        <b>Chase</b><span>From behind and above, 40 m back and 30 m up — it swings round with the direction of travel quickly.</span></button>
+        <b>Chase</b><span>From behind and above, 40 m back and 30 m up. It swings round quickly with the direction of travel.</span></button>
       <button class="kamera" type="button" data-vc-kamera="onboard" data-vc-zeigen aria-pressed="false">
         <b>Onboard</b><span>The T-cam above the helmet: halo, steering wheel, front tyres. In a fight it rides with the attacker, as long as someone is ahead.</span></button>
       <button class="kamera" type="button" data-vc-kamera="heck" data-vc-zeigen aria-pressed="false">
-        <b>Rear</b><span>On the airbox, looking back over the rear wing — at whoever is attacking from behind.</span></button>
+        <b>Rear</b><span>On the airbox, looking back over the rear wing at whoever is attacking from behind.</span></button>
       <button class="kamera" type="button" data-vc-kamera="tv" data-vc-zeigen aria-pressed="false">
-        <b>TV</b><span>Fixed cameras: one at every corner (outside at the apex, chicanes share one), every 500 m on long straights. Always 20 m above the highest point nearby — it never looks up at the track.</span></button>
+        <b>TV</b><span>Fixed cameras: one at every corner (outside at the apex, chicanes share one), every 500 m on long straights. Always 20 m above the highest point nearby, so it never looks up at the track.</span></button>
     </div>
   </div>
 </section>
@@ -139,8 +137,7 @@
 <!-- ══════════════ AUTO-REGIE ══════════════ -->
 <section class="sec" id="auto-regie">
   <div class="wrap">
-    <p class="kicker">Auto director</p>
-    <h2>What the director looks for.</h2>
+    <h2>What the auto director looks for</h2>
     <p class="sub">The auto director scores every shot: the further up the order, the closer, and the
       more the gap is shrinking right now, the better. A shot stays at least 8 and at most 25 seconds;
       it only switches when a new one is clearly more exciting.</p>
@@ -148,15 +145,15 @@
       <article class="way">
         <span class="way-no">01</span>
         <h3>Battles</h3>
-        <p>Consecutive positions less than a second apart. The camera rides with the attacker — P3 in a
-           fight between P2 and P3, P2 in a group of P1 to P3 —, with the rivals ahead and behind in the
+        <p>Consecutive positions less than a second apart. The camera rides with the attacker (P3 in a
+           fight between P2 and P3, P2 in a group of P1 to P3), with the rivals ahead and behind in the
            frame. The title reads <code>FIGHT FOR P6</code>.</p>
       </article>
       <article class="way">
         <span class="way-no">02</span>
         <h3>Overtakes</h3>
         <p>A fresh swap of two cars running close together. In a fight already on screen only the title
-           changes: <code>OVERTAKE FOR P3 · NAME</code> — and the camera is on the one overtaking.</p>
+           changes: <code>OVERTAKE FOR P3 · NAME</code>, and the camera is on the one overtaking.</p>
       </article>
       <article class="way">
         <span class="way-no">03</span>
@@ -167,14 +164,14 @@
       <article class="way">
         <span class="way-no">04</span>
         <h3>The opening lap</h3>
-        <p>On lap 1 the streamer is near the front anyway — so the director looks into the field from P10
+        <p>On lap 1 the streamer is near the front anyway, so the director looks into the field from P10
            back. If nobody is free there, it takes the whole field after all.</p>
       </article>
       <article class="way">
         <span class="way-no">05</span>
         <h3>Quiet when it’s quiet</h3>
         <p>No battles under the safety car, VSC or on the formation lap. After the chequered flag the cars
-           just cruise in — no more battles, overtakes or crashes.</p>
+           just cruise in. There are no more battles, overtakes or crashes.</p>
       </article>
       <article class="way">
         <span class="way-no">06</span>
@@ -190,16 +187,15 @@
 <section class="sec" id="wiederholungen">
   <div class="wrap split" style="align-items:start">
     <div>
-      <p class="kicker">Replays</p>
-      <h2>Missed it? <em>Here it comes again.</em></h2>
-      <p class="sub">What the game camera didn’t show runs again a few seconds later — with the whole
+      <h2>Replays</h2>
+      <p class="sub">What the game camera didn’t show runs again a few seconds later, with the whole
         field as it was, from the TV camera on the spot or the heli, and with <code>REPLAY</code> at the
         top left.</p>
     </div>
     <ul class="checks">
-      <li><b>Overtakes</b> — at most one every 30 seconds, and it’s the one for the better position.</li>
-      <li><b>Crashes and spins</b> — suddenly almost standing at a spot that is otherwise fast. They come about 10 s later; if the car drives into the pits by then, it only braked for the pit entry, and there is no replay.</li>
-      <li><b>Retirements on track</b> — a DNF out on the circuit, not in the pit lane.</li>
+      <li><b>Overtakes:</b> at most one every 30 seconds, and it’s the one for the better position.</li>
+      <li><b>Crashes and spins:</b> a car that suddenly almost stops at an otherwise fast spot. They come about 10 s later; if the car drives into the pits by then, it only braked for the pit entry, and there is no replay.</li>
+      <li><b>Retirements on track:</b> a DNF out on the circuit, not in the pit lane.</li>
       <li><b>Only what was missing:</b> only what the game camera didn’t show at that moment is replayed. If the control page picks a driver, there are no replays.</li>
     </ul>
   </div>
@@ -208,28 +204,27 @@
 <!-- ══════════════ STRECKE UND AUTOS ══════════════ -->
 <section class="sec" id="welt">
   <div class="wrap">
-    <p class="kicker">Track &amp; cars</p>
-    <h2>Built from telemetry.</h2>
-    <p class="sub">No model files, no licences: KERS builds the track and the cars itself — from the
+    <h2>Track and cars</h2>
+    <p class="sub">No model files, no licences: KERS builds the track and the cars itself from the
       learned outline and the game’s motion packet.</p>
     <div class="ways">
       <article class="way">
         <h3>The track</h3>
         <p>KERS learns the elevation from the motion packet. The track stands on dark terrain so higher
-           sections don’t float in the air as a ribbon; plus red-and-white kerbs — inside along the whole
-           corner, outside at the exit.</p>
+           sections don’t float in the air as a ribbon; plus red-and-white kerbs, inside along the whole
+           corner and outside at the exit.</p>
       </article>
       <article class="way">
         <h3>The pit lane</h3>
-        <p>Learned the first time a car drives through — a pit stop or a drive-through — with entry and
+        <p>Learned the first time a car drives through (a pit stop or a drive-through) with entry and
            exit road, saved with the track in <code>data\tracks.json</code>. It shows on the track map
            too; cars in the pits sit on it half transparent.</p>
       </article>
       <article class="way">
         <h3>The cars</h3>
         <p>Built to the 2026 rules: 3.4 m wheelbase, 1.9 m wide, about 5.3 m long. Smooth nose, three-element
-           front wing, rear wing without a beam wing and with red lights, open wheels, halo — in team
-           colours, and they pitch with the elevation.</p>
+           front wing, rear wing without a beam wing and with red lights, open wheels, halo, all in team
+           colours. The cars pitch with the elevation.</p>
       </article>
     </div>
   </div>
@@ -238,34 +233,33 @@
 <!-- ══════════════ EINSTELLEN ══════════════ -->
 <section class="sec" id="einstellen">
   <div class="wrap">
-    <p class="kicker">Set up &amp; control</p>
-    <h2>Three places, that’s all.</h2>
+    <h2>Setting up and controlling it</h2>
     <div class="ways drei">
       <article class="way">
         <span class="way-no">01</span>
         <h3>Control page</h3>
         <p>The <em>VirtualCam</em> card: picture-in-picture on and off, the camera (Auto, bird, heli,
-           chase, onboard, rear, TV) and the target — auto director or one particular driver.
+           chase, onboard, rear, TV) and the target: auto director or one particular driver.
            <em>Hide everything</em> takes the picture-in-picture with it.</p>
         <a class="weiter" href="regie.html">To the control page</a>
       </article>
       <article class="way">
         <span class="way-no">02</span>
         <h3>Settings</h3>
-        <p>In <code>/settings</code> under <em>VirtualCam</em>: the <em>frame rate</em> — <em>Screen</em>
-           draws every frame of the monitor, 20 to 120 set an upper limit and save GPU load — and the
-           <em>game camera on stream</em>.</p>
+        <p>In <code>/settings</code> under <em>VirtualCam</em>: the <em>frame rate</em> and the
+           <em>game camera on stream</em>. For the frame rate, <em>Screen</em> draws every frame of the
+           monitor, 20 to 120 set an upper limit and save GPU load.</p>
       </article>
       <article class="way">
         <span class="way-no">03</span>
         <h3>Layout</h3>
         <p>Bottom left out of the box, in the HUD and in the OBS window. Move and scale it like any other
-           module via <em>Edit layout</em> — or beforehand in the Design Builder.</p>
+           module via <em>Edit layout</em> or beforehand in the Design Builder.</p>
         <a class="weiter" href="builder.html">To the Design Builder</a>
       </article>
     </div>
     <p class="callout"><b>Smooth, not in packet steps:</b> it renders at the monitor’s refresh rate, and the
-      cars keep moving evenly between two data packets — in return the picture-in-picture shows things
+      cars keep moving evenly between two data packets. In return the picture-in-picture shows things
       about 50–80 ms later. It draws with its own small 3D renderer; Qt Quick 3D is only available under
       the GPLv3, and KERS stays MIT and the EXE stays lean.</p>
     <div class="callout">

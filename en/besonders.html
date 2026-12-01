@@ -25,11 +25,11 @@
 <meta property="og:image" content="https://kersex.github.io/KERS_Subsystems-Website/assets/img/vorschau-en.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="KERS Subsystems — live telemetry overlay for F1 26 with timing tower and VirtualCam">
+<meta property="og:image:alt" content="KERS Subsystems: telemetry overlay for F1 26 with timing tower and VirtualCam">
 <meta name="twitter:card" content="summary_large_image">
 
 <link rel="preload" href="../assets/fonts/Teko.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/css/site.css?v=27">
+<link rel="stylesheet" href="../assets/css/site.css?v=28">
 <script>
 // Vor dem ersten Anstrich: .js schaltet die Einblend-Animationen frei, und wer
 // die Seite in der falschen Sprache aufruft, wird gleich hier umgeleitet - so
@@ -72,10 +72,10 @@ document.documentElement.className += " js";
         <button class="gruppe-knopf" type="button" aria-expanded="false" aria-controls="g-overlay">Overlay
           <svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
         <div class="gruppe-panel" id="g-overlay">
-          <a href="virtualcam.html"><b>VirtualCam <span class="etikett">New</span></b><small>Picture-in-picture with its own 3D camera — live in your browser</small></a>
+          <a href="virtualcam.html"><b>VirtualCam <span class="etikett">New</span></b><small>Picture-in-picture with its own 3D camera, try it in the browser</small></a>
           <a href="besonders.html" aria-current="page"><b>Highlights</b><small>Battle forecast, camera on tap, predictions</small></a>
           <a href="bausteine.html"><b>Modules</b><small>Every part of the overlay, one by one</small></a>
-          <a href="layout.html"><b>Layout & designs</b><small>Anchors, size, layer — KERS or F1 TV</small></a>
+          <a href="layout.html"><b>Layout & designs</b><small>Anchors, size, layer and the two designs</small></a>
         </div>
       </div>
       <a href="regie.html">Control</a>
@@ -92,7 +92,7 @@ document.documentElement.className += " js";
       </div>
       <a href="leaks.html">Leaks</a>
       <span class="menu-rechts">
-        <a class="stand" href="versionen.html" title="Current version — what's new">v0.3.3</a>
+        <a class="stand" href="versionen.html" title="Current version: what's new">v0.3.3</a>
         <a class="sprachwahl" href="../besonders.html" id="sprachwahl"
            title="Auf Deutsch wechseln" lang="de">DE</a>
         <a class="btn btn-sm" href="https://github.com/KERSEX/KERS_Overlay/releases/latest/download/KERS_Subsystems.exe">Download</a>
@@ -120,18 +120,18 @@ document.documentElement.className += " js";
         <li><b>Fight in three laps.</b> The overlay detects groups fighting and works out from lap
           times and gap when the driver behind will really be there. The countdown is in the battle
           box before the duel is on screen.</li>
-        <li><b>Undercut detected.</b> If a pit stop flips the order, the message banner says so —
-          not afterwards, but while the stop is running.</li>
+        <li><b>Undercut detected.</b> If a pit stop flips the order, the message banner says so,
+          while the stop is still running.</li>
         <li><b>Where would they come out?</b> The pit projection puts the driver into the pits in
           theory and shows the position they would drop back to.</li>
         <li><b>The last safe spot.</b> In qualifying the danger zone runs a countdown for whoever
           would be knocked out right now.</li>
         <li><b>And back into the game.</b> Where something is happening, the camera hint tells you.
-          On the <a href="regie.html">control page</a> you then tap the driver's row — and the camera
+          On the <a href="regie.html">control page</a> you then tap the driver's row, and the camera
           <em>in the game</em> jumps to that car. From your phone just the same.</li>
         <li><b>What the game camera misses.</b> The <a href="virtualcam.html">VirtualCam</a> finds battles
-          and overtakes all around the track as a picture-in-picture — with its own 3D camera and never
-          where the game is looking right now. Whatever slips through comes back as a replay.</li>
+          and overtakes all around the track as a picture-in-picture. It has its own 3D camera and never
+          looks where the game is looking right now. Whatever slips through comes back as a replay.</li>
       </ul>
     </div>
 
@@ -144,14 +144,14 @@ document.documentElement.className += " js";
         </div>
         <div class="bbox-rows" id="bboxRows"></div>
       </div>
-      <p class="demo-caption">Mock-up — in use the countdown comes from the lap times.</p>
+      <p class="demo-caption">Mock-up. In use the countdown comes from the lap times.</p>
     </div>
 
     <div class="callout ausblick">
       <b>And it keeps learning.</b> The predictions are not a finished state: with almost every
       version they land closer, because the calculations are trued up against real races. Right now
       a dedicated algorithm is taking shape, one that looks at lap times, tyre condition and traffic
-      together instead of each on its own — with the aim of seeing the duel even earlier.
+      together instead of each on its own. The aim is to see the duel even earlier.
     </div>
   </div>
 </section>
@@ -163,7 +163,7 @@ document.documentElement.className += " js";
     <div class="foot-raster">
       <div>
         <a class="foot-brand" href="index.html"><img src="../assets/img/logo.png" alt="" width="24" height="24"> KERS Subsystems</a>
-        <p class="foot-text">A live telemetry overlay for F1 26 — free, open source and built with the people who use it.</p>
+        <p class="foot-text">Telemetry overlay for F1 26. Free, open source, built together with the community on Discord.</p>
         <a class="stand foot-stand" href="versionen.html">Version v0.3.3</a>
       </div>
       <div>
@@ -205,6 +205,6 @@ document.documentElement.className += " js";
   </div>
 </footer>
 
-<script src="../assets/js/site.js?v=27"></script>
+<script src="../assets/js/site.js?v=28"></script>
 </body>
 </html>

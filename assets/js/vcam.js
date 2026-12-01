@@ -1467,7 +1467,7 @@
         zuletztInfo = info;
         alleK('[data-vc-info="kamera"]').forEach(function (e) { e.textContent = info; });
       }
-      alleK('[data-vc-info="motiv"]').forEach(function (e) { e.textContent = vc.titel() || "—"; });
+      alleK('[data-vc-info="motiv"]').forEach(function (e) { e.textContent = vc.titel() || "–"; });
       alleK("select[data-vc-ziel]").forEach(function (s) {
         if (document.activeElement === s) return;
         var html = '<option value="-1">' + T.regie + "</option>" + vc.rennen.reihe.map(function (a) {

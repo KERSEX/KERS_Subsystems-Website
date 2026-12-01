@@ -25,11 +25,11 @@
 <meta property="og:image" content="https://kersex.github.io/KERS_Subsystems-Website/assets/img/vorschau-de.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="KERS Subsystems — Live-Telemetrie-Overlay für F1 26 mit Timing Tower und VirtualCam">
+<meta property="og:image:alt" content="KERS Subsystems: Telemetrie-Overlay für F1 26 mit Timing Tower und VirtualCam">
 <meta name="twitter:card" content="summary_large_image">
 
 <link rel="preload" href="assets/fonts/Teko.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/site.css?v=27">
+<link rel="stylesheet" href="assets/css/site.css?v=28">
 <script>
 // Vor dem ersten Anstrich: .js schaltet die Einblend-Animationen frei, und wer
 // die Seite in der falschen Sprache aufruft, wird gleich hier umgeleitet - so
@@ -72,10 +72,10 @@ document.documentElement.className += " js";
         <button class="gruppe-knopf" type="button" aria-expanded="false" aria-controls="g-overlay">Overlay
           <svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
         <div class="gruppe-panel" id="g-overlay">
-          <a href="virtualcam.html"><b>VirtualCam <span class="etikett">Neu</span></b><small>Bild-im-Bild mit eigener 3D-Kamera — live im Browser</small></a>
+          <a href="virtualcam.html"><b>VirtualCam <span class="etikett">Neu</span></b><small>Bild-im-Bild mit eigener 3D-Kamera, im Browser ausprobieren</small></a>
           <a href="besonders.html"><b>Was es ausmacht</b><small>Battle-Prognose, Kamera per Tipp, Vorhersagen</small></a>
           <a href="bausteine.html"><b>Bausteine</b><small>Alle Teile des Overlays einzeln erklärt</small></a>
-          <a href="layout.html"><b>Layout & Designs</b><small>Ankerpunkte, Größe, Ebene — KERS oder F1 TV</small></a>
+          <a href="layout.html"><b>Layout & Designs</b><small>Ankerpunkte, Größe, Ebene und die zwei Designs</small></a>
         </div>
       </div>
       <a href="regie.html">Regie</a>
@@ -92,7 +92,7 @@ document.documentElement.className += " js";
       </div>
       <a href="leaks.html">Leaks</a>
       <span class="menu-rechts">
-        <a class="stand" href="versionen.html" title="Aktuelle Version — was neu ist">v0.3.3</a>
+        <a class="stand" href="versionen.html" title="Aktuelle Version: was neu ist">v0.3.3</a>
         <a class="sprachwahl" href="en/obs.html" id="sprachwahl"
            title="Switch to English" lang="en">EN</a>
         <a class="btn btn-sm" href="https://github.com/KERSEX/KERS_Overlay/releases/latest/download/KERS_Subsystems.exe">Download</a>
@@ -107,7 +107,7 @@ document.documentElement.className += " js";
   <div class="wrap">
     <nav class="pfad" aria-label="Pfad"><a href="index.html">Übersicht</a><span aria-hidden="true">/</span><span>Werkzeuge</span><span aria-hidden="true">/</span><span>Aufnahme &amp; Stream</span></nav>
     <h1>Aufnahme & Stream</h1>
-    <p class="sub">Das durchsichtige HUD selbst aufzunehmen funktioniert nicht — deshalb gibt es ein zweites Fenster.</p>
+    <p class="sub">Das durchsichtige HUD selbst aufzunehmen funktioniert nicht. Deshalb gibt es ein zweites Fenster.</p>
   </div>
 </section>
 
@@ -122,7 +122,7 @@ document.documentElement.className += " js";
         <span class="way-no">01</span>
         <h3>Fenster einschalten</h3>
         <p>Im Schaltbrett unter <em>OBS</em> das <em>eigene OBS-Fenster</em> anschalten und die
-           Canvas-Größe auf das stellen, was in OBS eingestellt ist — meist 1920×1080.</p>
+           Canvas-Größe auf das stellen, was in OBS eingestellt ist, meist 1920×1080.</p>
         <p class="way-note">Das Desktop-HUD darf dabei aus bleiben. Das OBS-Fenster läuft unabhängig.</p>
       </article>
       <article class="way">
@@ -137,7 +137,7 @@ document.documentElement.className += " js";
         <p>Auf die Quelle einen Filter <em>Farbschlüssel</em> legen, Schlüsselfarbe <em>Magenta</em>.</p>
         <p class="way-note">Kein Notbehelf, sondern der Plan: im OBS-Fenster sind alle Panels deckend,
            damit der Schlüssel sie nicht anteilig mitfrisst. Magenta, weil die Farbe im Overlay nirgends
-           vorkommt — Grün kollidiert mit Sektoren und DRS, Blau mit Alpine, Williams und RB.</p>
+           vorkommt. Grün kollidiert mit Sektoren und DRS, Blau mit Alpine, Williams und RB.</p>
       </article>
     </div>
 
@@ -152,19 +152,19 @@ document.documentElement.className += " js";
     <div class="callout">
       <b>Warum nicht das HUD-Fenster selbst?</b> Ein durchsichtiges Fenster zeichnet unter Windows über
       DirectComposition unmittelbar in den Desktop. Die Windows Graphics Capture, aus der OBS seine
-      Fensteraufnahme speist, liest dagegen die DWM-Umleitungsfläche — und die bekommt bei so einem
+      Fensteraufnahme speist, liest dagegen die DWM-Umleitungsfläche, und die bekommt bei so einem
       Fenster keine neuen Bilder mehr. An einem Fenster ist das nicht lösbar: entweder durchsichtig für
       den Desktop oder undurchsichtig für die Aufnahme. Deshalb zwei.
     </div>
     <div class="callout">
       <b>OBS aus der Regie steuern.</b> In OBS unter <em>Werkzeuge → WebSocket-Server-Einstellungen</em>
-      den Server einschalten, dann in <code>/settings</code> unter <em>OBS-Steuerung</em> verbinden —
+      den Server einschalten, dann in <code>/settings</code> unter <em>OBS-Steuerung</em> verbinden.
       Adresse und Passwort braucht es nur, wenn OBS auf einem anderen PC läuft bzw. eins verlangt. In der
       <a href="regie.html">Regie</a> steht dann die Karte <em>OBS</em>: Szenen umschalten, Quellen ein- und
       ausblenden, Audio, Übergänge, Stream und Aufnahme. Das Passwort bleibt verschlüsselt auf dem PC mit KERS.
     </div>
     <div class="callout">
-      <b>Die VirtualCam ist mit dabei.</b> Das Bild-im-Bild läuft auch im OBS-Fenster — gerechnet in der
+      <b>Die VirtualCam ist mit dabei.</b> Das Bild-im-Bild läuft auch im OBS-Fenster, gerechnet in der
       Größe, die der Baustein im Layout hat, also auch bei 1440p scharf, und deckend, damit der
       Farbschlüssel nichts davon frisst. Die Bildrate in den Einstellungen (<em>VirtualCam</em>) gilt für
       beide Fenster: Wer Grafiklast sparen will, stellt sie dort auf 60 oder 30.
@@ -180,7 +180,7 @@ document.documentElement.className += " js";
     <div class="foot-raster">
       <div>
         <a class="foot-brand" href="index.html"><img src="assets/img/logo.png" alt="" width="24" height="24"> KERS Subsystems</a>
-        <p class="foot-text">Ein Live-Telemetrie-Overlay für F1 26 — kostenlos, quelloffen und gebaut mit denen, die es benutzen.</p>
+        <p class="foot-text">Telemetrie-Overlay für F1 26. Kostenlos, quelloffen, entwickelt zusammen mit der Community im Discord.</p>
         <a class="stand foot-stand" href="versionen.html">Version v0.3.3</a>
       </div>
       <div>
@@ -222,6 +222,6 @@ document.documentElement.className += " js";
   </div>
 </footer>
 
-<script src="assets/js/site.js?v=27"></script>
+<script src="assets/js/site.js?v=28"></script>
 </body>
 </html>

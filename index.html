@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>KERS Subsystems — Live-Telemetrie-Overlay für F1 26</title>
-<meta name="description" content="KERS Subsystems ist ein Live-Telemetrie-Overlay für F1 26: Timing Tower, Trackmap, Battle-Boxen, Boxenstopp-Karten und die VirtualCam mit eigener 3D-Kamera — als Fenster über dem Spiel und als eigenes Fenster für die Aufnahme in OBS.">
+<meta name="description" content="KERS Subsystems ist ein kostenloses Telemetrie-Overlay für F1 26 mit Timing Tower, Trackmap, Battle-Boxen, Boxenstopp-Karten und der VirtualCam. Es läuft als Fenster über dem Spiel und als eigenes Fenster für OBS.">
 <meta name="theme-color" content="#0e0e13">
 <link rel="icon" href="assets/img/favicon.ico" sizes="any">
 <link rel="icon" href="assets/img/icon.png" type="image/png">
@@ -19,17 +19,17 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="KERS Subsystems">
 <meta property="og:title" content="KERS Subsystems — Live-Telemetrie-Overlay für F1 26">
-<meta property="og:description" content="KERS Subsystems ist ein Live-Telemetrie-Overlay für F1 26: Timing Tower, Trackmap, Battle-Boxen, Boxenstopp-Karten und die VirtualCam mit eigener 3D-Kamera — als Fenster über dem Spiel und als eigenes Fenster für die Aufnahme in OBS.">
+<meta property="og:description" content="KERS Subsystems ist ein kostenloses Telemetrie-Overlay für F1 26 mit Timing Tower, Trackmap, Battle-Boxen, Boxenstopp-Karten und der VirtualCam. Es läuft als Fenster über dem Spiel und als eigenes Fenster für OBS.">
 <meta property="og:url" content="https://kersex.github.io/KERS_Subsystems-Website/">
 <meta property="og:locale" content="de_DE">
 <meta property="og:image" content="https://kersex.github.io/KERS_Subsystems-Website/assets/img/vorschau-de.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="KERS Subsystems — Live-Telemetrie-Overlay für F1 26 mit Timing Tower und VirtualCam">
+<meta property="og:image:alt" content="KERS Subsystems: Telemetrie-Overlay für F1 26 mit Timing Tower und VirtualCam">
 <meta name="twitter:card" content="summary_large_image">
 
 <link rel="preload" href="assets/fonts/Teko.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/site.css?v=27">
+<link rel="stylesheet" href="assets/css/site.css?v=28">
 <script>
 // Vor dem ersten Anstrich: .js schaltet die Einblend-Animationen frei, und wer
 // die Seite in der falschen Sprache aufruft, wird gleich hier umgeleitet - so
@@ -72,10 +72,10 @@ document.documentElement.className += " js";
         <button class="gruppe-knopf" type="button" aria-expanded="false" aria-controls="g-overlay">Overlay
           <svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
         <div class="gruppe-panel" id="g-overlay">
-          <a href="virtualcam.html"><b>VirtualCam <span class="etikett">Neu</span></b><small>Bild-im-Bild mit eigener 3D-Kamera — live im Browser</small></a>
+          <a href="virtualcam.html"><b>VirtualCam <span class="etikett">Neu</span></b><small>Bild-im-Bild mit eigener 3D-Kamera, im Browser ausprobieren</small></a>
           <a href="besonders.html"><b>Was es ausmacht</b><small>Battle-Prognose, Kamera per Tipp, Vorhersagen</small></a>
           <a href="bausteine.html"><b>Bausteine</b><small>Alle Teile des Overlays einzeln erklärt</small></a>
-          <a href="layout.html"><b>Layout & Designs</b><small>Ankerpunkte, Größe, Ebene — KERS oder F1 TV</small></a>
+          <a href="layout.html"><b>Layout & Designs</b><small>Ankerpunkte, Größe, Ebene und die zwei Designs</small></a>
         </div>
       </div>
       <a href="regie.html">Regie</a>
@@ -92,7 +92,7 @@ document.documentElement.className += " js";
       </div>
       <a href="leaks.html">Leaks</a>
       <span class="menu-rechts">
-        <a class="stand" href="versionen.html" title="Aktuelle Version — was neu ist">v0.3.3</a>
+        <a class="stand" href="versionen.html" title="Aktuelle Version: was neu ist">v0.3.3</a>
         <a class="sprachwahl" href="en/index.html" id="sprachwahl"
            title="Switch to English" lang="en">EN</a>
         <a class="btn btn-sm" href="https://github.com/KERSEX/KERS_Overlay/releases/latest/download/KERS_Subsystems.exe">Download</a>
@@ -103,38 +103,22 @@ document.documentElement.className += " js";
 
 <main id="inhalt">
 
-<!-- ══════════════ HERO ══════════════ -->
 <section class="hero" id="top">
-  <div class="hero-glow" aria-hidden="true"></div>
-  <div class="hero-grid-bg" aria-hidden="true"></div>
-  <div class="hero-boden" aria-hidden="true"></div>
-
   <div class="wrap hero-in">
     <div class="hero-copy">
-      <a class="bald" href="#virtualcam"><b>Neu</b>0.3.3 — VirtualCam: Bild-im-Bild mit eigener 3D-Kamera <i aria-hidden="true">→</i></a>
-      <h1>Dein Rennen,<br><em id="wechsel" data-saetze="in Zahlen.|in Echtzeit.|auf einen Blick.|aus jedem Winkel.|sofort lesbar.">in Zahlen.</em></h1>
-      <p class="lead">
-        KERS Subsystems hört auf den Telemetrie-Strom von <strong>F1&nbsp;26</strong> und macht daraus
-        ein Overlay, das die Lage sofort lesbar macht: Timing Tower, Trackmap, Kampfgruppen,
-        Boxenstopps, Strafen — und eine eigene 3D-Kamera für das, was woanders passiert.
-        Als rahmenloses Fenster über dem Spiel und als eigenes Fenster für die Aufnahme in OBS.
-      </p>
+      <p class="hero-stand">Version 0.3.3 · November 2026 · <a href="#virtualcam">neu: VirtualCam</a></p>
+      <h1>Telemetrie-Overlay für F1&nbsp;26</h1>
+      <p class="lead">KERS Subsystems liest die UDP-Telemetrie von <strong>F1&nbsp;26</strong> und zeichnet daraus
+        ein Overlay: Timing Tower, Trackmap, Battle-Boxen, Boxenstopps und Strafen. Dazu kommt die
+        VirtualCam, eine eigene 3D-Kamera für das, was gerade woanders auf der Strecke passiert.</p>
+      <p class="lead">Das Overlay liegt als rahmenloses Fenster über dem Spiel. Für Aufnahme und Stream
+        öffnet es ein zweites Fenster, das OBS per Fensteraufnahme holt.</p>
       <div class="cta">
-        <a class="btn btn-lg" href="https://github.com/KERSEX/KERS_Overlay/releases/latest/download/KERS_Subsystems.exe">
-          Neuste Version laden
-        </a>
-        <a class="btn btn-ghost btn-lg" href="start.html">So läuft es in 4 Schritten</a>
+        <a class="btn btn-lg" href="https://github.com/KERSEX/KERS_Overlay/releases/latest/download/KERS_Subsystems.exe">Download für Windows</a>
+        <a class="btn btn-ghost btn-lg" href="start.html">Einrichten in 4 Schritten</a>
       </div>
-      <ul class="merkmale">
-        <li>Kostenlos, ohne Konto</li>
-        <li>Leichtgewichtig — natives C++, eine Datei mit rund <span data-gen="groesse">56</span>&nbsp;MB, kein Browser im Hintergrund</li>
-        <li>Direkter Support vom Entwickler über <a href="https://discord.gg/69PYNucFFX" target="_blank" rel="noopener">Discord</a></li>
-      </ul>
-      <ul class="hero-facts">
-        <li><strong><span data-gen="anzahl">14</span></strong><span>Bausteine, einzeln schaltbar</span></li>
-        <li><strong><span data-gen="groesse">56</span>&nbsp;MB</strong><span>eine EXE, ohne Installation</span></li>
-        <li><strong>10–120&nbsp;Hz</strong><span>Overlay-Renderrate</span></li>
-      </ul>
+      <p class="eckdaten">Eine EXE mit rund <span data-gen="groesse">56</span>&nbsp;MB, keine Installation.
+        Kostenlos und quelloffen, Hilfe gibt es im <a href="https://discord.gg/69PYNucFFX" target="_blank" rel="noopener">Discord</a>.</p>
     </div>
 
     <!-- Nachbau des Timing Towers, animiert - davor die VirtualCam wie im HUD unten links -->
@@ -152,37 +136,40 @@ document.documentElement.className += " js";
         <div class="tower-body" id="towerBody"></div>
       </div>
       <div class="hero-vcam">
-        <div data-vcam data-strecke="17" role="img" aria-label="VirtualCam: Nachbau des Bild-im-Bild, live im Browser gerechnet"></div>
-        <a class="hero-vcam-text" href="#virtualcam"><b>VirtualCam</b> — live im Browser gerechnet <i aria-hidden="true">→</i></a>
+        <div data-vcam data-strecke="17" role="img" aria-label="VirtualCam: Nachbau des Bild-im-Bild, im Browser gerechnet"></div>
       </div>
-      <div class="demo-caption">Nachbau — im Betrieb kommen die Werte aus dem Spiel.</div>
+      <div class="demo-caption">Nachbau im Browser mit erfundenen Werten. Im Betrieb kommen sie aus dem Spiel.</div>
     </div>
   </div>
 </section>
-<!-- ══════════════ WAS ES IST ══════════════ -->
+
 <section class="band">
   <div class="wrap trio">
     <article>
       <h3>Über dem Spiel</h3>
-      <p>Ein rahmenloses Fenster, immer oben — auf dem Monitor deiner Wahl. Gesperrt gehen alle
-         Klicks hindurch: Du spielst normal weiter, während das Overlay darüber liegt.</p>
+      <p>Ein rahmenloses Fenster, das immer oben bleibt, auf dem Monitor deiner Wahl. Wenn du es
+         sperrst, gehen alle Klicks hindurch und du spielst ganz normal weiter.</p>
     </article>
     <article>
       <h3>In OBS</h3>
-      <p>Ein zweites, undurchsichtiges Fenster in Canvas-Größe. In OBS per Fensteraufnahme holen,
-         Farbschlüssel auf Magenta — fertig.</p>
+      <p>Ein zweites, undurchsichtiges Fenster in Canvas-Größe. In OBS holst du es per
+         Fensteraufnahme und stellst den Farbschlüssel auf Magenta.</p>
     </article>
     <article>
       <h3>Vom Handy</h3>
-      <p>Regie und Einstellungen sind die beiden Seiten im Browser. Im selben WLAN steuerst du das
-         Overlay vom Handy — einmal mit dem Code aus dem Schaltbrett freigegeben, bis hin zur
-         <a href="regie.html">Kamera im Spiel</a>.</p>
+      <p>Regie und Einstellungen sind Webseiten, die das Programm selbst ausliefert. Im selben WLAN
+         bedienst du sie auch vom Handy, sobald du es einmal mit dem Code aus dem Schaltbrett
+         freigegeben hast. Über die Regie lässt sich sogar die <a href="regie.html">Kamera im Spiel</a> umschalten.</p>
     </article>
   </div>
 </section>
-<!-- ══════════════ VIRTUALCAM ══════════════ -->
+
 <section class="sec vcam-sec" id="virtualcam">
   <div class="wrap">
+    <h2>VirtualCam</h2>
+    <p class="sub">Seit Version 0.3.3 hat das Overlay ein Bild-im-Bild mit eigener 3D-Kamera. Es sucht
+      sich Zweikämpfe, Überholmanöver und schnelle Runden auf der ganzen Strecke und lässt dabei das
+      Auto aus, das die Spielkamera ohnehin zeigt. Hier läuft ein Nachbau davon im Browser.</p>
     <div class="vcam-raster">
       <div class="buehne" data-vcam-buehne>
         <div class="buehne-bild">
@@ -203,75 +190,54 @@ document.documentElement.className += " js";
           <span class="live-zeile">Gerade: <b data-vc-info="kamera">Auto</b></span>
           <select class="wahl" data-vc-strecke aria-label="Strecke"></select>
         </div>
+        <p class="demo-caption">Die Streckenkonturen stammen aus KERS, Kameras und Regeln sind dieselben.
+          Rennen und Höhenprofil sind erfunden.</p>
       </div>
       <div class="vcam-text">
-        <p class="kicker">Neu in Version 0.3.3</p>
-        <h2>Sieht, was dein <em>Spielbild verpasst.</em></h2>
-        <p class="sub">Die VirtualCam ist ein Bild-im-Bild mit eigener 3D-Kamera. Sie sucht sich Kämpfe,
-          Überholmanöver und schnelle Runden auf der ganzen Strecke — und zeigt nie, was die Kamera im
-          Spiel ohnehin gerade zeigt.</p>
-        <ul class="vcam-punkte">
-          <li><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="7"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/></svg></span>
-            <div><b>Regie nach Wichtigkeit</b><span>Je weiter vorn, je enger und je schneller der Abstand schrumpft, desto lieber — ein Kampf um P3 schlägt einen gleich engen um P15.</span></div></li>
-          <li><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 8h3.5l2-3h7l2 3H21v11H3z"/><circle cx="12" cy="13" r="3.6"/></svg></span>
-            <div><b>Sieben Kameras</b><span>Vogel, Heli, Verfolger, Onboard über dem Helm, Heck und feste TV-Kameras an jeder Kurve. Die Auto-Kamera schneidet nach Lage.</span></div></li>
-          <li><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3"/><path d="M4.5 4.5v4h4"/><path d="M10.5 9.3v5.4l4.3-2.7z" fill="currentColor" stroke="none"/></svg></span>
-            <div><b>Wiederholungen</b><span>Überholmanöver, Unfälle und Ausfälle, die das Spielbild nicht gezeigt hat, laufen ein paar Sekunden später noch einmal.</span></div></li>
-          <li><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18l5-7 4 4 3-5 6 8"/><path d="M3 21h18"/></svg></span>
-            <div><b>Strecke und Autos</b><span>Die Strecke mit Höhenprofil, Randsteinen und der gelernten Boxengasse; die Autos nach den Regeln von 2026, in Teamfarben.</span></div></li>
-        </ul>
-        <div class="cta"><a class="btn" href="virtualcam.html">Alles zur VirtualCam</a><a class="btn btn-ghost" href="regie.html">Steuern in der Regie</a></div>
+        <dl class="vcam-punkte">
+          <div><dt>Auswahl nach Wichtigkeit</dt>
+            <dd>Je weiter vorn, je enger und je schneller der Abstand schrumpft, desto eher wird ein
+              Kampf gezeigt. Ein Kampf um P3 schlägt einen gleich engen um P15.</dd></div>
+          <div><dt>Sieben Kameras</dt>
+            <dd>Vogel, Heli, Verfolger, Onboard über dem Helm, Heck und feste TV-Kameras an jeder
+              Kurve. Die Auto-Kamera wählt je nach Lage.</dd></div>
+          <div><dt>Wiederholungen</dt>
+            <dd>Überholmanöver, Unfälle und Ausfälle, die im Spielbild nicht zu sehen waren, laufen
+              ein paar Sekunden später noch einmal.</dd></div>
+          <div><dt>Strecke und Autos</dt>
+            <dd>Die Strecke mit Höhenprofil, Randsteinen und der Boxengasse, die KERS bei der ersten
+              Durchfahrt lernt. Die Autos folgen dem Reglement von 2026, in Teamfarben.</dd></div>
+        </dl>
+        <p class="verweise"><a class="weiter" href="virtualcam.html">Mehr zur VirtualCam</a>
+          <a class="weiter" href="regie.html">Steuerung in der Regie</a></p>
       </div>
     </div>
-    <p class="demo-caption">Nachbau im Browser: echte Streckenkonturen aus KERS, dieselben Kameras und Regeln — das Rennen und die Höhen sind erfunden.</p>
   </div>
 </section>
-<!-- ══════════════ WAS IST NEU ══════════════ -->
+
 <section class="sec" id="neu">
   <div class="wrap">
-    <p class="kicker">Was ist neu</p>
-    <h2>Es geht schnell voran.</h2>
-    <p class="sub">Seit dem Umstieg auf C++ kommt alle paar Wochen etwas dazu — meistens genau das, was
-      im Discord gewünscht wurde. Das Programm aktualisiert sich selbst.</p>
-    <ol class="zeitleiste">
-      <li class="aktuell">
-        <a class="zl-karte" href="versionen.html#v033">
-          <span class="zl-kopf"><span class="zl-version">0.3.3</span><span class="zl-datum">Nov 2026</span></span>
-          <h3>VirtualCam</h3>
-          <p>Bild-im-Bild mit eigener 3D-Kamera, Auto-Regie und Wiederholungen. Dazu eigene Logos aus <code>data\logos</code>.</p>
-        </a>
-      </li>
-      <li>
-        <a class="zl-karte" href="versionen.html#v032">
-          <span class="zl-kopf"><span class="zl-version">0.3.2</span><span class="zl-datum">Nov 2026</span></span>
-          <h3>Monitor wählen</h3>
-          <p>Bei mehreren Bildschirmen legt das Schaltbrett das HUD direkt auf den gewünschten.</p>
-        </a>
-      </li>
-      <li>
-        <a class="zl-karte" href="versionen.html#v031">
-          <span class="zl-kopf"><span class="zl-version">0.3.1</span><span class="zl-datum">Okt 2026</span></span>
-          <h3>F1-TV-Look &amp; OBS</h3>
-          <p>Ein zweites Design, OBS aus der Regie steuern, Team-WM mit eigenen Punkten, Zugriff mit Code.</p>
-        </a>
-      </li>
-      <li>
-        <a class="zl-karte" href="versionen.html#v030">
-          <span class="zl-kopf"><span class="zl-version">0.3.0</span><span class="zl-datum">Okt 2026</span></span>
-          <h3>Neu in C++</h3>
-          <p>Ein Programm statt zwei: Server und HUD in einer EXE, ohne Konsolenfenster.</p>
-        </a>
-      </li>
+    <h2>Letzte Versionen</h2>
+    <p class="sub">Das Programm sucht beim Start nach Updates und aktualisiert sich selbst. Vieles davon
+      kam als Wunsch aus dem Discord.</p>
+    <ol class="verlauf">
+      <li><a href="versionen.html#v033"><span class="v">0.3.3</span><time datetime="2026-11">Nov 2026</time>
+        <span><b>VirtualCam.</b> Bild-im-Bild mit eigener 3D-Kamera, Auto-Regie und Wiederholungen. Eigene Logos aus <code>data\logos</code>.</span></a></li>
+      <li><a href="versionen.html#v032"><span class="v">0.3.2</span><time datetime="2026-11">Nov 2026</time>
+        <span><b>Monitor wählen.</b> Bei mehreren Bildschirmen legt das Schaltbrett das HUD direkt auf den gewünschten.</span></a></li>
+      <li><a href="versionen.html#v031"><span class="v">0.3.1</span><time datetime="2026-10">Okt 2026</time>
+        <span><b>F1-TV-Design und OBS.</b> Zweites Design, OBS-Steuerung in der Regie, Team-WM mit eigenen Punkten, Zugriff mit Code.</span></a></li>
+      <li><a href="versionen.html#v030"><span class="v">0.3.0</span><time datetime="2026-10">Okt 2026</time>
+        <span><b>Neu in C++.</b> Server und HUD in einer EXE, ohne Konsolenfenster.</span></a></li>
     </ol>
-    <a class="weiter zl-mehr" href="versionen.html">Alle Versionen</a>
+    <p class="verlauf-mehr"><a class="weiter" href="versionen.html">Alle Versionen</a></p>
   </div>
 </section>
-<!-- ══════════════ IM BILD ══════════════ -->
+
 <section class="sec" id="bilder">
   <div class="wrap">
-    <p class="kicker">Im Bild</p>
-    <h2>So sieht es aus.</h2>
-    <p class="sub">Aufnahmen aus dem Overlay selbst — im eingebauten Demo-Rennen, also mit erfundenen Daten statt einer Aufnahme aus dem Spiel.</p>
+    <h2>Bilder aus dem Overlay</h2>
+    <p class="sub">Aufgenommen im eingebauten Demo-Rennen. Die Fahrer und Abstände sind also erfunden, das Overlay ist echt.</p>
 
     <div class="galerie">
       <nav class="galerie-reiter" aria-label="Aufnahmen">
@@ -298,7 +264,7 @@ document.documentElement.className += " js";
                  sizes="(max-width: 1240px) 100vw, 1180px" width="1600" height="900"
                  alt="Das HUD in der Quali mit Eliminierungszone, Onboard, Hot-Lap-Boxen und Gefahrenzone" loading="lazy" decoding="async">
           </a>
-          <figcaption><b>In der Quali.</b> Hotlap- und Inlap-Status, die Eliminierungszone, Onboard, Hot-Lap-Boxen — und wer gerade in der Gefahrenzone steht.</figcaption>
+          <figcaption><b>In der Quali.</b> Hotlap- und Inlap-Status, die Eliminierungszone, Onboard und Hot-Lap-Boxen. Rot markiert, wer gerade ausscheiden würde.</figcaption>
         </figure>
         <figure class="galerie-bild" id="bild-wm-stand">
           <a href="assets/img/bilder/wm-stand-1600.webp" data-lupe>
@@ -316,7 +282,7 @@ document.documentElement.className += " js";
                  sizes="(max-width: 1240px) 100vw, 1180px" width="1600" height="900"
                  alt="Diagramm: der Abstand jedes Fahrers zum Führenden über das ganze Rennen" loading="lazy" decoding="async">
           </a>
-          <figcaption><b>Gap-Verlauf.</b> Der Abstand jedes Fahrers zum Führenden über das ganze Rennen — aus der Regie eingeblendet.</figcaption>
+          <figcaption><b>Gap-Verlauf.</b> Der Abstand jedes Fahrers zum Führenden über das ganze Rennen, aus der Regie eingeblendet.</figcaption>
         </figure>
         <figure class="galerie-bild oben" id="bild-regie">
           <a href="assets/img/bilder/regie-1600.webp" data-lupe>
@@ -325,119 +291,38 @@ document.documentElement.className += " js";
                  sizes="(max-width: 1240px) 100vw, 1180px" width="1600" height="1000"
                  alt="Die neue Regie im Browser, rechts das aufgeklappte Fach mit Twitch-Chat und Mini-Stream" loading="lazy" decoding="async">
           </a>
-          <figcaption><b>Die Regie.</b> Kamera-Tipp, das ganze Feld und die OBS-Steuerung mit Szenen, Quellen und Audio — rechts der Twitch-Chat mit Mini-Stream. OBS, Chat und Stream sind fürs Bild nachgestellt.</figcaption>
+          <figcaption><b>Die Regie.</b> Kamera-Tipp, das ganze Feld und die OBS-Steuerung mit Szenen, Quellen und Audio. Rechts der Twitch-Chat mit Mini-Stream. OBS, Chat und Stream sind für das Bild nachgestellt.</figcaption>
         </figure>
       </div>
     </div>
   </div>
 </section>
-<!-- ══════════════ THEMEN ══════════════ -->
-<section class="sec" id="themen">
-  <div class="wrap">
-    <p class="kicker">Alles im Einzelnen</p>
-    <h2>Wo willst du hin?</h2>
-    <p class="sub">Jedes Thema hat seine eigene Seite — mit dem, was dort wirklich zählt,
-      statt allem auf einmal.</p>
 
-    <div class="themen">
-      <p class="themen-gruppe">Das Overlay</p>
-      <a class="thema thema-neu" href="virtualcam.html">
-        <h3>VirtualCam <span class="etikett">Neu</span></h3>
-        <p>Bild-im-Bild mit eigener 3D-Kamera: sieben Kameras, Auto-Regie und Wiederholungen — hier live im Browser.</p>
-        <span class="thema-mehr">Ausprobieren</span>
-      </a>
-      <a class="thema" href="besonders.html">
-        <h3>Was es ausmacht</h3>
-        <p>Die Battle-Boxen sagen den Zweikampf voraus, bevor er zu sehen ist — und in der Regie tippst du auf einen Fahrer und bist im Spiel bei ihm.</p>
-        <span class="thema-mehr">Ansehen</span>
-      </a>
-      <a class="thema" href="bausteine.html">
-        <h3>Die Bausteine</h3>
-        <p>Alle <span data-gen="anzahl">14</span> Teile einzeln — Timing Tower, Trackmap, Battle-Boxen, Onboard, WM-Stand, VirtualCam.</p>
-        <span class="thema-mehr">Ansehen</span>
-      </a>
-      <a class="thema" href="layout.html">
-        <h3>Layout &amp; Designs</h3>
-        <p>Neun Ankerpunkte, Größe und Ebene je Baustein — und zwei Designs: KERS oder F1 TV.</p>
-        <span class="thema-mehr">Ansehen</span>
-      </a>
-
-      <p class="themen-gruppe">Werkzeuge</p>
-      <a class="thema" href="regie.html">
-        <h3>Die Regie</h3>
-        <p>Director’s Eye, Einblendungen, VirtualCam und OBS-Steuerung — vom zweiten Bildschirm oder vom Handy.</p>
-        <span class="thema-mehr">Ansehen</span>
-      </a>
-      <a class="thema" href="builder.html">
-        <h3>Design Builder</h3>
-        <p>Farben, Ecken, Schriften und die Lage jedes Bausteins live zusammenstellen — und als design.json und Layout mit ins Overlay nehmen.</p>
-        <span class="thema-mehr">Loslegen</span>
-      </a>
-      <a class="thema" href="obs.html">
-        <h3>Aufnahme &amp; Stream</h3>
-        <p>Das eigene OBS-Fenster, die Fensteraufnahme und der Farbschlüssel — in drei Handgriffen. Dazu OBS aus der Regie steuern.</p>
-        <span class="thema-mehr">Ansehen</span>
-      </a>
-      <a class="thema" href="leaks.html">
-        <h3>Leaks</h3>
-        <p>Was gerade entsteht, bevor es draußen ist.</p>
-        <span class="thema-mehr">Ansehen</span>
-      </a>
-
-      <p class="themen-gruppe">Hilfe</p>
-      <a class="thema" href="start.html">
-        <h3>Schnellstart</h3>
-        <p>Herunterladen, Telemetrie einschalten, starten, einrichten. Vier Schritte, keine Installation.</p>
-        <span class="thema-mehr">Ansehen</span>
-      </a>
-      <a class="thema" href="technik.html">
-        <h3>Technik &amp; Hilfe</h3>
-        <p>Ein Programm in C++, Ports, Renderrate — und was zu tun ist, wenn nichts ankommt oder OBS das Fenster nicht findet.</p>
-        <span class="thema-mehr">Ansehen</span>
-      </a>
-      <a class="thema" href="versionen.html">
-        <h3>Versionen</h3>
-        <p>Was in welcher Version dazugekommen ist — von der C++-Umstellung bis zur VirtualCam.</p>
-        <span class="thema-mehr">Ansehen</span>
-      </a>
-    </div>
-  </div>
-</section>
-
-<!-- ══════════════ ABSCHLUSS: DOWNLOAD + COMMUNITY ══════════════ -->
 <section class="download" id="download">
   <div class="wrap dl-in">
-    <img src="assets/img/logo.png" alt="" width="72" height="72" class="dl-logo">
-    <h2 class="dl-titel">Hol es dir.</h2>
-    <p class="dl-text">Eine Datei mit rund <span data-gen="groesse">56</span>&nbsp;MB, kein Installer, keine Kosten. Läuft neben dem Spiel und
-      aktualisiert sich selbst.</p>
-    <p class="dl-version"><span>Aktuelle Version <b>v<span data-gen="version">0.3.3</span></b></span><a href="versionen.html">Was ist neu?</a></p>
-
-    <div class="cta cta-haupt">
-      <a class="btn btn-lg btn-dl" href="https://github.com/KERSEX/KERS_Overlay/releases/latest/download/KERS_Subsystems.exe">Download<small>KERS_Subsystems.exe · <span data-gen="groesse">56</span>&nbsp;MB · Windows</small></a>
-      <a class="btn btn-lg btn-dl btn-ghost" href="https://discord.gg/69PYNucFFX" target="_blank" rel="noopener">Discord beitreten<small>Direkter Support</small></a>
+    <div>
+      <h2>Download</h2>
+      <p class="dl-text"><code>KERS_Subsystems.exe</code> für Windows, Version <span data-gen="version">0.3.3</span>,
+        rund <span data-gen="groesse">56</span>&nbsp;MB. Es gibt keinen Installer: Leg die Datei ab, wo du
+        willst, und starte sie. Neue Versionen holt sie sich selbst.</p>
+      <div class="cta">
+        <a class="btn btn-lg" href="https://github.com/KERSEX/KERS_Overlay/releases/latest/download/KERS_Subsystems.exe">KERS_Subsystems.exe laden</a>
+        <a class="btn btn-lg btn-ghost" href="https://discord.gg/69PYNucFFX" target="_blank" rel="noopener">Discord</a>
+      </div>
+      <p class="dl-links">
+        <a href="start.html">Schnellstart</a>
+        <a href="versionen.html">Was ist neu</a>
+        <a href="https://github.com/KERSEX/KERS_Overlay/releases" target="_blank" rel="noopener">Alle Releases</a>
+        <a href="https://github.com/KERSEX/KERS_Overlay/issues" target="_blank" rel="noopener">Fehler melden</a>
+      </p>
     </div>
-    <div class="cta">
-      <a class="btn btn-ghost btn-sm" href="https://github.com/KERSEX/KERS_Overlay/releases" target="_blank" rel="noopener">Alle Releases</a>
-      <a class="btn btn-ghost btn-sm" href="https://github.com/KERSEX/KERS_Overlay/issues" target="_blank" rel="noopener">Fehler melden</a>
-      <a class="btn btn-ghost btn-sm" href="https://github.com/KERSEX/KERS_Overlay" target="_blank" rel="noopener">Quellcode auf GitHub</a>
-    </div>
-
-    <div class="dl-community">
-      <p class="kicker">Kostenlos &amp; Open Source</p>
-      <h2>Gebaut mit denen, die es benutzen.</h2>
-      <p class="dl-text">Der ganze Quellcode liegt offen auf GitHub — was das Overlay rechnet, kann
-        jeder nachlesen, ändern und weitergeben.</p>
-      <p class="dl-text">Entwickelt wird über Discord: Wünsche, Fehlerberichte und Zurufe aus
-        laufenden Rennen landen dort und werden zur nächsten Version. Vieles auf dieser Seite steht
-        genau deshalb drin.</p>
-
-      <ul class="fakten">
-        <li>Kostenlos</li>
-        <li>Open Source · <a href="https://github.com/KERSEX/KERS_Overlay/blob/main/LICENSE.txt" target="_blank" rel="noopener">MIT-Lizenz</a></li>
-        <li>Keine Konten</li>
-        <li>Keine Werbung</li>
-      </ul>
+    <div>
+      <h2>Quelloffen</h2>
+      <p class="dl-text">Der Quellcode liegt unter <a href="https://github.com/KERSEX/KERS_Overlay/blob/main/LICENSE.txt" target="_blank" rel="noopener">MIT-Lizenz</a>
+        <a href="https://github.com/KERSEX/KERS_Overlay" target="_blank" rel="noopener">auf GitHub</a>. Kein Konto,
+        keine Werbung, nichts zu bezahlen.</p>
+      <p class="dl-text">Entwickelt wird zusammen mit den Leuten im Discord. Wünsche, Fehlerberichte und
+        Zurufe aus laufenden Rennen landen dort und oft in der nächsten Version.</p>
     </div>
   </div>
 </section>
@@ -449,7 +334,7 @@ document.documentElement.className += " js";
     <div class="foot-raster">
       <div>
         <a class="foot-brand" href="index.html"><img src="assets/img/logo.png" alt="" width="24" height="24"> KERS Subsystems</a>
-        <p class="foot-text">Ein Live-Telemetrie-Overlay für F1 26 — kostenlos, quelloffen und gebaut mit denen, die es benutzen.</p>
+        <p class="foot-text">Telemetrie-Overlay für F1 26. Kostenlos, quelloffen, entwickelt zusammen mit der Community im Discord.</p>
         <a class="stand foot-stand" href="versionen.html">Version v0.3.3</a>
       </div>
       <div>
@@ -491,6 +376,6 @@ document.documentElement.className += " js";
   </div>
 </footer>
 
-<script src="assets/js/site.js?v=27"></script>
+<script src="assets/js/site.js?v=28"></script>
 </body>
 </html>

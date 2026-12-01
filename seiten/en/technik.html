@@ -1,11 +1,11 @@
 <!-- titel: Technical &amp; help — KERS Subsystems -->
-<!-- beschreibung: How the overlay is built — one program in C++, ports, render rate — and what to do when something goes wrong. -->
+<!-- beschreibung: How the overlay is built (one program in C++, ports, render rate) and what to do when something goes wrong. -->
 
 <section class="seitenkopf">
   <div class="wrap">
     <nav class="pfad" aria-label="Breadcrumb"><a href="index.html">Overview</a><span aria-hidden="true">/</span><span>Help</span><span aria-hidden="true">/</span><span>Technical &amp; help</span></nav>
     <h1>Technical &amp; help</h1>
-    <p class="sub">What runs under the hood — from the UDP packet to its own 3D camera — and what helps when it doesn't.</p>
+    <p class="sub">What the program does, from the UDP packet to the 3D camera, and what helps when something doesn't work.</p>
   </div>
 </section>
 
@@ -28,15 +28,15 @@
       <dl class="specs">
         <div><dt>Game</dt><dd>F1 26, UDP format “2026”. Older titles send a different format and are not read.</dd></div>
         <div><dt>Ports</dt><dd><code>5100</code> web interface · <code>20777</code> telemetry</dd></div>
-        <div><dt>Program</dt><dd>One EXE of about <span data-gen="groesse">56</span>&nbsp;MB — C++20 and Qt&nbsp;6, statically linked. No Python, no Chromium, no DLLs alongside. Server and HUD run in the same process.</dd></div>
+        <div><dt>Program</dt><dd>One EXE of about <span data-gen="groesse">56</span>&nbsp;MB, C++20 and Qt&nbsp;6, statically linked. No Python, no Chromium, no DLLs alongside. Server and HUD run in the same process.</dd></div>
         <div><dt>Rendering</dt><dd>The QML scene, straight from the EXE. The renderer choice from 0.2.x is gone.</dd></div>
-        <div><dt>VirtualCam</dt><dd>Its own small 3D renderer on top of Qt Quick (QRhi, Direct3D&nbsp;11 on Windows): one mesh for the track, one for the car, drawn for the whole field in a single go. Deliberately not Qt Quick 3D — that is only available under the GPLv3. It renders at the monitor’s refresh rate; the frame rate can be capped.</dd></div>
+        <div><dt>VirtualCam</dt><dd>Its own small 3D renderer on top of Qt Quick (QRhi, Direct3D&nbsp;11 on Windows): one mesh for the track, one for the car, drawn for the whole field in a single go. Deliberately not Qt Quick 3D, because that is only available under the GPLv3. It renders at the monitor’s refresh rate; the frame rate can be capped.</dd></div>
         <div><dt>Render rate</dt><dd>10 to 120&nbsp;Hz. The game sends at most 60 packets/s; above that only the smooth counters run more fluidly.</dd></div>
-        <div><dt>Source</dt><dd>C++20 with Qt 6.11. <code>packaging\build.bat</code> builds the EXE; fourteen test suites cover everything from the parser to the updater, from access control and the OBS link to the VirtualCam’s auto director. Checked against the old Python version over roughly 20,000 packets each from a race and a qualifying session — no deviation.</dd></div>
+        <div><dt>Source</dt><dd>C++20 with Qt 6.11. <code>packaging\build.bat</code> builds the EXE; fourteen test suites cover everything from the parser to the updater, from access control and the OBS link to the VirtualCam’s auto director. Checked against the old Python version over roughly 20,000 packets each from a race and a qualifying session, with no deviation.</dd></div>
         <div><dt>Access</dt><dd>Only this PC gets to the control page, settings and camera keys as it is. Every other device enters the 6-digit code from the control panel once; devices and IPs can be blocked, and five failed attempts mean a 60&nbsp;s pause. Other websites in this PC's browser can't reach the server.</dd></div>
-        <div><dt>Interface</dt><dd><code>/api/live</code> also delivers height and heading per driver (<code>pos_y</code>, <code>heading</code>), positions to the centimetre and, with <code>session.motion_t</code>, when the motion packet arrived — that is what the VirtualCam works from.</dd></div>
+        <div><dt>Interface</dt><dd><code>/api/live</code> also delivers height and heading per driver (<code>pos_y</code>, <code>heading</code>), positions to the centimetre and, with <code>session.motion_t</code>, when the motion packet arrived. That is what the VirtualCam works from.</dd></div>
         <div><dt>Updates</dt><dd>On start the program checks for a newer version. Only what GitHub delivers with a SHA-256 checksum gets installed; the old file stays behind as a fallback.</dd></div>
-        <div><dt>Your data</dt><dd>Everything personal lives in <code>data\</code> next to the EXE — settings, championship standings and window position from 0.2.x carry over unchanged; learned tracks including the pit lane live in <code>data\tracks.json</code>, your own logos in <code>data\logos</code>. The EXE itself contains none.</dd></div>
+        <div><dt>Your data</dt><dd>Everything personal lives in <code>data\</code> next to the EXE. Settings, championship standings and window position from 0.2.x carry over unchanged; learned tracks including the pit lane live in <code>data\tracks.json</code>, your own logos in <code>data\logos</code>. The EXE itself contains none.</dd></div>
         <div><dt>Licences</dt><dd>The project's own source is MIT. The EXE contains Qt&nbsp;6 statically linked (LGPL-3.0); since everything is open, it can be rebuilt against another Qt version.</dd></div>
       </dl>
     </div>
@@ -45,39 +45,38 @@
 
 <section class="sec alt" id="hilfe">
   <div class="wrap narrow">
-    <p class="kicker">Troubleshooting</p>
-    <h2>When something goes wrong.</h2>
+    <h2>Troubleshooting</h2>
 
     <div class="faq">
       <details>
         <summary>Nothing arrives.</summary>
         <p>The status line on the control panel shows separately whether the server runs and whether
            UDP packets arrive. If the game sends a format other than 2026, packets do arrive but are
-           not read. When testing, only <em>one</em> source may send to port 20777 — either the game
+           not read. When testing, only <em>one</em> source may send to port 20777, either the game
            or a test sender, otherwise the data mixes.</p>
       </details>
       <details>
         <summary>The HUD sits behind the game.</summary>
         <p>In borderless fullscreen the game sometimes pushes itself to the front. The HUD
            re-registers itself on top every two seconds. If that doesn't help, the game is usually in
-           exclusive fullscreen — for the picture in the stream the OBS window is responsible anyway,
+           exclusive fullscreen. For the picture in the stream the OBS window is responsible anyway,
            and it carries on unaffected.</p>
       </details>
       <details>
         <summary>OBS can't find the window.</summary>
-        <p>You are looking for <code>[KERS_Subsystems]: KERS OBS</code> — not the HUD window. If you
+        <p>You are looking for <code>[KERS_Subsystems]: KERS OBS</code>, not the HUD window. If you
            do want to capture the HUD itself, <em>make findable in OBS</em> has to be on: otherwise
            the HUD runs as a tool window, and those are exactly what OBS drops from its list. The
-           price is an entry in the taskbar — both hang on the same property.</p>
+           price is an entry in the taskbar, because both hang on the same property.</p>
       </details>
       <details>
         <summary>I can't grab the HUD with the mouse.</summary>
-        <p>It is locked by default — which is what lets clicks through to the game. To move it,
+        <p>It is locked by default. That is what lets clicks through to the game. To move it,
            unlock it first on the control panel or via the tray icon.</p>
       </details>
       <details>
         <summary>The control panel says “port in use”.</summary>
-        <p>Something is already running on 5100 or 20777 — usually an old 0.2.x or a second
+        <p>Something is already running on 5100 or 20777, usually an old 0.2.x or a second
            KERS. The server takes the UDP port for itself, so two programs never split the game's
            packets between them. Close the other program, then press <b>Start Server</b>.</p>
       </details>
@@ -103,32 +102,32 @@
         <summary>The VirtualCam stays off.</summary>
         <p>First check on the control page that <em>picture-in-picture</em> is on. Otherwise it fades out
            on purpose when the game reports no camera car or everything is running close to the game
-           camera — it should never show twice what the game shows anyway. How big that zone is lives in
+           camera. It should never show twice what the game shows anyway. How big that zone is lives in
            <code>/settings</code> under <em>VirtualCam › Game camera on stream</em>; <em>Ignore</em> turns
            the block off. More on the <a href="virtualcam.html">VirtualCam</a> page.</p>
       </details>
       <details>
         <summary>The HUD ends up on the wrong monitor.</summary>
-        <p>Pick the monitor under <em>Screen</em> on the control panel — the HUD lays itself full-screen
+        <p>Pick the monitor under <em>Screen</em> on the control panel. The HUD lays itself full-screen
            onto it and locks. Identical models are told apart by their position relative to the main
            screen (left, right, above, below). On the next start it appears there again.</p>
       </details>
       <details>
         <summary>My own logo doesn’t show up.</summary>
-        <p>Your own logos go into <code>data\logos</code> next to the EXE — PNG, JPG, WebP, GIF or SVG.
+        <p>Your own logos go into <code>data\logos</code> next to the EXE, as PNG, JPG, WebP, GIF or SVG.
            In the settings they appear under <em>Branding › Logo in tower</em> next to the bundled ones;
            <em>Open logos folder</em> jumps straight there. If a file has the same name as a bundled logo,
            yours wins. If the HUD runs on a second PC, it needs the file there too.</p>
       </details>
       <details>
         <summary>The pit lane is missing from the track map.</summary>
-        <p>KERS learns it the first time a car drives through — a pit stop or a drive-through penalty;
+        <p>KERS learns it the first time a car drives through, i.e. on a pit stop or a drive-through penalty;
            starting from the garage doesn’t count. After that it lives with the track in
            <code>data\tracks.json</code> and shows on the track map and in the VirtualCam.</p>
       </details>
       <details>
         <summary>Where do I see what the program reports?</summary>
-        <p>On the control panel under <b>Log</b> — what server and HUD report, i.e. what used to be in
+        <p>On the control panel under <b>Log</b>. It shows what server and HUD report, i.e. what used to be in
            the server's console window. The same lines go to <code>data\kers.log</code>; the file is
            also what helps on Discord.</p>
       </details>

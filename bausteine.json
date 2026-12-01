@@ -1,34 +1,34 @@
 {
   "de": {
     "tower": "Die Rangliste mit Abstand zur Spitze, Intervall, Sektoren, Reifen und DRS. Positionswechsel gleiten, Strafen hängen als Pille an der Zeile.",
-    "trackmap": "Die Strecke wird an ihrer Kennung erkannt und die Kontur vorgeladen — gelernt wird nur, was noch fehlt, und einmal Gefahrenes schlägt das Mitgelieferte. Drehung und Spiegelung merkt sich das Overlay je Strecke. Alle Autos als Punkte, der Kamera-Fahrer hervorgehoben. Ab 0.3.3 steht auch die Boxengasse darauf — gelernt bei der ersten Durchfahrt, Autos in der Box halb durchsichtig.",
+    "trackmap": "Die Strecke wird an ihrer Kennung erkannt und die Kontur vorgeladen. Gelernt wird nur, was noch fehlt, und einmal Gefahrenes schlägt das Mitgelieferte. Drehung und Spiegelung merkt sich das Overlay je Strecke. Alle Autos als Punkte, der Kamera-Fahrer hervorgehoben. Ab 0.3.3 steht auch die Boxengasse darauf. Sie wird bei der ersten Durchfahrt gelernt, Autos in der Box sind halb durchsichtig.",
     "racemsg": "Strafen, Flaggen, Safety Car und Untersuchungen laufen als Warteschlange über eine gemeinsame Leiste.",
-    "flbanner": "Das lila Banner, wenn die schnellste Runde fällt — mit Fahrer, Team und Zeit.",
+    "flbanner": "Das lila Banner, wenn die schnellste Runde fällt, mit Fahrer, Team und Zeit.",
     "lights": "Die fünf Lichter, synchron zum Startvorgang des Spiels.",
-    "battles": "Erkennt Kampfgruppen und projiziert, wann der Hintermann dran ist — inklusive Undercut-Erkennung beim Boxenstopp.",
-    "hotlaps": "Im Qualifying: wer gerade eine fliegende Runde fährt, Sektor für Sektor gegen die Bestzeit. Nach der Linie bleibt die Zeit 5 s stehen — auch wenn gleich die nächste schnelle Runde folgt.",
-    "lowerthird": "Der Namens-Tag beim Kamerawechsel — Fahrer, Team, Position.",
+    "battles": "Erkennt Kampfgruppen und projiziert, wann der Hintermann dran ist. Erkennt beim Boxenstopp auch einen Undercut.",
+    "hotlaps": "Im Qualifying: wer gerade eine fliegende Runde fährt, Sektor für Sektor gegen die Bestzeit. Nach der Linie bleibt die Zeit 5 s stehen, auch wenn gleich die nächste schnelle Runde folgt.",
+    "lowerthird": "Der Namens-Tag beim Kamerawechsel mit Fahrer, Team und Position.",
     "danger": "Countdown für den letzten sicheren Platz: wer fliegt raus, wenn die Session jetzt endet.",
     "onboard": "Die Telemetrie des Kamera-Fahrers: Gang, Drehzahl, Gas, Bremse, ERS, Reifenzustand.",
-    "pitproj": "„Wo käme er nach dem Stopp raus?\" — die Position, auf die der Fahrer bei einem Stopp jetzt zurückfiele.",
+    "pitproj": "„Wo käme er nach dem Stopp raus?“ Die Position, auf die der Fahrer bei einem Stopp jetzt zurückfiele.",
     "pitcards": "Live mitlaufender Standzeit-Timer, sobald ein Auto in der Box steht.",
-    "champ": "Fahrer- oder Teamwertung — oder beides im Wechsel — aus deiner eigenen Meisterschaftsdatei, mit eigenem Punkteschema. Einblendbar und umschaltbar über die Regie.",
-    "virtualcam": "Bild-im-Bild mit eigener 3D-Kamera: zeigt Kämpfe, Überholmanöver und Wiederholungen von woanders auf der Strecke — nie, was die Kamera im Spiel gerade zeigt. Sieben Kameras, Auto-Regie nach Wichtigkeit, steuerbar aus der Regie. <a href=\"virtualcam.html\">Live ausprobieren →</a>"
+    "champ": "Fahrer- oder Teamwertung, auch beide im Wechsel, aus deiner eigenen Meisterschaftsdatei, mit eigenem Punkteschema. Einblendbar und umschaltbar über die Regie.",
+    "virtualcam": "Bild-im-Bild mit eigener 3D-Kamera: zeigt Kämpfe, Überholmanöver und Wiederholungen von woanders auf der Strecke, nie das, was die Kamera im Spiel gerade zeigt. Sieben Kameras, Auto-Regie nach Wichtigkeit, steuerbar aus der Regie. <a href=\"virtualcam.html\">Live ausprobieren →</a>"
   },
   "en": {
     "tower": "The running order with gap to the leader, interval, sectors, tyres and DRS. Position changes glide, penalties hang off the row as a pill.",
-    "trackmap": "The circuit is recognised by its ID and the outline preloaded — only what is missing gets learned, and what you drove yourself beats what shipped. Rotation and mirroring are remembered per circuit. Every car as a dot, the camera driver highlighted. Since 0.3.3 the pit lane is on it too — learned the first time a car drives through, cars in the pits half transparent.",
+    "trackmap": "The circuit is recognised by its ID and the outline preloaded. Only what is missing gets learned, and what you drove yourself beats what shipped. Rotation and mirroring are remembered per circuit. Every car as a dot, the camera driver highlighted. Since 0.3.3 the pit lane is on it too. It is learned the first time a car drives through, and cars in the pits are half transparent.",
     "racemsg": "Penalties, flags, safety car and investigations queue up across one shared bar.",
-    "flbanner": "The purple banner when the fastest lap falls — with driver, team and time.",
+    "flbanner": "The purple banner when the fastest lap falls, with driver, team and time.",
     "lights": "The five start lights, in sync with the game's start procedure.",
-    "battles": "Detects groups fighting and projects when the driver behind will actually be there — including undercut detection during pit stops.",
-    "hotlaps": "In qualifying: who is on a flying lap right now, sector by sector against the best time. After the line the time stays for 5 s — even if the next flying lap follows straight away.",
-    "lowerthird": "The name tag on a camera change — driver, team, position.",
+    "battles": "Detects groups fighting and projects when the driver behind will actually be there. Also spots an undercut during pit stops.",
+    "hotlaps": "In qualifying: who is on a flying lap right now, sector by sector against the best time. After the line the time stays for 5 s, even if the next flying lap follows straight away.",
+    "lowerthird": "The name tag on a camera change, with driver, team and position.",
     "danger": "Countdown for the last safe spot: who drops out if the session ended now.",
     "onboard": "Telemetry of the camera driver: gear, revs, throttle, brake, ERS, tyre condition.",
-    "pitproj": "“Where would he come out?” — the position the driver would fall back to if he pitted now.",
+    "pitproj": "“Where would he come out?” The position the driver would fall back to if he pitted now.",
     "pitcards": "A live stationary timer as soon as a car is in the pit box.",
-    "champ": "Drivers' or teams' standings — or both in turn — from your own championship file, with your own points system. Shown on demand and switched from the control page.",
-    "virtualcam": "Picture-in-picture with its own 3D camera: shows battles, overtakes and replays from elsewhere on track — never what the camera in the game is showing. Seven cameras, an auto director by importance, controllable from the control page. <a href=\"virtualcam.html\">Try it live →</a>"
+    "champ": "Drivers' or teams' standings, or both in turn, from your own championship file, with your own points system. Shown on demand and switched from the control page.",
+    "virtualcam": "Picture-in-picture with its own 3D camera: shows battles, overtakes and replays from elsewhere on track, never what the camera in the game is showing. Seven cameras, an auto director by importance, controllable from the control page. <a href=\"virtualcam.html\">Try it live →</a>"
   }
 }

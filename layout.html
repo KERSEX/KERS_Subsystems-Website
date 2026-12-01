@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Layout & Designs — KERS Subsystems</title>
-<meta name="description" content="Bausteine an neun Ankerpunkten platzieren, Größe und Ebene einstellen, mehrere Anordnungen speichern — und das Design wählen: KERS, F1 TV oder ein eigenes.">
+<meta name="description" content="Bausteine an neun Ankerpunkten platzieren, Größe und Ebene einstellen, mehrere Anordnungen speichern und das Design wählen: KERS, F1 TV oder ein eigenes.">
 <meta name="theme-color" content="#0e0e13">
 <link rel="icon" href="assets/img/favicon.ico" sizes="any">
 <link rel="icon" href="assets/img/icon.png" type="image/png">
@@ -19,17 +19,17 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="KERS Subsystems">
 <meta property="og:title" content="Layout & Designs — KERS Subsystems">
-<meta property="og:description" content="Bausteine an neun Ankerpunkten platzieren, Größe und Ebene einstellen, mehrere Anordnungen speichern — und das Design wählen: KERS, F1 TV oder ein eigenes.">
+<meta property="og:description" content="Bausteine an neun Ankerpunkten platzieren, Größe und Ebene einstellen, mehrere Anordnungen speichern und das Design wählen: KERS, F1 TV oder ein eigenes.">
 <meta property="og:url" content="https://kersex.github.io/KERS_Subsystems-Website/layout.html">
 <meta property="og:locale" content="de_DE">
 <meta property="og:image" content="https://kersex.github.io/KERS_Subsystems-Website/assets/img/vorschau-de.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="KERS Subsystems — Live-Telemetrie-Overlay für F1 26 mit Timing Tower und VirtualCam">
+<meta property="og:image:alt" content="KERS Subsystems: Telemetrie-Overlay für F1 26 mit Timing Tower und VirtualCam">
 <meta name="twitter:card" content="summary_large_image">
 
 <link rel="preload" href="assets/fonts/Teko.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/site.css?v=27">
+<link rel="stylesheet" href="assets/css/site.css?v=28">
 <script>
 // Vor dem ersten Anstrich: .js schaltet die Einblend-Animationen frei, und wer
 // die Seite in der falschen Sprache aufruft, wird gleich hier umgeleitet - so
@@ -72,10 +72,10 @@ document.documentElement.className += " js";
         <button class="gruppe-knopf" type="button" aria-expanded="false" aria-controls="g-overlay">Overlay
           <svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
         <div class="gruppe-panel" id="g-overlay">
-          <a href="virtualcam.html"><b>VirtualCam <span class="etikett">Neu</span></b><small>Bild-im-Bild mit eigener 3D-Kamera — live im Browser</small></a>
+          <a href="virtualcam.html"><b>VirtualCam <span class="etikett">Neu</span></b><small>Bild-im-Bild mit eigener 3D-Kamera, im Browser ausprobieren</small></a>
           <a href="besonders.html"><b>Was es ausmacht</b><small>Battle-Prognose, Kamera per Tipp, Vorhersagen</small></a>
           <a href="bausteine.html"><b>Bausteine</b><small>Alle Teile des Overlays einzeln erklärt</small></a>
-          <a href="layout.html" aria-current="page"><b>Layout & Designs</b><small>Ankerpunkte, Größe, Ebene — KERS oder F1 TV</small></a>
+          <a href="layout.html" aria-current="page"><b>Layout & Designs</b><small>Ankerpunkte, Größe, Ebene und die zwei Designs</small></a>
         </div>
       </div>
       <a href="regie.html">Regie</a>
@@ -92,7 +92,7 @@ document.documentElement.className += " js";
       </div>
       <a href="leaks.html">Leaks</a>
       <span class="menu-rechts">
-        <a class="stand" href="versionen.html" title="Aktuelle Version — was neu ist">v0.3.3</a>
+        <a class="stand" href="versionen.html" title="Aktuelle Version: was neu ist">v0.3.3</a>
         <a class="sprachwahl" href="en/layout.html" id="sprachwahl"
            title="Switch to English" lang="en">EN</a>
         <a class="btn btn-sm" href="https://github.com/KERSEX/KERS_Overlay/releases/latest/download/KERS_Subsystems.exe">Download</a>
@@ -115,15 +115,15 @@ document.documentElement.className += " js";
 <section class="sec alt" id="layout">
   <div class="wrap split">
     <div>
-      <p class="sub">Was du unten rechts platzierst, bleibt unten rechts — auch wenn das HUD in
+      <p class="sub">Was du unten rechts platzierst, bleibt unten rechts, auch wenn das HUD in
         2560×1440 läuft und OBS in 1920×1080 aufnimmt.</p>
 
       <ul class="checks">
         <li><b>Mit der Maus.</b> „Layout bearbeiten" im Schaltbrett: jeder Baustein bekommt einen Rahmen mit Namen, du ziehst ihn an seinen Platz und an den Ecken größer oder kleiner. Was gerade nichts anzeigt, steht als beschrifteter Platzhalter da.</li>
         <li><b>Auf den Pixel genau.</b> In den Einstellungen gibt es zu jedem Baustein Regler für Ankerpunkt, Versatz, Größe und Ebene.</li>
-        <li><b>Was liegt vorn.</b> Die Liste <em>Ebenen</em> sortiert die Bausteine übereinander — oben liegt vorn. Das ändert wirklich nur die Ebene: wer noch auf Standard steht, behält seinen eingebauten Platz.</li>
-        <li><b>Mehrere Anordnungen.</b> Unter <em>Eigene Layouts</em> sicherst du die aktuelle Anordnung unter einem Namen — eine fürs Rennen, eine für die Quali. Sie liegen auf dem Server und sind damit auch vom Handy aus da.</li>
-        <li><b>Zurück auf Anfang.</b> „Standard Layout" stellt alle Positionen wieder her — Branding, Farben und der Rest bleiben unangetastet.</li>
+        <li><b>Was liegt vorn.</b> Die Liste <em>Ebenen</em> sortiert die Bausteine übereinander, oben liegt vorn. Das ändert wirklich nur die Ebene: wer noch auf Standard steht, behält seinen eingebauten Platz.</li>
+        <li><b>Mehrere Anordnungen.</b> Unter <em>Eigene Layouts</em> sicherst du die aktuelle Anordnung unter einem Namen, zum Beispiel eine fürs Rennen und eine für die Quali. Sie liegen auf dem Server und sind damit auch vom Handy aus da.</li>
+        <li><b>Zurück auf Anfang.</b> „Standard Layout" stellt alle Positionen wieder her. Branding, Farben und der Rest bleiben, wie sie sind.</li>
       </ul>
     </div>
 
@@ -137,7 +137,7 @@ document.documentElement.className += " js";
         </div>
         <div class="ghost" id="ghost">Timing Tower</div>
       </div>
-      <p class="demo-caption">Ankerpunkt anklicken — der Baustein zieht um. Alle Bausteine auf einmal: im <a href="builder.html">Design Builder</a>.</p>
+      <p class="demo-caption">Auf einen Ankerpunkt klicken, und der Baustein zieht um. Alle Bausteine auf einmal: im <a href="builder.html">Design Builder</a>.</p>
     </div>
   </div>
 </section>
@@ -145,16 +145,15 @@ document.documentElement.className += " js";
 <!-- ══════════════ DESIGNS ══════════════ -->
 <section class="sec" id="designs">
   <div class="wrap">
-    <p class="kicker">Designs</p>
-    <h2>Zwei Designs. Und deins.</h2>
-    <p class="sub">Wie HUD und OBS-Fenster aussehen, legt ein Design fest — gewählt in <code>/settings</code> unter <em>Design</em>.</p>
+    <h2>Designs</h2>
+    <p class="sub">Wie HUD und OBS-Fenster aussehen, legt ein Design fest. Du wählst es in <code>/settings</code> unter <em>Design</em>.</p>
     <div class="split designs-split">
       <ul class="checks">
         <li><b>KERS.</b> Der Look, mit dem alles angefangen hat: Tower mit Sektoren und DRS, Battle-Boxen, Trackmap.</li>
         <li><b>F1 TV.</b> Nachbau der F1-TV-Grafik: Tower mit vollen Namen und rotem P1, „LAP 32 / 57“, gelbes Safety-Car-Banner, Reifen als runde Scheibe mit dem Alter in Runden. Abstand und Intervall wechseln alle 8 s, eine lila Stoppuhr markiert die schnellste Runde. Statt eines F1-Logos steht oben dein eigenes aus den Branding-Einstellungen.</li>
-        <li><b>Zielzeit wie im Fernsehen.</b> In der Quali fährt, wer weiterkäme, gegen die Pole — wer ausscheiden würde, gegen die Zeit an der Cut-Linie, als Zwischenzeit am nächsten Sektor. Nach der Linie zeigt die Karte 5 s lang Zeit, Delta und neue Position.</li>
+        <li><b>Zielzeit wie im Fernsehen.</b> In der Quali fährt, wer weiterkäme, gegen die Pole, wer ausscheiden würde, gegen die Zeit an der Cut-Linie, als Zwischenzeit am nächsten Sektor. Nach der Linie zeigt die Karte 5 s lang Zeit, Delta und neue Position.</li>
         <li><b>Der Kamera-Fahrer</b> bekommt eine hellere Zeile mit weißem Strich, einen kleinen Pfeil am Tower und einen weißen Rahmen um seine Hotlap-Karte.</li>
-        <li><b>Alles im selben Stil:</b> Battle-Boxen, Schnellste Runde, „DROP ZONE“, „RACE CONTROL“ und „STRATEGY“, der WM-Stand mit Live-Punkten und „PIT STOP“ mit Standzeit, Reifenwechsel und Ausfahrtsposition. Seit 0.3.3 auch die <a href="virtualcam.html">VirtualCam</a> — Kopf wie die Battle-Boxen, Schilder wie Tower-Zeilen —, und der Abstandsbalken der Battle-Boxen sitzt zwischen dem Fahrer und seinem Vordermann.</li>
+        <li><b>Alles im selben Stil:</b> Battle-Boxen, Schnellste Runde, „DROP ZONE“, „RACE CONTROL“ und „STRATEGY“, der WM-Stand mit Live-Punkten und „PIT STOP“ mit Standzeit, Reifenwechsel und Ausfahrtsposition. Seit 0.3.3 auch die <a href="virtualcam.html">VirtualCam</a> (Kopf wie die Battle-Boxen, Schilder wie Tower-Zeilen), und der Abstandsbalken der Battle-Boxen sitzt zwischen dem Fahrer und seinem Vordermann.</li>
         <li><b>Eigenes Design.</b> In <code>/settings</code> ein Design als eigenes kopieren. Im Ordner <code>data\designs\&lt;Name&gt;</code> liegen dann <code>design.json</code> (Farben, Deckkraft, Ecken, Schriften), ein Ordner für eigene Schriften und die komplette Szene; jede Datei dort ersetzt die eingebaute. Danach im Schaltbrett <em>Neu laden</em>.</li>
       </ul>
       <div class="f1tv-demo" aria-hidden="true">
@@ -164,11 +163,11 @@ document.documentElement.className += " js";
           <div class="f1-band">SAFETY CAR</div>
           <div class="f1-body"></div>
         </div>
-        <p class="demo-caption">Nachbau des Designs „F1 TV“ — im Betrieb kommen die Werte aus dem Spiel.</p>
+        <p class="demo-caption">Nachbau des Designs „F1 TV“. Im Betrieb kommen die Werte aus dem Spiel.</p>
       </div>
     </div>
     <div class="cta"><a class="btn" href="builder.html">Eigenes Design im Builder bauen →</a></div>
-    <div class="callout"><b>Nur von Leuten, denen du vertraust.</b> Ein Design enthält QML, also Programmcode — installiere fremde Designs deshalb nur, wenn du weißt, woher sie kommen.</div>
+    <div class="callout"><b>Nur von Leuten, denen du vertraust.</b> Ein Design enthält QML, also Programmcode. Installiere fremde Designs deshalb nur, wenn du weißt, woher sie kommen.</div>
   </div>
 </section>
 
@@ -179,7 +178,7 @@ document.documentElement.className += " js";
     <div class="foot-raster">
       <div>
         <a class="foot-brand" href="index.html"><img src="assets/img/logo.png" alt="" width="24" height="24"> KERS Subsystems</a>
-        <p class="foot-text">Ein Live-Telemetrie-Overlay für F1 26 — kostenlos, quelloffen und gebaut mit denen, die es benutzen.</p>
+        <p class="foot-text">Telemetrie-Overlay für F1 26. Kostenlos, quelloffen, entwickelt zusammen mit der Community im Discord.</p>
         <a class="stand foot-stand" href="versionen.html">Version v0.3.3</a>
       </div>
       <div>
@@ -221,6 +220,6 @@ document.documentElement.className += " js";
   </div>
 </footer>
 
-<script src="assets/js/site.js?v=27"></script>
+<script src="assets/js/site.js?v=28"></script>
 </body>
 </html>

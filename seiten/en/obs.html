@@ -5,7 +5,7 @@
   <div class="wrap">
     <nav class="pfad" aria-label="Breadcrumb"><a href="index.html">Overview</a><span aria-hidden="true">/</span><span>Tools</span><span aria-hidden="true">/</span><span>Recording &amp; stream</span></nav>
     <h1>Recording &amp; stream</h1>
-    <p class="sub">Capturing the transparent HUD itself doesn't work — which is why there is a second window.</p>
+    <p class="sub">Capturing the transparent HUD itself doesn't work. That is why there is a second window.</p>
   </div>
 </section>
 
@@ -20,7 +20,7 @@
         <span class="way-no">01</span>
         <h3>Switch the window on</h3>
         <p>On the control panel under <em>OBS</em>, enable the <em>dedicated OBS window</em> and set
-           the canvas size to whatever OBS is set to — usually 1920×1080.</p>
+           the canvas size to whatever OBS is set to, usually 1920×1080.</p>
         <p class="way-note">The desktop HUD may stay off. The OBS window runs independently.</p>
       </article>
       <article class="way">
@@ -34,8 +34,8 @@
         <h3>Colour key</h3>
         <p>Put a <em>colour key</em> filter on the source, key colour <em>magenta</em>.</p>
         <p class="way-note">Not a workaround but the plan: in the OBS window every panel is opaque so
-           the key doesn't eat into it. Magenta because the colour appears nowhere in the overlay —
-           green clashes with sectors and DRS, blue with Alpine, Williams and RB.</p>
+           the key doesn't eat into it. Magenta because the colour appears nowhere in the overlay.
+           Green clashes with sectors and DRS, blue with Alpine, Williams and RB.</p>
       </article>
     </div>
 
@@ -50,19 +50,19 @@
     <div class="callout">
       <b>Why not the HUD window itself?</b> A transparent window draws straight into the desktop via
       DirectComposition on Windows. Windows Graphics Capture, which feeds the OBS window capture,
-      reads the DWM redirection surface instead — and that stops receiving new frames for such a
+      reads the DWM redirection surface instead, and that stops receiving new frames for such a
       window. With one window it can't be solved: either transparent for the desktop or opaque for
       the recording. Hence two.
     </div>
     <div class="callout">
       <b>Control OBS from the control page.</b> In OBS, switch on the server under <em>Tools → WebSocket
-      Server Settings</em>, then connect in <code>/settings</code> under <em>OBS control</em> — address and
+      Server Settings</em>, then connect in <code>/settings</code> under <em>OBS control</em>. Address and
       password are only needed if OBS runs on another PC or asks for one. The
       <a href="regie.html">control page</a> then shows the <em>OBS</em> card: switch scenes, show and hide
       sources, audio, transitions, stream and recording. The password stays encrypted on the PC running KERS.
     </div>
     <div class="callout">
-      <b>The VirtualCam comes along.</b> The picture-in-picture runs in the OBS window too — rendered at the
+      <b>The VirtualCam comes along.</b> The picture-in-picture runs in the OBS window too, rendered at the
       size the module has in the layout, so it stays sharp at 1440p, and opaque so the colour key doesn’t
       eat into it. The frame rate in the settings (<em>VirtualCam</em>) applies to both windows: to save
       GPU load, set it to 60 or 30 there.

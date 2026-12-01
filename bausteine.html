@@ -25,11 +25,11 @@
 <meta property="og:image" content="https://kersex.github.io/KERS_Subsystems-Website/assets/img/vorschau-de.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="KERS Subsystems — Live-Telemetrie-Overlay für F1 26 mit Timing Tower und VirtualCam">
+<meta property="og:image:alt" content="KERS Subsystems: Telemetrie-Overlay für F1 26 mit Timing Tower und VirtualCam">
 <meta name="twitter:card" content="summary_large_image">
 
 <link rel="preload" href="assets/fonts/Teko.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/site.css?v=27">
+<link rel="stylesheet" href="assets/css/site.css?v=28">
 <script>
 // Vor dem ersten Anstrich: .js schaltet die Einblend-Animationen frei, und wer
 // die Seite in der falschen Sprache aufruft, wird gleich hier umgeleitet - so
@@ -72,10 +72,10 @@ document.documentElement.className += " js";
         <button class="gruppe-knopf" type="button" aria-expanded="false" aria-controls="g-overlay">Overlay
           <svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
         <div class="gruppe-panel" id="g-overlay">
-          <a href="virtualcam.html"><b>VirtualCam <span class="etikett">Neu</span></b><small>Bild-im-Bild mit eigener 3D-Kamera — live im Browser</small></a>
+          <a href="virtualcam.html"><b>VirtualCam <span class="etikett">Neu</span></b><small>Bild-im-Bild mit eigener 3D-Kamera, im Browser ausprobieren</small></a>
           <a href="besonders.html"><b>Was es ausmacht</b><small>Battle-Prognose, Kamera per Tipp, Vorhersagen</small></a>
           <a href="bausteine.html" aria-current="page"><b>Bausteine</b><small>Alle Teile des Overlays einzeln erklärt</small></a>
-          <a href="layout.html"><b>Layout & Designs</b><small>Ankerpunkte, Größe, Ebene — KERS oder F1 TV</small></a>
+          <a href="layout.html"><b>Layout & Designs</b><small>Ankerpunkte, Größe, Ebene und die zwei Designs</small></a>
         </div>
       </div>
       <a href="regie.html">Regie</a>
@@ -92,7 +92,7 @@ document.documentElement.className += " js";
       </div>
       <a href="leaks.html">Leaks</a>
       <span class="menu-rechts">
-        <a class="stand" href="versionen.html" title="Aktuelle Version — was neu ist">v0.3.3</a>
+        <a class="stand" href="versionen.html" title="Aktuelle Version: was neu ist">v0.3.3</a>
         <a class="sprachwahl" href="en/bausteine.html" id="sprachwahl"
            title="Switch to English" lang="en">EN</a>
         <a class="btn btn-sm" href="https://github.com/KERSEX/KERS_Overlay/releases/latest/download/KERS_Subsystems.exe">Download</a>
@@ -122,7 +122,7 @@ document.documentElement.className += " js";
       </details>
       <details class="card">
         <summary><h3>Trackmap</h3></summary>
-        <p>Die Strecke wird an ihrer Kennung erkannt und die Kontur vorgeladen — gelernt wird nur, was noch fehlt, und einmal Gefahrenes schlägt das Mitgelieferte. Drehung und Spiegelung merkt sich das Overlay je Strecke. Alle Autos als Punkte, der Kamera-Fahrer hervorgehoben. Ab 0.3.3 steht auch die Boxengasse darauf — gelernt bei der ersten Durchfahrt, Autos in der Box halb durchsichtig.</p>
+        <p>Die Strecke wird an ihrer Kennung erkannt und die Kontur vorgeladen. Gelernt wird nur, was noch fehlt, und einmal Gefahrenes schlägt das Mitgelieferte. Drehung und Spiegelung merkt sich das Overlay je Strecke. Alle Autos als Punkte, der Kamera-Fahrer hervorgehoben. Ab 0.3.3 steht auch die Boxengasse darauf. Sie wird bei der ersten Durchfahrt gelernt, Autos in der Box sind halb durchsichtig.</p>
       </details>
       <details class="card">
         <summary><h3>Meldungs-Banner</h3></summary>
@@ -130,7 +130,7 @@ document.documentElement.className += " js";
       </details>
       <details class="card">
         <summary><h3>Fastest-Lap-Banner</h3></summary>
-        <p>Das lila Banner, wenn die schnellste Runde fällt — mit Fahrer, Team und Zeit.</p>
+        <p>Das lila Banner, wenn die schnellste Runde fällt, mit Fahrer, Team und Zeit.</p>
       </details>
       <details class="card">
         <summary><h3>Start-Ampel</h3></summary>
@@ -138,15 +138,15 @@ document.documentElement.className += " js";
       </details>
       <details class="card">
         <summary><h3>Battle-Boxen</h3></summary>
-        <p>Erkennt Kampfgruppen und projiziert, wann der Hintermann dran ist — inklusive Undercut-Erkennung beim Boxenstopp.</p>
+        <p>Erkennt Kampfgruppen und projiziert, wann der Hintermann dran ist. Erkennt beim Boxenstopp auch einen Undercut.</p>
       </details>
       <details class="card">
         <summary><h3>Hotlap-Boxen</h3></summary>
-        <p>Im Qualifying: wer gerade eine fliegende Runde fährt, Sektor für Sektor gegen die Bestzeit. Nach der Linie bleibt die Zeit 5 s stehen — auch wenn gleich die nächste schnelle Runde folgt.</p>
+        <p>Im Qualifying: wer gerade eine fliegende Runde fährt, Sektor für Sektor gegen die Bestzeit. Nach der Linie bleibt die Zeit 5 s stehen, auch wenn gleich die nächste schnelle Runde folgt.</p>
       </details>
       <details class="card">
         <summary><h3>Lower-Third</h3></summary>
-        <p>Der Namens-Tag beim Kamerawechsel — Fahrer, Team, Position.</p>
+        <p>Der Namens-Tag beim Kamerawechsel mit Fahrer, Team und Position.</p>
       </details>
       <details class="card">
         <summary><h3>Gefahrenzone</h3></summary>
@@ -158,7 +158,7 @@ document.documentElement.className += " js";
       </details>
       <details class="card">
         <summary><h3>Pit-Projektion</h3></summary>
-        <p>„Wo käme er nach dem Stopp raus?" — die Position, auf die der Fahrer bei einem Stopp jetzt zurückfiele.</p>
+        <p>„Wo käme er nach dem Stopp raus?“ Die Position, auf die der Fahrer bei einem Stopp jetzt zurückfiele.</p>
       </details>
       <details class="card">
         <summary><h3>Boxenstopp-Karten</h3></summary>
@@ -166,11 +166,11 @@ document.documentElement.className += " js";
       </details>
       <details class="card">
         <summary><h3>WM-Stand</h3></summary>
-        <p>Fahrer- oder Teamwertung — oder beides im Wechsel — aus deiner eigenen Meisterschaftsdatei, mit eigenem Punkteschema. Einblendbar und umschaltbar über die Regie.</p>
+        <p>Fahrer- oder Teamwertung, auch beide im Wechsel, aus deiner eigenen Meisterschaftsdatei, mit eigenem Punkteschema. Einblendbar und umschaltbar über die Regie.</p>
       </details>
       <details class="card">
         <summary><h3>VirtualCam</h3></summary>
-        <p>Bild-im-Bild mit eigener 3D-Kamera: zeigt Kämpfe, Überholmanöver und Wiederholungen von woanders auf der Strecke — nie, was die Kamera im Spiel gerade zeigt. Sieben Kameras, Auto-Regie nach Wichtigkeit, steuerbar aus der Regie. <a href="virtualcam.html">Live ausprobieren →</a></p>
+        <p>Bild-im-Bild mit eigener 3D-Kamera: zeigt Kämpfe, Überholmanöver und Wiederholungen von woanders auf der Strecke, nie das, was die Kamera im Spiel gerade zeigt. Sieben Kameras, Auto-Regie nach Wichtigkeit, steuerbar aus der Regie. <a href="virtualcam.html">Live ausprobieren →</a></p>
       </details>
       <!-- BAUSTEINE:ENDE -->
     </div>
@@ -184,7 +184,7 @@ document.documentElement.className += " js";
     <div class="foot-raster">
       <div>
         <a class="foot-brand" href="index.html"><img src="assets/img/logo.png" alt="" width="24" height="24"> KERS Subsystems</a>
-        <p class="foot-text">Ein Live-Telemetrie-Overlay für F1 26 — kostenlos, quelloffen und gebaut mit denen, die es benutzen.</p>
+        <p class="foot-text">Telemetrie-Overlay für F1 26. Kostenlos, quelloffen, entwickelt zusammen mit der Community im Discord.</p>
         <a class="stand foot-stand" href="versionen.html">Version v0.3.3</a>
       </div>
       <div>
@@ -226,6 +226,6 @@ document.documentElement.className += " js";
   </div>
 </footer>
 
-<script src="assets/js/site.js?v=27"></script>
+<script src="assets/js/site.js?v=28"></script>
 </body>
 </html>

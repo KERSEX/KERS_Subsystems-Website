@@ -1,5 +1,5 @@
 <!-- titel: Layout & designs — KERS Subsystems -->
-<!-- beschreibung: Place modules on nine anchor points, set size and layer, save several arrangements — and pick the design: KERS, F1 TV or your own. -->
+<!-- beschreibung: Place modules on nine anchor points, set size and layer, save several arrangements and pick the design: KERS, F1 TV or your own. -->
 
 <section class="seitenkopf">
   <div class="wrap">
@@ -13,7 +13,7 @@
 <section class="sec" id="layout">
   <div class="wrap split">
     <div>
-      <p class="sub">What you place at the bottom right stays at the bottom right — even when the
+      <p class="sub">What you place at the bottom right stays at the bottom right, even when the
         HUD runs at 2560×1440 and OBS records at 1920×1080.</p>
 
       <ul class="checks">
@@ -22,13 +22,13 @@
           right now sits there as a labelled placeholder.</li>
         <li><b>Pixel exact.</b> In the settings every module has sliders for anchor point, offset,
           size and layer.</li>
-        <li><b>What sits in front.</b> The <em>Layers</em> list stacks the modules — top is front.
+        <li><b>What sits in front.</b> The <em>Layers</em> list stacks the modules, top is front.
           It really only changes the layer: anything still on default keeps its built-in place.</li>
         <li><b>Several arrangements.</b> Under <em>My layouts</em> you save the current arrangement
-          under a name — one for the race, one for qualifying. They live on the server, so they are
+          under a name, say one for the race and one for qualifying. They live on the server, so they are
           there from your phone too.</li>
-        <li><b>Back to the start.</b> “Default layout” restores every position — branding, colours
-          and the rest stay untouched.</li>
+        <li><b>Back to the start.</b> “Default layout” restores every position. Branding, colours
+          and the rest stay as they are.</li>
       </ul>
     </div>
 
@@ -41,7 +41,7 @@
         </div>
         <div class="ghost" id="ghost">Timing Tower</div>
       </div>
-      <p class="demo-caption">Click an anchor point — the module moves there. All modules at once: in the <a href="builder.html">Design Builder</a>.</p>
+      <p class="demo-caption">Click an anchor point and the module moves there. All modules at once: in the <a href="builder.html">Design Builder</a>.</p>
     </div>
   </div>
 </section>
@@ -49,16 +49,15 @@
 <!-- ══════════════ DESIGNS ══════════════ -->
 <section class="sec" id="designs">
   <div class="wrap">
-    <p class="kicker">Designs</p>
-    <h2>Two designs. And yours.</h2>
-    <p class="sub">What the HUD and the OBS window look like is set by a design — chosen in <code>/settings</code> under <em>Design</em>.</p>
+    <h2>Designs</h2>
+    <p class="sub">What the HUD and the OBS window look like is set by a design. You pick it in <code>/settings</code> under <em>Design</em>.</p>
     <div class="split designs-split">
       <ul class="checks">
         <li><b>KERS.</b> The look it all started with: tower with sectors and DRS, battle boxes, track map.</li>
         <li><b>F1 TV.</b> A recreation of the F1 TV graphics: tower with full names and a red P1, “LAP 32 / 57”, yellow safety car banner, tyres as a round disc with their age in laps. Gap and interval take turns every 8 s, a purple stopwatch marks the fastest lap. Instead of an F1 logo, your own from the branding settings sits on top.</li>
-        <li><b>Target time like on TV.</b> In qualifying, whoever would go through runs against pole — whoever would drop out runs against the time at the cut line, as a split at the next sector. After the line the card shows time, delta and new position for 5 s.</li>
+        <li><b>Target time like on TV.</b> In qualifying, whoever would go through runs against pole, whoever would drop out runs against the time at the cut line, as a split at the next sector. After the line the card shows time, delta and new position for 5 s.</li>
         <li><b>The camera driver</b> gets a brighter row with a white stripe, a small arrow next to the tower and a white frame around their hot lap card.</li>
-        <li><b>Everything in the same style:</b> battle boxes, fastest lap, “DROP ZONE”, “RACE CONTROL” and “STRATEGY”, the standings with live points and “PIT STOP” with stationary time, tyre change and exit position. Since 0.3.3 also the <a href="virtualcam.html">VirtualCam</a> — header like the battle boxes, name tags like tower rows —, and the gap bar in the battle boxes sits between a driver and the car ahead.</li>
+        <li><b>Everything in the same style:</b> battle boxes, fastest lap, “DROP ZONE”, “RACE CONTROL” and “STRATEGY”, the standings with live points and “PIT STOP” with stationary time, tyre change and exit position. Since 0.3.3 also the <a href="virtualcam.html">VirtualCam</a> (header like the battle boxes, name tags like tower rows), and the gap bar in the battle boxes sits between a driver and the car ahead.</li>
         <li><b>Your own design.</b> In <code>/settings</code>, copy a design as your own. The folder <code>data\designs\&lt;name&gt;</code> then holds <code>design.json</code> (colours, opacity, corners, fonts), a folder for your own fonts and the complete scene; every file there replaces the built-in one. Then press <em>Reload</em> on the control panel.</li>
       </ul>
       <div class="f1tv-demo" aria-hidden="true">
@@ -68,10 +67,10 @@
           <div class="f1-band">SAFETY CAR</div>
           <div class="f1-body"></div>
         </div>
-        <p class="demo-caption">Recreation of the “F1 TV” design — in use the values come from the game.</p>
+        <p class="demo-caption">Recreation of the “F1 TV” design. In use the values come from the game.</p>
       </div>
     </div>
     <div class="cta"><a class="btn" href="builder.html">Build your own design in the builder →</a></div>
-    <div class="callout"><b>Only from people you trust.</b> A design contains QML, i.e. program code — so only install other people's designs if you know where they come from.</div>
+    <div class="callout"><b>Only from people you trust.</b> A design contains QML, i.e. program code. Only install other people's designs if you know where they come from.</div>
   </div>
 </section>

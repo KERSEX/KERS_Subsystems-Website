@@ -13,13 +13,13 @@
       "overlay": "Overlay",
       "hilfe": "Hilfe",
       "neu": "Neu",
-      "virtualcam_text": "Bild-im-Bild mit eigener 3D-Kamera — live im Browser",
+      "virtualcam_text": "Bild-im-Bild mit eigener 3D-Kamera, im Browser ausprobieren",
       "besonders": "Was es ausmacht",
       "besonders_text": "Battle-Prognose, Kamera per Tipp, Vorhersagen",
       "bausteine": "Bausteine",
       "bausteine_text": "Alle Teile des Overlays einzeln erklärt",
       "layout": "Layout & Designs",
-      "layout_text": "Ankerpunkte, Größe, Ebene — KERS oder F1 TV",
+      "layout_text": "Ankerpunkte, Größe, Ebene und die zwei Designs",
       "regie": "Regie",
       "builder": "Builder",
       "builder_lang": "Design Builder",
@@ -34,8 +34,8 @@
       "leaks": "Leaks",
       "download": "Download"
     },
-    "stand_titel": "Aktuelle Version — was neu ist",
-    "fuss_text": "Ein Live-Telemetrie-Overlay für F1 26 — kostenlos, quelloffen und gebaut mit denen, die es benutzen.",
+    "stand_titel": "Aktuelle Version: was neu ist",
+    "fuss_text": "Telemetrie-Overlay für F1 26. Kostenlos, quelloffen, entwickelt zusammen mit der Community im Discord.",
     "fuss_recht": "Privates Projekt, kein offizielles Produkt von EA oder Codemasters. Alle Marken gehören ihren jeweiligen Eigentümern.",
     "fuss": {
       "version": "Version",
@@ -45,7 +45,7 @@
       "seite": "Quellcode dieser Seite"
     },
     "og_locale": "de_DE",
-    "vorschau_alt": "KERS Subsystems — Live-Telemetrie-Overlay für F1 26 mit Timing Tower und VirtualCam"
+    "vorschau_alt": "KERS Subsystems: Telemetrie-Overlay für F1 26 mit Timing Tower und VirtualCam"
   },
   "en": {
     "sprache": "en",
@@ -61,13 +61,13 @@
       "overlay": "Overlay",
       "hilfe": "Help",
       "neu": "New",
-      "virtualcam_text": "Picture-in-picture with its own 3D camera — live in your browser",
+      "virtualcam_text": "Picture-in-picture with its own 3D camera, try it in the browser",
       "besonders": "Highlights",
       "besonders_text": "Battle forecast, camera on tap, predictions",
       "bausteine": "Modules",
       "bausteine_text": "Every part of the overlay, one by one",
       "layout": "Layout & designs",
-      "layout_text": "Anchors, size, layer — KERS or F1 TV",
+      "layout_text": "Anchors, size, layer and the two designs",
       "regie": "Control",
       "builder": "Builder",
       "builder_lang": "Design Builder",
@@ -82,8 +82,8 @@
       "leaks": "Leaks",
       "download": "Download"
     },
-    "stand_titel": "Current version — what's new",
-    "fuss_text": "A live telemetry overlay for F1 26 — free, open source and built with the people who use it.",
+    "stand_titel": "Current version: what's new",
+    "fuss_text": "Telemetry overlay for F1 26. Free, open source, built together with the community on Discord.",
     "fuss_recht": "Private project, not an official product of EA or Codemasters. All trademarks belong to their respective owners.",
     "fuss": {
       "version": "Version",
@@ -93,6 +93,6 @@
       "seite": "Source of this site"
     },
     "og_locale": "en_US",
-    "vorschau_alt": "KERS Subsystems — live telemetry overlay for F1 26 with timing tower and VirtualCam"
+    "vorschau_alt": "KERS Subsystems: telemetry overlay for F1 26 with timing tower and VirtualCam"
   }
 }

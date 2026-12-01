@@ -5,7 +5,7 @@
   <div class="wrap">
     <nav class="pfad" aria-label="Breadcrumb"><a href="index.html">Overview</a><span aria-hidden="true">/</span><span>Help</span><span aria-hidden="true">/</span><span>Versions</span></nav>
     <h1>Versions</h1>
-    <p class="sub">What came with which version — the short version. The program updates itself; the
+    <p class="sub">What came with which version, in short. The program updates itself; the
       full notes for every version are in the
       <a class="weiter" href="https://github.com/KERSEX/KERS_Overlay/releases" target="_blank" rel="noopener">releases on GitHub</a></p>
   </div>
@@ -19,15 +19,15 @@
       <div>
         <h2>VirtualCam</h2>
         <p class="sub">A picture-in-picture with its own 3D camera that shows what happens elsewhere on
-          track — in the HUD and in the OBS window.</p>
+          track, in the HUD and in the OBS window.</p>
         <ul class="checks">
-          <li><b>Its own 3D view:</b> cars in team colours, the track with its elevation, name tags that never cover each other. The header says what you see — <code>FIGHT FOR P6</code>, <code>OVERTAKE FOR P3 · NAME</code>, <code>PIT STOP · NAME</code> and more.</li>
+          <li><b>Its own 3D view:</b> cars in team colours, the track with its elevation, name tags that never cover each other. The header says what you see: <code>FIGHT FOR P6</code>, <code>OVERTAKE FOR P3 · NAME</code>, <code>PIT STOP · NAME</code> and more.</li>
           <li><b>Seven cameras:</b> bird, chase, heli, onboard, rear and fixed TV cameras at every corner. The auto camera picks by situation; in a fight it rides with the attacker.</li>
-          <li><b>Auto director by importance</b> — and never a car that is in the game camera right now. How big that no-go zone is, you set via the game camera on stream.</li>
+          <li><b>Auto director by importance</b>, and never with a car that is in the game camera right now. How big that no-go zone is, you set via the game camera on stream.</li>
           <li><b>Replays</b> of overtakes, crashes and retirements the game camera didn’t show.</li>
           <li><b>The pit lane</b> is learned the first time a car drives through; it shows on the track map too, with cars in the pits half transparent on it.</li>
           <li><b>Control from the control page</b> with the <em>VirtualCam</em> card, frame rate and game camera in the settings.</li>
-          <li><b>Your own logos:</b> just drop them into <code>data\logos</code> next to the EXE — they then show up in the settings under <em>Branding › Logo in tower</em>.</li>
+          <li><b>Your own logos:</b> just drop them into <code>data\logos</code> next to the EXE. They then show up in the settings under <em>Branding › Logo in tower</em>.</li>
           <li><b>F1 TV:</b> the gap bar in the battle boxes now sits between a driver and the car ahead.</li>
         </ul>
         <div class="version-fuss"><a class="weiter" href="virtualcam.html">Try the VirtualCam</a></div>
@@ -40,7 +40,7 @@
         <h2>Pick a monitor</h2>
         <ul class="checks">
           <li><b>Screen on the control panel:</b> with several monitors, the choice puts the HUD full-screen onto the one you want and locks it. Identical models are told apart by their position relative to the main screen (left, right, above, below); on the next start it appears there again.</li>
-          <li><b>Leaner:</b> the six league logos <code>GFL_*.png</code> are no longer built in — the EXE is about 1.7 MB smaller.</li>
+          <li><b>Leaner:</b> the six league logos <code>GFL_*.png</code> are no longer built in, so the EXE is about 1.7 MB smaller.</li>
         </ul>
       </div>
     </article>
@@ -50,8 +50,8 @@
       <div>
         <h2>F1 TV look, OBS and access</h2>
         <ul class="checks">
-          <li><b>Designs:</b> next to KERS, a remake of the F1 TV graphics — full names, tyres with age, interval and gap in turn, the target time like on TV.</li>
-          <li><b>OBS control on the control page</b> with selectable docks, plus Twitch chat directly — even in browsers that block the embed.</li>
+          <li><b>Designs:</b> next to KERS, a remake of the F1 TV graphics: full names, tyres with age, interval and gap in turn, the target time like on TV.</li>
+          <li><b>OBS control on the control page</b> with selectable docks, plus Twitch chat directly, even in browsers that block the embed.</li>
           <li><b>Access by code</b> for every device except this PC, with device and IP blocks.</li>
           <li><b>Team championship and your own points</b> per championship file.</li>
           <li><b>Hot lap cards stay put:</b> after the line the time stays for 5 s. And no more made-up purple S3.</li>
@@ -66,9 +66,9 @@
       <div>
         <h2>Rebuilt in C++</h2>
         <ul class="checks">
-          <li><b>One program instead of two:</b> the server runs in the same process as the HUD — no console window any more, the log is on the control panel instead.</li>
+          <li><b>One program instead of two:</b> the server runs in the same process as the HUD. No console window any more, the log is on the control panel instead.</li>
           <li><b>One file, a quarter of the size:</b> about 56 MB instead of 232 MB with 0.2.6, native C++ with Qt.</li>
-          <li><b>The server starts along with it</b>, and no browser opens on its own any more — the buttons on the control panel open control and settings.</li>
+          <li><b>The server starts along with it</b>, and no browser opens on its own any more. The control page and settings open from buttons on the control panel.</li>
           <li><b>One source on the UDP port:</b> if a second server is still running, the control panel says “port in use” instead of two programs sharing the packets.</li>
           <li><b>The track map stays</b> when switching from qualifying to the race.</li>
         </ul>

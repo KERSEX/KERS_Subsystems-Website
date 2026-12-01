@@ -25,11 +25,11 @@
 <meta property="og:image" content="https://kersex.github.io/KERS_Subsystems-Website/assets/img/vorschau-de.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="KERS Subsystems — Live-Telemetrie-Overlay für F1 26 mit Timing Tower und VirtualCam">
+<meta property="og:image:alt" content="KERS Subsystems: Telemetrie-Overlay für F1 26 mit Timing Tower und VirtualCam">
 <meta name="twitter:card" content="summary_large_image">
 
 <link rel="preload" href="assets/fonts/Teko.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/site.css?v=27">
+<link rel="stylesheet" href="assets/css/site.css?v=28">
 <script>
 // Vor dem ersten Anstrich: .js schaltet die Einblend-Animationen frei, und wer
 // die Seite in der falschen Sprache aufruft, wird gleich hier umgeleitet - so
@@ -72,10 +72,10 @@ document.documentElement.className += " js";
         <button class="gruppe-knopf" type="button" aria-expanded="false" aria-controls="g-overlay">Overlay
           <svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
         <div class="gruppe-panel" id="g-overlay">
-          <a href="virtualcam.html"><b>VirtualCam <span class="etikett">Neu</span></b><small>Bild-im-Bild mit eigener 3D-Kamera — live im Browser</small></a>
+          <a href="virtualcam.html"><b>VirtualCam <span class="etikett">Neu</span></b><small>Bild-im-Bild mit eigener 3D-Kamera, im Browser ausprobieren</small></a>
           <a href="besonders.html"><b>Was es ausmacht</b><small>Battle-Prognose, Kamera per Tipp, Vorhersagen</small></a>
           <a href="bausteine.html"><b>Bausteine</b><small>Alle Teile des Overlays einzeln erklärt</small></a>
-          <a href="layout.html"><b>Layout & Designs</b><small>Ankerpunkte, Größe, Ebene — KERS oder F1 TV</small></a>
+          <a href="layout.html"><b>Layout & Designs</b><small>Ankerpunkte, Größe, Ebene und die zwei Designs</small></a>
         </div>
       </div>
       <a href="regie.html">Regie</a>
@@ -92,7 +92,7 @@ document.documentElement.className += " js";
       </div>
       <a href="leaks.html">Leaks</a>
       <span class="menu-rechts">
-        <a class="stand" href="versionen.html" title="Aktuelle Version — was neu ist">v0.3.3</a>
+        <a class="stand" href="versionen.html" title="Aktuelle Version: was neu ist">v0.3.3</a>
         <a class="sprachwahl" href="en/start.html" id="sprachwahl"
            title="Switch to English" lang="en">EN</a>
         <a class="btn btn-sm" href="https://github.com/KERSEX/KERS_Overlay/releases/latest/download/KERS_Subsystems.exe">Download</a>
@@ -118,9 +118,9 @@ document.documentElement.className += " js";
     <ol class="steps">
       <li>
         <h3>Herunterladen</h3>
-        <p>Die <code>KERS_Subsystems.exe</code> in einen eigenen Ordner legen — der Knopf oben lädt sie direkt.
-           Keine Installation. Beim ersten Start entsteht daneben ein Ordner <code>data\</code> —
-           dort liegen deine Einstellungen, Fensterlage, WM-Stände, eigenen Layouts, die selbst
+        <p>Die <code>KERS_Subsystems.exe</code> in einen eigenen Ordner legen. Der Knopf oben lädt sie direkt.
+           Keine Installation. Beim ersten Start entsteht daneben ein Ordner <code>data\</code>.
+           Dort liegen deine Einstellungen, Fensterlage, WM-Stände, eigenen Layouts, die selbst
            gefahrenen Streckenkonturen samt Boxengasse, die Aufzeichnungen und in <code>data\logos</code> deine eigenen Logos.</p>
       </li>
       <li>
@@ -137,38 +137,38 @@ document.documentElement.className += " js";
            sich. Damit im Overlay Namen statt Platzhalter stehen, muss auch bei den anderen in der Lobby
            <em>Spielernamen</em> auf <b>An</b> stehen. Wer seine Telemetrie zusätzlich von
            <em>Eingeschränkt</em> auf <b>Öffentlich</b> stellt, liefert auch das, was Onboard und
-           Reifenanzeige brauchen — nötig ist das nicht, das Overlay läuft auch ohne.</p>
+           Reifenanzeige brauchen. Nötig ist das nicht, das Overlay läuft auch ohne.</p>
       </li>
       <li>
         <h3>Starten</h3>
-        <p>EXE öffnen — Schaltbrett, HUD und Server gehen zusammen auf. Nichts zu drücken.</p>
+        <p>EXE öffnen. Schaltbrett, HUD und Server gehen zusammen auf, sonst ist nichts zu tun.</p>
         <p class="urls-note"><b>Beim ersten Start</b> fragt die Windows-Firewall, ob das Programm im
            Netzwerk erreichbar sein darf. Für Regie und Settings vom Handy oder zweiten PC
-           <b>Private Netzwerke</b> erlauben — nur am eigenen Rechner geht es auch ohne.</p>
+           <b>Private Netzwerke</b> erlauben. Wer nur am eigenen Rechner arbeitet, braucht das nicht.</p>
         <p class="urls-note"><b>Mehrere Monitore?</b> Im Schaltbrett unter <em>Bildschirm</em> den Monitor
-           fürs HUD wählen — es legt sich bildschirmfüllend darauf und erscheint beim nächsten Start
+           fürs HUD wählen. Es legt sich bildschirmfüllend darauf und erscheint beim nächsten Start
            wieder dort.</p>
       </li>
       <li>
         <h3>Einrichten</h3>
-        <p>Zwei Seiten im Browser — im Schaltbrett je ein Knopf, oder direkt aufgerufen,
+        <p>Zwei Seiten im Browser. Im Schaltbrett gibt es für beide einen Knopf, oder du rufst sie direkt auf,
            sobald der Server läuft:</p>
         <div class="urls">
           <div><code>/regie</code><span>Das ganze Feld, Kamera-Tipp, Kamera setzen, die Einblendungen, VirtualCam und OBS</span></div>
           <div><code>/settings</code><span>Design, Branding, Farben, Deckkraft, Sichtbarkeit, Layout, WM-Punkte, VirtualCam, OBS</span></div>
         </div>
         <p class="urls-note"><b>Vom Handy, Tablet oder zweiten PC</b> fragt die Seite beim ersten Aufruf
-           nach einem Code — er steht im Schaltbrett unter <em>Zugriff</em>. Einmal eingegeben, bleibt
+           nach einem Code. Er steht im Schaltbrett unter <em>Zugriff</em>. Einmal eingegeben, bleibt
            das Gerät freigegeben.</p>
-        <p class="urls-note">Das Overlay selbst wird nicht im Browser aufgerufen — es läuft im HUD-Fenster
+        <p class="urls-note">Das Overlay selbst wird nicht im Browser aufgerufen. Es läuft im HUD-Fenster
            und für die Aufnahme im OBS-Fenster.</p>
       </li>
     </ol>
 
     <div class="callout">
       <b>Selbst-Update.</b> Beim Start sieht das Programm still nach, ob es eine neuere Version gibt.
-      Der Download wird gegen Größe und SHA-256 geprüft, bevor er die laufende Datei ersetzt —
-      die alte bleibt als Rückfallebene liegen, bis die neue einmal gestartet ist.
+      Der Download wird gegen Größe und SHA-256 geprüft, bevor er die laufende Datei ersetzt.
+      Die alte bleibt als Rückfallebene liegen, bis die neue einmal gestartet ist.
       Eine bestimmte Version wählst du im Schaltbrett gezielt aus.
     </div>
     <div class="callout" id="update">
@@ -186,7 +186,7 @@ document.documentElement.className += " js";
     <div class="foot-raster">
       <div>
         <a class="foot-brand" href="index.html"><img src="assets/img/logo.png" alt="" width="24" height="24"> KERS Subsystems</a>
-        <p class="foot-text">Ein Live-Telemetrie-Overlay für F1 26 — kostenlos, quelloffen und gebaut mit denen, die es benutzen.</p>
+        <p class="foot-text">Telemetrie-Overlay für F1 26. Kostenlos, quelloffen, entwickelt zusammen mit der Community im Discord.</p>
         <a class="stand foot-stand" href="versionen.html">Version v0.3.3</a>
       </div>
       <div>
@@ -228,6 +228,6 @@ document.documentElement.className += " js";
   </div>
 </footer>
 
-<script src="assets/js/site.js?v=27"></script>
+<script src="assets/js/site.js?v=28"></script>
 </body>
 </html>
