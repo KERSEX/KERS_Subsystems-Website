@@ -300,17 +300,17 @@ h1{font-weight:700;letter-spacing:-.02em;line-height:1.1;font-size:clamp(2.1rem,
 .demo-caption a:hover{text-decoration:underline}
 
 /* Die VirtualCam im Kopfbereich: liegt vor dem Tower wie im echten HUD unten links. */
-.hero-vcam{position:absolute;left:2%;bottom:-11%;width:min(52%,340px);z-index:8;
+.hero-vcam{position:absolute;right:0;bottom:-11%;width:min(52%,340px);z-index:8;
   filter:drop-shadow(0 26px 40px rgba(0,0,0,.65))}
 .hero-vcam .vc{box-shadow:0 0 0 1px rgba(0,0,0,.5)}
-.hero-vcam-text{position:absolute;left:0;top:calc(100% + .55rem);display:inline-flex;align-items:center;gap:.45rem;white-space:nowrap;
+.hero-vcam-text{position:absolute;right:0;top:calc(100% + .55rem);display:inline-flex;align-items:center;gap:.45rem;white-space:nowrap;
   font-size:.74rem;font-weight:600;letter-spacing:.3px;color:var(--muted);text-decoration:none;transition:color .2s}
 .hero-vcam-text b{color:#fff}
 .hero-vcam-text:hover,.hero-vcam-text:focus-visible{color:#fff}
 .hero-vcam-text i{font-style:normal;color:var(--accent);transition:transform .25s var(--weich)}
 .hero-vcam-text:hover i{transform:translateX(3px)}
 /* Die Unterschrift steht rechts neben der VirtualCam, nicht hinter ihr. */
-.hero-demo>.demo-caption{text-align:right;padding:0 .4rem 0 58%}
+.hero-demo>.demo-caption{text-align:left;padding:0 58% 0 .4rem}
 
 /* ── Abschnitte ───────────────────────────────────────────────────────────── */
 .sec{padding:5rem 0;position:relative}
@@ -899,7 +899,7 @@ h3{font-weight:600;font-size:1.05rem;line-height:1.35;margin-bottom:.4rem}
   .ways,.ways.drei{grid-template-columns:1fr}
   .tower{transform:none}
   .hero{padding:8.5rem 0 4.5rem}
-  .hero-vcam{position:relative;left:auto;bottom:auto;width:min(100%,420px);margin:1.6rem 0 2.2rem auto}
+  .hero-vcam{position:relative;left:auto;right:auto;bottom:auto;width:min(100%,420px);margin:1.6rem 0 2.2rem auto}
   .hero-demo>.demo-caption{text-align:center;padding:0}
   .vorschau-raster{grid-template-columns:1fr}
   .version{grid-template-columns:1fr;gap:1rem}
