@@ -29,7 +29,7 @@
 <meta name="twitter:card" content="summary_large_image">
 
 <link rel="preload" href="assets/fonts/Teko.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/site.css?v=30">
+<link rel="stylesheet" href="assets/css/site.css?v=31">
 <script>
 // Vor dem ersten Anstrich: .js schaltet die Einblend-Animationen frei, und wer
 // die Seite in der falschen Sprache aufruft, wird gleich hier umgeleitet - so
@@ -78,9 +78,16 @@ document.documentElement.className += " js";
           <a href="layout.html"><b>Layout & Designs</b><small>Ankerpunkte, Größe, Ebene und die zwei Designs</small></a>
         </div>
       </div>
-      <a href="regie.html">Regie</a>
-      <a href="builder.html">Builder</a>
-      <a href="obs.html">OBS</a>
+      <div class="gruppe">
+        <button class="gruppe-knopf" type="button" aria-expanded="false" aria-controls="g-werkzeuge">Werkzeuge
+          <svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+        <div class="gruppe-panel" id="g-werkzeuge">
+          <a href="regie.html"><b>Regie</b><small>Einblendungen, Kamera und OBS steuern, auch vom Handy</small></a>
+          <a href="obs.html"><b>Aufnahme & Stream</b><small>Eigenes Fenster, Fensteraufnahme, Farbschlüssel</small></a>
+          <a href="builder.html"><b>Design Builder</b><small>Farben, Schriften und Lage im Browser zusammenstellen</small></a>
+          <a href="leaks.html"><b>Leaks</b><small>Was gerade entsteht</small></a>
+        </div>
+      </div>
       <div class="gruppe" data-aktiv>
         <button class="gruppe-knopf" type="button" aria-expanded="false" aria-controls="g-hilfe">Hilfe
           <svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
@@ -90,7 +97,6 @@ document.documentElement.className += " js";
           <a href="versionen.html"><b>Versionen</b><small>Was in welcher Version dazugekommen ist</small></a>
         </div>
       </div>
-      <a href="leaks.html">Leaks</a>
       <span class="menu-rechts">
         <a class="stand" href="versionen.html" title="Aktuelle Version: was neu ist">v0.3.3</a>
         <a class="sprachwahl" href="en/technik.html" id="sprachwahl"
@@ -111,10 +117,18 @@ document.documentElement.className += " js";
   </div>
 </section>
 
-<!-- ══════════════ TECHNIK ══════════════ -->
-<section class="sec" id="technik">
-  <div class="wrap">
+<nav class="seitennav" aria-label="Auf dieser Seite">
+  <div class="wrap seitennav-in">
+    <span class="seitennav-titel">Auf dieser Seite</span>
+    <a href="#aufbau">Aufbau</a>
+    <a href="#eckdaten">Eckdaten</a>
+    <a href="#hilfe">Fehlersuche</a>
+  </div>
+</nav>
 
+<section class="sec" id="aufbau" data-nav="Aufbau">
+  <div class="wrap">
+    <h2>Aufbau</h2>
     <div class="tech">
       <div class="tech-flow">
         <div class="node"><b>F1 26</b><span>UDP · Port 20777</span></div>
@@ -127,115 +141,156 @@ document.documentElement.className += " js";
           <div><b>Regie &amp; Settings</b><span>im Browser, auch vom Handy</span></div>
         </div>
       </div>
-
-      <dl class="specs">
-        <div><dt>Spiel</dt><dd>F1 26, UDP-Format „2026". Ältere Titel senden ein anderes Format und werden nicht gelesen.</dd></div>
-        <div><dt>Ports</dt><dd><code>5100</code> Weboberfläche · <code>20777</code> Telemetrie</dd></div>
-        <div><dt>Programm</dt><dd>Eine EXE mit rund <span data-gen="groesse">56</span>&nbsp;MB, C++20 und Qt&nbsp;6, statisch gelinkt. Kein Python, kein Chromium, keine DLLs daneben. Server und HUD laufen im selben Prozess.</dd></div>
-        <div><dt>Darstellung</dt><dd>Die QML-Szene, direkt aus der EXE. Die Renderer-Auswahl aus 0.2.x gibt es nicht mehr.</dd></div>
-        <div><dt>VirtualCam</dt><dd>Ein eigener kleiner 3D-Zeichner über Qt Quick (QRhi, unter Windows Direct3D&nbsp;11): ein Netz für die Strecke, eins für das Auto, das für das ganze Feld in einem Rutsch gezeichnet wird. Bewusst kein Qt Quick 3D, denn das gibt es nur unter GPLv3. Gerechnet wird im Bildtakt des Monitors, die Bildrate lässt sich begrenzen.</dd></div>
-        <div><dt>Renderrate</dt><dd>10 bis 120&nbsp;Hz. Das Spiel sendet höchstens 60 Pakete/s; darüber laufen nur noch die weichen Zähler flüssiger.</dd></div>
-        <div><dt>Quellcode</dt><dd>C++20 mit Qt 6.11. <code>packaging\build.bat</code> baut die EXE; vierzehn Testreihen decken alles vom Parser bis zum Updater ab, vom Zugriffsschutz über die OBS-Anbindung bis zur Auto-Regie der VirtualCam. Gegen die alte Version in Python abgeglichen über je rund 20.000 Pakete aus Rennen und Quali, ohne Abweichung.</dd></div>
-        <div><dt>Zugriff</dt><dd>Nur dieser PC kommt ohne Weiteres an Regie, Einstellungen und Kamera-Tasten. Jedes andere Gerät gibt einmal den 6-stelligen Code aus dem Schaltbrett ein; Geräte und IPs lassen sich sperren, nach fünf Fehlversuchen gibt es 60&nbsp;s Pause. Fremde Webseiten im Browser dieses PCs kommen nicht an den Server.</dd></div>
-        <div><dt>Schnittstelle</dt><dd><code>/api/live</code> liefert je Fahrer auch Höhe und Fahrtrichtung (<code>pos_y</code>, <code>heading</code>), Positionen auf den Zentimeter und mit <code>session.motion_t</code>, wann das Motion-Paket kam. Daraus rechnet die VirtualCam.</dd></div>
-        <div><dt>Updates</dt><dd>Beim Start sieht das Programm nach einer neueren Version. Installiert wird nur, was GitHub mit SHA-256-Prüfsumme liefert; die alte Datei bleibt als Rückfallebene liegen.</dd></div>
-        <div><dt>Deine Daten</dt><dd>Alles Persönliche liegt in <code>data\</code> neben der EXE. Einstellungen, WM-Stände und Fensterlage aus 0.2.x werden unverändert weiterbenutzt; gelernte Strecken samt Boxengasse stehen in <code>data\tracks.json</code>, eigene Logos in <code>data\logos</code>. Die EXE selbst enthält keine.</dd></div>
-        <div><dt>Lizenzen</dt><dd>Der eigene Quellcode steht unter MIT. In der EXE steckt statisch gelinkt Qt&nbsp;6 (LGPL-3.0); weil alles offen liegt, lässt sie sich mit einer anderen Qt-Version neu bauen.</dd></div>
-      </dl>
     </div>
   </div>
 </section>
-<!-- ══════════════ HILFE ══════════════ -->
-<section class="sec alt" id="hilfe">
-  <div class="wrap narrow">
-    <h2>Fehlersuche</h2>
 
-    <div class="faq">
-      <details>
-        <summary>Es kommt nichts an.</summary>
-        <p>Die Statuszeile im Schaltbrett zeigt getrennt an, ob der Server läuft und ob UDP-Pakete
-           ankommen. Sendet das Spiel ein anderes Format als 2026, kommen zwar Pakete an, werden aber
-           nicht gelesen. Beim Testen darf außerdem nur <em>eine</em> Quelle auf Port 20777 senden,
-           entweder das Spiel oder ein Testsender, sonst mischen sich die Daten.</p>
-      </details>
-      <details>
-        <summary>Das HUD liegt hinter dem Spiel.</summary>
-        <p>Im randlosen Vollbild schiebt sich das Spiel manchmal nach vorn. Das HUD meldet sich alle
-           zwei Sekunden von selbst wieder oben an. Hilft das nicht, läuft das Spiel meist im echten
-           Vollbild. Fürs Bild im Stream ist ohnehin das OBS-Fenster zuständig, und das läuft davon
-           unberührt weiter.</p>
-      </details>
-      <details>
-        <summary>OBS findet das Fenster nicht.</summary>
-        <p>Gesucht ist <code>[KERS_Subsystems]: KERS OBS</code>, nicht das HUD-Fenster. Willst du doch das
-           HUD selbst aufnehmen, muss <em>In OBS auffindbar</em> im Schaltbrett an: das HUD läuft sonst
-           als Werkzeugfenster, und genau die wirft OBS aus seiner Liste. Der Preis ist ein Eintrag in
-           der Taskleiste, denn beides hängt an derselben Eigenschaft.</p>
-      </details>
-      <details>
-        <summary>Ich bekomme das HUD nicht mit der Maus zu fassen.</summary>
-        <p>Ab Werk ist es gesperrt. Genau das lässt die Klicks zum Spiel durch. Zum Verschieben erst
-           im Schaltbrett oder über das Symbol im Infobereich entsperren.</p>
-      </details>
-      <details>
-        <summary>Das Schaltbrett meldet „Port belegt".</summary>
-        <p>Auf 5100 oder 20777 läuft schon etwas, meist noch eine alte 0.2.x oder ein zweites
-           KERS. Den UDP-Port belegt der Server allein, damit sich nicht zwei Programme die Pakete des
-           Spiels teilen. Das andere Programm beenden, dann im Schaltbrett <b>Start Server</b>.</p>
-      </details>
-      <details>
-        <summary>Das Handy erreicht die Regie nicht.</summary>
-        <p>Beim ersten Start fragt die Windows-Firewall, ob das Programm im Netzwerk erreichbar sein
-           darf. Wurde dort abgelehnt, in den Firewall-Einstellungen <code>KERS_Subsystems.exe</code>
-           für <em>Private Netzwerke</em> freigeben. Am eigenen Rechner geht es auch ohne.</p>
-      </details>
-      <details>
-        <summary>Das Handy zeigt „KERS Subsystems — Code“.</summary>
-        <p>Das Gerät ist noch nicht freigegeben: den 6-stelligen Code aus dem Schaltbrett eingeben
-           (<em>Zugriff</em>). Danach bleibt es freigegeben. Steht dort „gesperrt“, das Gerät im
-           Schaltbrett unter <em>Geräte …</em> wieder freigeben.</p>
-      </details>
-      <details>
-        <summary>Die OBS-Karte in der Regie bleibt „getrennt“.</summary>
-        <p>In OBS den WebSocket-Server einschalten (<em>Werkzeuge → WebSocket-Server-Einstellungen</em>,
-           Port 4455). Verlangt OBS ein Passwort, trägst du es in <code>/settings</code> unter
-           <em>OBS-Steuerung</em> ein. Läuft OBS auf einem anderen PC, gehört dort auch dessen Adresse hin.</p>
-      </details>
-      <details>
-        <summary>Die VirtualCam bleibt aus.</summary>
-        <p>Erst in der Regie nachsehen, ob <em>Bild-im-Bild</em> an ist. Ansonsten blendet sie sich mit
-           Absicht aus, wenn das Spiel kein Kamera-Auto meldet oder alles in der Nähe des Spielbilds
-           fährt. Sie soll nie doppelt zeigen, was das Spiel ohnehin zeigt. Wie groß diese Zone ist,
-           steht in <code>/settings</code> unter <em>VirtualCam › Spielkamera im Stream</em>;
-           <em>Ignorieren</em> schaltet die Sperre ab. Mehr dazu auf der Seite zur <a href="virtualcam.html">VirtualCam</a>.</p>
-      </details>
-      <details>
-        <summary>Das HUD landet auf dem falschen Monitor.</summary>
-        <p>Im Schaltbrett unter <em>Bildschirm</em> den Monitor wählen. Das HUD legt sich
-           bildschirmfüllend darauf und sperrt sich. Gleiche Modelle unterscheidet die Lage zum
-           Hauptbildschirm (links, rechts, oben, unten). Beim nächsten Start erscheint es wieder dort.</p>
-      </details>
-      <details>
-        <summary>Mein eigenes Logo taucht nicht auf.</summary>
-        <p>Eigene Logos gehören in <code>data\logos</code> neben der EXE, als PNG, JPG, WebP, GIF oder SVG.
-           In den Einstellungen stehen sie unter <em>Branding › Logo im Tower</em> neben den
-           mitgelieferten; <em>Logos-Ordner öffnen</em> springt direkt hin. Heißt eine Datei wie ein
-           mitgeliefertes Logo, gilt die eigene. Läuft das HUD auf einem zweiten PC, braucht es die Datei dort auch.</p>
-      </details>
-      <details>
-        <summary>Auf der Trackmap fehlt die Boxengasse.</summary>
-        <p>Die lernt KERS bei der ersten Durchfahrt eines Autos, also bei einem Boxenstopp oder einer
-           Durchfahrtsstrafe; wer in der Garage startet, zählt nicht. Danach liegt sie mit der Strecke in
-           <code>data\tracks.json</code> und steht auf der Trackmap und in der VirtualCam.</p>
-      </details>
-      <details>
-        <summary>Wo sehe ich, was das Programm meldet?</summary>
-        <p>Im Schaltbrett unter <b>Log</b>. Dort steht, was Server und HUD melden, also das, was
-           früher im Konsolenfenster des Servers stand. Dieselben Zeilen landen in
-           <code>data\kers.log</code>; die Datei hilft auch im Discord weiter.</p>
-      </details>
+<section class="sec" id="eckdaten" data-nav="Eckdaten">
+  <div class="wrap bloecke">
+    <h2>Eckdaten</h2>
+    <div class="block">
+      <h3 class="block-titel">Programm</h3>
+      <div class="block-inhalt">
+        <dl class="specs">
+          <div><dt>Spiel</dt><dd>F1 26, UDP-Format „2026“. Ältere Titel senden ein anderes Format und werden nicht gelesen.</dd></div>
+          <div><dt>Programm</dt><dd>Eine EXE mit rund <span data-gen="groesse">56</span>&nbsp;MB, C++20 und Qt&nbsp;6, statisch gelinkt. Kein Python, kein Chromium, keine DLLs daneben. Server und HUD laufen im selben Prozess.</dd></div>
+          <div><dt>Darstellung</dt><dd>Die QML-Szene, direkt aus der EXE. Die Renderer-Auswahl aus 0.2.x gibt es nicht mehr.</dd></div>
+          <div><dt>Renderrate</dt><dd>10 bis 120&nbsp;Hz. Das Spiel sendet höchstens 60 Pakete/s; darüber laufen nur noch die weichen Zähler flüssiger.</dd></div>
+          <div><dt>VirtualCam</dt><dd>Ein eigener kleiner 3D-Zeichner über Qt Quick (QRhi, unter Windows Direct3D&nbsp;11): ein Netz für die Strecke, eins für das Auto, das für das ganze Feld in einem Rutsch gezeichnet wird. Bewusst kein Qt Quick 3D, denn das gibt es nur unter GPLv3. Gerechnet wird im Bildtakt des Monitors, die Bildrate lässt sich begrenzen.</dd></div>
+        </dl>
+      </div>
     </div>
+    <div class="block">
+      <h3 class="block-titel">Netzwerk &amp; Zugriff</h3>
+      <div class="block-inhalt">
+        <dl class="specs">
+          <div><dt>Ports</dt><dd><code>5100</code> Weboberfläche · <code>20777</code> Telemetrie</dd></div>
+          <div><dt>Zugriff</dt><dd>Nur dieser PC kommt ohne Weiteres an Regie, Einstellungen und Kamera-Tasten. Jedes andere Gerät gibt einmal den 6-stelligen Code aus dem Schaltbrett ein; Geräte und IPs lassen sich sperren, nach fünf Fehlversuchen gibt es 60&nbsp;s Pause. Fremde Webseiten im Browser dieses PCs kommen nicht an den Server.</dd></div>
+          <div><dt>Schnittstelle</dt><dd><code>/api/live</code> liefert je Fahrer auch Höhe und Fahrtrichtung (<code>pos_y</code>, <code>heading</code>), Positionen auf den Zentimeter und mit <code>session.motion_t</code>, wann das Motion-Paket kam. Daraus rechnet die VirtualCam.</dd></div>
+        </dl>
+      </div>
+    </div>
+    <div class="block">
+      <h3 class="block-titel">Daten &amp; Quellcode</h3>
+      <div class="block-inhalt">
+        <dl class="specs">
+          <div><dt>Deine Daten</dt><dd>Alles Persönliche liegt in <code>data\</code> neben der EXE. Einstellungen, WM-Stände und Fensterlage aus 0.2.x werden unverändert weiterbenutzt; gelernte Strecken samt Boxengasse stehen in <code>data\tracks.json</code>, eigene Logos in <code>data\logos</code>. Die EXE selbst enthält keine.</dd></div>
+          <div><dt>Updates</dt><dd>Beim Start sieht das Programm nach einer neueren Version. Installiert wird nur, was GitHub mit SHA-256-Prüfsumme liefert; die alte Datei bleibt als Rückfallebene liegen.</dd></div>
+          <div><dt>Quellcode</dt><dd>C++20 mit Qt 6.11. <code>packaging\build.bat</code> baut die EXE; vierzehn Testreihen decken alles vom Parser bis zum Updater ab, vom Zugriffsschutz über die OBS-Anbindung bis zur Auto-Regie der VirtualCam. Gegen die alte Version in Python abgeglichen über je rund 20.000 Pakete aus Rennen und Quali, ohne Abweichung.</dd></div>
+          <div><dt>Lizenzen</dt><dd>Der eigene Quellcode steht unter MIT. In der EXE steckt statisch gelinkt Qt&nbsp;6 (LGPL-3.0); weil alles offen liegt, lässt sie sich mit einer anderen Qt-Version neu bauen.</dd></div>
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
 
+<section class="sec alt" id="hilfe" data-nav="Fehlersuche">
+  <div class="wrap bloecke">
+    <h2>Fehlersuche</h2>
+    <div class="block">
+      <h3 class="block-titel">Verbindung</h3>
+      <div class="block-inhalt">
+        <div class="faq">
+          <details>
+            <summary>Es kommt nichts an.</summary>
+            <p>Die Statuszeile im Schaltbrett zeigt getrennt an, ob der Server läuft und ob UDP-Pakete
+               ankommen. Sendet das Spiel ein anderes Format als 2026, kommen zwar Pakete an, werden aber
+               nicht gelesen. Beim Testen darf außerdem nur <em>eine</em> Quelle auf Port 20777 senden,
+               entweder das Spiel oder ein Testsender, sonst mischen sich die Daten.</p>
+          </details>
+          <details>
+            <summary>Das Schaltbrett meldet „Port belegt“.</summary>
+            <p>Auf 5100 oder 20777 läuft schon etwas, meist noch eine alte 0.2.x oder ein zweites
+               KERS. Den UDP-Port belegt der Server allein, damit sich nicht zwei Programme die Pakete des
+               Spiels teilen. Das andere Programm beenden, dann im Schaltbrett <b>Start Server</b>.</p>
+          </details>
+          <details>
+            <summary>Das Handy erreicht die Regie nicht.</summary>
+            <p>Beim ersten Start fragt die Windows-Firewall, ob das Programm im Netzwerk erreichbar sein
+               darf. Wurde dort abgelehnt, in den Firewall-Einstellungen <code>KERS_Subsystems.exe</code>
+               für <em>Private Netzwerke</em> freigeben. Am eigenen Rechner geht es auch ohne.</p>
+          </details>
+          <details>
+            <summary>Das Handy zeigt „KERS Subsystems — Code“.</summary>
+            <p>Das Gerät ist noch nicht freigegeben: den 6-stelligen Code aus dem Schaltbrett eingeben
+               (<em>Zugriff</em>). Danach bleibt es freigegeben. Steht dort „gesperrt“, das Gerät im
+               Schaltbrett unter <em>Geräte …</em> wieder freigeben.</p>
+          </details>
+          <details>
+            <summary>Die OBS-Karte in der Regie bleibt „getrennt“.</summary>
+            <p>In OBS den WebSocket-Server einschalten (<em>Werkzeuge → WebSocket-Server-Einstellungen</em>,
+               Port 4455). Verlangt OBS ein Passwort, trägst du es in <code>/settings</code> unter
+               <em>OBS-Steuerung</em> ein. Läuft OBS auf einem anderen PC, gehört dort auch dessen Adresse hin.</p>
+          </details>
+        </div>
+      </div>
+    </div>
+    <div class="block">
+      <h3 class="block-titel">Fenster &amp; Bild</h3>
+      <div class="block-inhalt">
+        <div class="faq">
+          <details>
+            <summary>Das HUD liegt hinter dem Spiel.</summary>
+            <p>Im randlosen Vollbild schiebt sich das Spiel manchmal nach vorn. Das HUD meldet sich alle
+               zwei Sekunden von selbst wieder oben an. Hilft das nicht, läuft das Spiel meist im echten
+               Vollbild. Fürs Bild im Stream ist ohnehin das OBS-Fenster zuständig, und das läuft davon
+               unberührt weiter.</p>
+          </details>
+          <details>
+            <summary>Das HUD landet auf dem falschen Monitor.</summary>
+            <p>Im Schaltbrett unter <em>Bildschirm</em> den Monitor wählen. Das HUD legt sich
+               bildschirmfüllend darauf und sperrt sich. Gleiche Modelle unterscheidet die Lage zum
+               Hauptbildschirm (links, rechts, oben, unten). Beim nächsten Start erscheint es wieder dort.</p>
+          </details>
+          <details>
+            <summary>Ich bekomme das HUD nicht mit der Maus zu fassen.</summary>
+            <p>Ab Werk ist es gesperrt. Genau das lässt die Klicks zum Spiel durch. Zum Verschieben erst
+               im Schaltbrett oder über das Symbol im Infobereich entsperren.</p>
+          </details>
+          <details>
+            <summary>OBS findet das Fenster nicht.</summary>
+            <p>Gesucht ist <code>[KERS_Subsystems]: KERS OBS</code>, nicht das HUD-Fenster. Willst du doch das
+               HUD selbst aufnehmen, muss <em>In OBS auffindbar</em> im Schaltbrett an: das HUD läuft sonst
+               als Werkzeugfenster, und genau die wirft OBS aus seiner Liste. Der Preis ist ein Eintrag in
+               der Taskleiste, denn beides hängt an derselben Eigenschaft.</p>
+          </details>
+        </div>
+      </div>
+    </div>
+    <div class="block">
+      <h3 class="block-titel">Inhalte &amp; Log</h3>
+      <div class="block-inhalt">
+        <div class="faq">
+          <details>
+            <summary>Die VirtualCam bleibt aus.</summary>
+            <p>Erst in der Regie nachsehen, ob <em>Bild-im-Bild</em> an ist. Ansonsten blendet sie sich mit
+               Absicht aus, wenn das Spiel kein Kamera-Auto meldet oder alles in der Nähe des Spielbilds
+               fährt. Sie soll nie doppelt zeigen, was das Spiel ohnehin zeigt. Wie groß diese Zone ist,
+               steht in <code>/settings</code> unter <em>VirtualCam › Spielkamera im Stream</em>;
+               <em>Ignorieren</em> schaltet die Sperre ab. Mehr dazu auf der Seite zur <a href="virtualcam.html">VirtualCam</a>.</p>
+          </details>
+          <details>
+            <summary>Mein eigenes Logo taucht nicht auf.</summary>
+            <p>Eigene Logos gehören in <code>data\logos</code> neben der EXE, als PNG, JPG, WebP, GIF oder SVG.
+               In den Einstellungen stehen sie unter <em>Branding › Logo im Tower</em> neben den
+               mitgelieferten; <em>Logos-Ordner öffnen</em> springt direkt hin. Heißt eine Datei wie ein
+               mitgeliefertes Logo, gilt die eigene. Läuft das HUD auf einem zweiten PC, braucht es die Datei dort auch.</p>
+          </details>
+          <details>
+            <summary>Auf der Trackmap fehlt die Boxengasse.</summary>
+            <p>Die lernt KERS bei der ersten Durchfahrt eines Autos, also bei einem Boxenstopp oder einer
+               Durchfahrtsstrafe; wer in der Garage startet, zählt nicht. Danach liegt sie mit der Strecke in
+               <code>data\tracks.json</code> und steht auf der Trackmap und in der VirtualCam.</p>
+          </details>
+          <details>
+            <summary>Wo sehe ich, was das Programm meldet?</summary>
+            <p>Im Schaltbrett unter <b>Log</b>. Dort steht, was Server und HUD melden, also das, was
+               früher im Konsolenfenster des Servers stand. Dieselben Zeilen landen in
+               <code>data\kers.log</code>; die Datei hilft auch im Discord weiter.</p>
+          </details>
+        </div>
+      </div>
+    </div>
     <p class="help-more">
       Alles Weitere steht in der <a href="https://github.com/KERSEX/KERS_Overlay#readme" target="_blank" rel="noopener">README des Projekts</a>
       und in den <a href="https://github.com/KERSEX/KERS_Overlay/blob/main/hud/README.md" target="_blank" rel="noopener">Technik-Notizen zum HUD</a>.
@@ -266,8 +321,8 @@ document.documentElement.className += " js";
         <h4>Werkzeuge</h4>
         <ul>
           <li><a href="regie.html">Regie</a></li>
-          <li><a href="builder.html">Design Builder</a></li>
           <li><a href="obs.html">Aufnahme & Stream</a></li>
+          <li><a href="builder.html">Design Builder</a></li>
           <li><a href="leaks.html">Leaks</a></li>
         </ul>
       </div>
@@ -292,6 +347,6 @@ document.documentElement.className += " js";
   </div>
 </footer>
 
-<script src="assets/js/site.js?v=30"></script>
+<script src="assets/js/site.js?v=31"></script>
 </body>
 </html>

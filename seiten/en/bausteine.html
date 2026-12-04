@@ -9,69 +9,93 @@
   </div>
 </section>
 
+<!-- SEITENNAV -->
 
 <section class="sec" id="bausteine">
-  <div class="wrap">
-    <div class="cards" id="cards">
+  <div class="wrap bs-liste">
       <!-- BAUSTEINE:START -->
-      <details class="card">
-        <summary><h3>Timing Tower</h3></summary>
-        <p>The running order with gap to the leader, interval, sectors, tyres and DRS. Position changes glide, penalties hang off the row as a pill.</p>
-      </details>
-      <details class="card">
-        <summary><h3>Trackmap</h3></summary>
-        <p>The circuit is recognised by its ID and the outline preloaded. Only what is missing gets learned, and what you drove yourself beats what shipped. Rotation and mirroring are remembered per circuit. Every car as a dot, the camera driver highlighted. Since 0.3.3 the pit lane is on it too. It is learned the first time a car drives through, and cars in the pits are half transparent.</p>
-      </details>
-      <details class="card">
-        <summary><h3>Meldungs-Banner</h3></summary>
-        <p>Penalties, flags, safety car and investigations queue up across one shared bar.</p>
-      </details>
-      <details class="card">
-        <summary><h3>Fastest-Lap-Banner</h3></summary>
-        <p>The purple banner when the fastest lap falls, with driver, team and time.</p>
-      </details>
-      <details class="card">
-        <summary><h3>Start-Ampel</h3></summary>
-        <p>The five start lights, in sync with the game's start procedure.</p>
-      </details>
-      <details class="card">
-        <summary><h3>Battle-Boxen</h3></summary>
-        <p>Detects groups fighting and projects when the driver behind will actually be there. Also spots an undercut during pit stops.</p>
-      </details>
-      <details class="card">
-        <summary><h3>Hotlap-Boxen</h3></summary>
-        <p>In qualifying: who is on a flying lap right now, sector by sector against the best time. After the line the time stays for 5 s, even if the next flying lap follows straight away.</p>
-      </details>
-      <details class="card">
-        <summary><h3>Lower-Third</h3></summary>
-        <p>The name tag on a camera change, with driver, team and position.</p>
-      </details>
-      <details class="card">
-        <summary><h3>Gefahrenzone</h3></summary>
-        <p>Countdown for the last safe spot: who drops out if the session ended now.</p>
-      </details>
-      <details class="card">
-        <summary><h3>Onboard</h3></summary>
-        <p>Telemetry of the camera driver: gear, revs, throttle, brake, ERS, tyre condition.</p>
-      </details>
-      <details class="card">
-        <summary><h3>Pit-Projektion</h3></summary>
-        <p>“Where would he come out?” The position the driver would fall back to if he pitted now.</p>
-      </details>
-      <details class="card">
-        <summary><h3>Boxenstopp-Karten</h3></summary>
-        <p>A live stationary timer as soon as a car is in the pit box.</p>
-      </details>
-      <details class="card">
-        <summary><h3>WM-Stand</h3></summary>
-        <p>Drivers' or teams' standings, or both in turn, from your own championship file, with your own points system. Shown on demand and switched from the control page.</p>
-      </details>
-      <details class="card">
-        <summary><h3>VirtualCam</h3></summary>
-        <p>Picture-in-picture with its own 3D camera: shows battles, overtakes and replays from elsewhere on track, never what the camera in the game is showing. Seven cameras, an auto director by importance, controllable from the control page. <a href="virtualcam.html">Try it live →</a></p>
-      </details>
+      <div class="bs-gruppe" id="g-ueberblick" data-nav="Overview">
+        <h2 class="bs-titel">Overview <span>3</span></h2>
+        <div class="bs-raster">
+          <article class="baustein" id="b-tower">
+            <h3>Timing Tower</h3>
+            <p>The running order with gap to the leader, interval, sectors, tyres and DRS. Position changes glide, penalties hang off the row as a pill.</p>
+          </article>
+          <article class="baustein" id="b-trackmap">
+            <h3>Track map</h3>
+            <p>The circuit is recognised by its ID and the outline preloaded. Only what is missing gets learned, and what you drove yourself beats what shipped. Rotation and mirroring are remembered per circuit. Every car as a dot, the camera driver highlighted. Since 0.3.3 the pit lane is on it too. It is learned the first time a car drives through, and cars in the pits are half transparent.</p>
+          </article>
+          <article class="baustein" id="b-champ">
+            <h3>Standings</h3>
+            <p>Drivers' or teams' standings, or both in turn, from your own championship file, with your own points system. Shown on demand and switched from the control page.</p>
+          </article>
+        </div>
+      </div>
+      <div class="bs-gruppe" id="g-rennen" data-nav="Race">
+        <h2 class="bs-titel">Race <span>4</span></h2>
+        <div class="bs-raster">
+          <article class="baustein" id="b-lights">
+            <h3>Start lights</h3>
+            <p>The five start lights, in sync with the game's start procedure.</p>
+          </article>
+          <article class="baustein" id="b-battles">
+            <h3>Battle boxes</h3>
+            <p>Detects groups fighting and projects when the driver behind will actually be there. Also spots an undercut during pit stops.</p>
+          </article>
+          <article class="baustein" id="b-pitproj">
+            <h3>Pit projection</h3>
+            <p>“Where would he come out?” The position the driver would fall back to if he pitted now.</p>
+          </article>
+          <article class="baustein" id="b-pitcards">
+            <h3>Pit stop cards</h3>
+            <p>A live stationary timer as soon as a car is in the pit box.</p>
+          </article>
+        </div>
+      </div>
+      <div class="bs-gruppe" id="g-quali" data-nav="Qualifying">
+        <h2 class="bs-titel">Qualifying <span>2</span></h2>
+        <div class="bs-raster">
+          <article class="baustein" id="b-hotlaps">
+            <h3>Hot lap boxes</h3>
+            <p>In qualifying: who is on a flying lap right now, sector by sector against the best time. After the line the time stays for 5 s, even if the next flying lap follows straight away.</p>
+          </article>
+          <article class="baustein" id="b-danger">
+            <h3>Danger zone</h3>
+            <p>Countdown for the last safe spot: who drops out if the session ended now.</p>
+          </article>
+        </div>
+      </div>
+      <div class="bs-gruppe" id="g-einblendungen" data-nav="Cut-ins">
+        <h2 class="bs-titel">Cut-ins <span>3</span></h2>
+        <div class="bs-raster">
+          <article class="baustein" id="b-racemsg">
+            <h3>Race control banner</h3>
+            <p>Penalties, flags, safety car and investigations queue up across one shared bar.</p>
+          </article>
+          <article class="baustein" id="b-flbanner">
+            <h3>Fastest lap banner</h3>
+            <p>The purple banner when the fastest lap falls, with driver, team and time.</p>
+          </article>
+          <article class="baustein" id="b-lowerthird">
+            <h3>Lower third</h3>
+            <p>The name tag on a camera change, with driver, team and position.</p>
+          </article>
+        </div>
+      </div>
+      <div class="bs-gruppe" id="g-kamera" data-nav="Camera">
+        <h2 class="bs-titel">Camera <span>2</span></h2>
+        <div class="bs-raster">
+          <article class="baustein" id="b-onboard">
+            <h3>Onboard</h3>
+            <p>Telemetry of the camera driver: gear, revs, throttle, brake, ERS, tyre condition.</p>
+          </article>
+          <article class="baustein" id="b-virtualcam">
+            <h3>VirtualCam</h3>
+            <p>Picture-in-picture with its own 3D camera: shows battles, overtakes and replays from elsewhere on track, never what the camera in the game is showing. Seven cameras, an auto director by importance, controllable from the control page. <a href="virtualcam.html">Try it live →</a></p>
+          </article>
+        </div>
+      </div>
       <!-- BAUSTEINE:ENDE -->
-    </div>
   </div>
 </section>
 

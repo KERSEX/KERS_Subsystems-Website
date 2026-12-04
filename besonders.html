@@ -29,7 +29,7 @@
 <meta name="twitter:card" content="summary_large_image">
 
 <link rel="preload" href="assets/fonts/Teko.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/site.css?v=30">
+<link rel="stylesheet" href="assets/css/site.css?v=31">
 <script>
 // Vor dem ersten Anstrich: .js schaltet die Einblend-Animationen frei, und wer
 // die Seite in der falschen Sprache aufruft, wird gleich hier umgeleitet - so
@@ -78,9 +78,16 @@ document.documentElement.className += " js";
           <a href="layout.html"><b>Layout & Designs</b><small>Ankerpunkte, Größe, Ebene und die zwei Designs</small></a>
         </div>
       </div>
-      <a href="regie.html">Regie</a>
-      <a href="builder.html">Builder</a>
-      <a href="obs.html">OBS</a>
+      <div class="gruppe">
+        <button class="gruppe-knopf" type="button" aria-expanded="false" aria-controls="g-werkzeuge">Werkzeuge
+          <svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+        <div class="gruppe-panel" id="g-werkzeuge">
+          <a href="regie.html"><b>Regie</b><small>Einblendungen, Kamera und OBS steuern, auch vom Handy</small></a>
+          <a href="obs.html"><b>Aufnahme & Stream</b><small>Eigenes Fenster, Fensteraufnahme, Farbschlüssel</small></a>
+          <a href="builder.html"><b>Design Builder</b><small>Farben, Schriften und Lage im Browser zusammenstellen</small></a>
+          <a href="leaks.html"><b>Leaks</b><small>Was gerade entsteht</small></a>
+        </div>
+      </div>
       <div class="gruppe">
         <button class="gruppe-knopf" type="button" aria-expanded="false" aria-controls="g-hilfe">Hilfe
           <svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
@@ -90,7 +97,6 @@ document.documentElement.className += " js";
           <a href="versionen.html"><b>Versionen</b><small>Was in welcher Version dazugekommen ist</small></a>
         </div>
       </div>
-      <a href="leaks.html">Leaks</a>
       <span class="menu-rechts">
         <a class="stand" href="versionen.html" title="Aktuelle Version: was neu ist">v0.3.3</a>
         <a class="sprachwahl" href="en/besonders.html" id="sprachwahl"
@@ -179,8 +185,8 @@ document.documentElement.className += " js";
         <h4>Werkzeuge</h4>
         <ul>
           <li><a href="regie.html">Regie</a></li>
-          <li><a href="builder.html">Design Builder</a></li>
           <li><a href="obs.html">Aufnahme & Stream</a></li>
+          <li><a href="builder.html">Design Builder</a></li>
           <li><a href="leaks.html">Leaks</a></li>
         </ul>
       </div>
@@ -205,6 +211,6 @@ document.documentElement.className += " js";
   </div>
 </footer>
 
-<script src="assets/js/site.js?v=30"></script>
+<script src="assets/js/site.js?v=31"></script>
 </body>
 </html>

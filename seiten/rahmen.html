@@ -78,9 +78,16 @@ document.documentElement.className += " js";
           <a href="layout.html"{{AKTIV:layout}}><b>{{T:nav.layout}}</b><small>{{T:nav.layout_text}}</small></a>
         </div>
       </div>
-      <a href="regie.html"{{AKTIV:regie}}>{{T:nav.regie}}</a>
-      <a href="builder.html"{{AKTIV:builder}}>{{T:nav.builder}}</a>
-      <a href="obs.html"{{AKTIV:obs}}>{{T:nav.obs}}</a>
+      <div class="gruppe"{{GRUPPE:regie,obs,builder,leaks}}>
+        <button class="gruppe-knopf" type="button" aria-expanded="false" aria-controls="g-werkzeuge">{{T:nav.werkzeuge}}
+          <svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+        <div class="gruppe-panel" id="g-werkzeuge">
+          <a href="regie.html"{{AKTIV:regie}}><b>{{T:nav.regie}}</b><small>{{T:nav.regie_text}}</small></a>
+          <a href="obs.html"{{AKTIV:obs}}><b>{{T:nav.obs_lang}}</b><small>{{T:nav.obs_text}}</small></a>
+          <a href="builder.html"{{AKTIV:builder}}><b>{{T:nav.builder_lang}}</b><small>{{T:nav.builder_text}}</small></a>
+          <a href="leaks.html"{{AKTIV:leaks}}><b>{{T:nav.leaks}}</b><small>{{T:nav.leaks_text}}</small></a>
+        </div>
+      </div>
       <div class="gruppe"{{GRUPPE:start,technik,versionen}}>
         <button class="gruppe-knopf" type="button" aria-expanded="false" aria-controls="g-hilfe">{{T:nav.hilfe}}
           <svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
@@ -90,7 +97,6 @@ document.documentElement.className += " js";
           <a href="versionen.html"{{AKTIV:versionen}}><b>{{T:nav.versionen}}</b><small>{{T:nav.versionen_text}}</small></a>
         </div>
       </div>
-      <a href="leaks.html"{{AKTIV:leaks}}>{{T:nav.leaks}}</a>
       <span class="menu-rechts">
         <a class="stand" href="versionen.html" title="{{T:stand_titel}}"{{AKTIV:versionen}}>v{{STAND}}</a>
         <a class="sprachwahl" href="{{ANDERE_SEITE}}" id="sprachwahl"
@@ -128,8 +134,8 @@ document.documentElement.className += " js";
         <h4>{{T:fuss.werkzeuge}}</h4>
         <ul>
           <li><a href="regie.html">{{T:nav.regie}}</a></li>
-          <li><a href="builder.html">{{T:nav.builder_lang}}</a></li>
           <li><a href="obs.html">{{T:nav.obs_lang}}</a></li>
+          <li><a href="builder.html">{{T:nav.builder_lang}}</a></li>
           <li><a href="leaks.html">{{T:nav.leaks}}</a></li>
         </ul>
       </div>

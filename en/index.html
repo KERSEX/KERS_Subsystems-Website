@@ -29,7 +29,7 @@
 <meta name="twitter:card" content="summary_large_image">
 
 <link rel="preload" href="../assets/fonts/Teko.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/css/site.css?v=30">
+<link rel="stylesheet" href="../assets/css/site.css?v=31">
 <script>
 // Vor dem ersten Anstrich: .js schaltet die Einblend-Animationen frei, und wer
 // die Seite in der falschen Sprache aufruft, wird gleich hier umgeleitet - so
@@ -78,9 +78,16 @@ document.documentElement.className += " js";
           <a href="layout.html"><b>Layout & designs</b><small>Anchors, size, layer and the two designs</small></a>
         </div>
       </div>
-      <a href="regie.html">Control</a>
-      <a href="builder.html">Builder</a>
-      <a href="obs.html">OBS</a>
+      <div class="gruppe">
+        <button class="gruppe-knopf" type="button" aria-expanded="false" aria-controls="g-werkzeuge">Tools
+          <svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+        <div class="gruppe-panel" id="g-werkzeuge">
+          <a href="regie.html"><b>Control</b><small>Control cut-ins, camera and OBS, from your phone too</small></a>
+          <a href="obs.html"><b>Recording & stream</b><small>Own window, window capture, colour key</small></a>
+          <a href="builder.html"><b>Design Builder</b><small>Put colours, fonts and positions together in the browser</small></a>
+          <a href="leaks.html"><b>Leaks</b><small>What is being built right now</small></a>
+        </div>
+      </div>
       <div class="gruppe">
         <button class="gruppe-knopf" type="button" aria-expanded="false" aria-controls="g-hilfe">Help
           <svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
@@ -90,7 +97,6 @@ document.documentElement.className += " js";
           <a href="versionen.html"><b>Versions</b><small>What came with which version</small></a>
         </div>
       </div>
-      <a href="leaks.html">Leaks</a>
       <span class="menu-rechts">
         <a class="stand" href="versionen.html" title="Current version: what's new">v0.3.3</a>
         <a class="sprachwahl" href="../index.html" id="sprachwahl"
@@ -113,10 +119,9 @@ document.documentElement.className += " js";
       <a class="bald" href="#virtualcam"><b>New</b>0.3.3: the VirtualCam, picture-in-picture with its own 3D camera <i aria-hidden="true">→</i></a>
       <h1>Your race,<br><em id="wechsel" data-saetze="in numbers.|in real time.|at a glance.|from every angle.|instantly readable.">in numbers.</em></h1>
       <p class="lead">
-        KERS Subsystems listens to the telemetry stream from <strong>F1&nbsp;26</strong> and turns it
-        into an overlay that makes the situation readable at a glance: timing tower, track map,
-        battles, pit stops, penalties, plus its own 3D camera for what happens elsewhere.
-        As a frameless window on top of the game and as its own window for recording in OBS.
+        KERS Subsystems turns the telemetry from <strong>F1&nbsp;26</strong> into a live overlay:
+        timing tower, track map, battle boxes and a 3D camera of its own. It sits on top of the
+        game and has its own window for OBS.
       </p>
       <div class="cta">
         <a class="btn btn-lg" href="https://github.com/KERSEX/KERS_Overlay/releases/latest/download/KERS_Subsystems.exe">
@@ -163,20 +168,74 @@ document.documentElement.className += " js";
   <div class="wrap trio">
     <article>
       <h3>On top of the game</h3>
-      <p>A borderless window that stays on top, on the monitor of your choice. Once you lock it,
-         every click goes straight through and you keep playing as usual.</p>
+      <p>A borderless window that stays on top, on the monitor of your choice. Once locked, every
+         click goes straight through to the game.</p>
+      <a class="weiter" href="start.html">Set it up</a>
     </article>
     <article>
       <h3>In OBS</h3>
-      <p>A second, opaque window at canvas size. In OBS you add it as a window capture and set
-         the colour key to magenta.</p>
+      <p>A separate, opaque window at canvas size. Window capture, colour key on magenta,
+         done.</p>
+      <a class="weiter" href="obs.html">OBS guide</a>
     </article>
     <article>
       <h3>From your phone</h3>
-      <p>The control page and the settings are web pages served by the program itself. On the same
-         Wi-Fi you can use them from your phone, once you have allowed it with the code from the
-         control panel. The control page can even switch the <a href="regie.html">camera in the game</a>.</p>
+      <p>The control page and settings run in the browser, on the same Wi-Fi on your phone too.
+         From there you steer cut-ins and the camera in the game.</p>
+      <a class="weiter" href="regie.html">To the control page</a>
     </article>
+  </div>
+</section>
+
+<section class="sec" id="bausteine">
+  <div class="wrap">
+    <h2>The modules</h2>
+    <p class="sub"><span data-gen="anzahl-wort">Fourteen</span> parts, each one switched on and placed
+      on its own. Whatever has nothing to show stays quiet.</p>
+    <div class="uebersicht">
+      <!-- UEBERSICHT:START -->
+      <div class="ub-gruppe">
+        <h3>Overview</h3>
+        <ul>
+          <li><a href="bausteine.html#b-tower">Timing Tower</a></li>
+          <li><a href="bausteine.html#b-trackmap">Track map</a></li>
+          <li><a href="bausteine.html#b-champ">Standings</a></li>
+        </ul>
+      </div>
+      <div class="ub-gruppe">
+        <h3>Race</h3>
+        <ul>
+          <li><a href="bausteine.html#b-lights">Start lights</a></li>
+          <li><a href="bausteine.html#b-battles">Battle boxes</a></li>
+          <li><a href="bausteine.html#b-pitproj">Pit projection</a></li>
+          <li><a href="bausteine.html#b-pitcards">Pit stop cards</a></li>
+        </ul>
+      </div>
+      <div class="ub-gruppe">
+        <h3>Qualifying</h3>
+        <ul>
+          <li><a href="bausteine.html#b-hotlaps">Hot lap boxes</a></li>
+          <li><a href="bausteine.html#b-danger">Danger zone</a></li>
+        </ul>
+      </div>
+      <div class="ub-gruppe">
+        <h3>Cut-ins</h3>
+        <ul>
+          <li><a href="bausteine.html#b-racemsg">Race control banner</a></li>
+          <li><a href="bausteine.html#b-flbanner">Fastest lap banner</a></li>
+          <li><a href="bausteine.html#b-lowerthird">Lower third</a></li>
+        </ul>
+      </div>
+      <div class="ub-gruppe">
+        <h3>Camera</h3>
+        <ul>
+          <li><a href="bausteine.html#b-onboard">Onboard</a></li>
+          <li><a href="bausteine.html#b-virtualcam">VirtualCam</a></li>
+        </ul>
+      </div>
+      <!-- UEBERSICHT:ENDE -->
+    </div>
+    <p class="verlauf-mehr"><a class="weiter" href="bausteine.html">Every module explained</a></p>
   </div>
 </section>
 
@@ -228,25 +287,6 @@ document.documentElement.className += " js";
           <a class="weiter" href="regie.html">Control it from the control page</a></p>
       </div>
     </div>
-  </div>
-</section>
-
-<section class="sec" id="neu">
-  <div class="wrap">
-    <h2>Recent versions</h2>
-    <p class="sub">The program checks for updates on start and updates itself. A lot of this started as
-      a request on Discord.</p>
-    <ol class="verlauf">
-      <li><a href="versionen.html#v033"><span class="v">0.3.3</span><time datetime="2026-11">Nov 2026</time>
-        <span><b>VirtualCam.</b> Picture-in-picture with its own 3D camera, auto director and replays. Your own logos from <code>data\logos</code>.</span></a></li>
-      <li><a href="versionen.html#v032"><span class="v">0.3.2</span><time datetime="2026-11">Nov 2026</time>
-        <span><b>Pick a monitor.</b> With several screens, the control panel puts the HUD straight onto the one you want.</span></a></li>
-      <li><a href="versionen.html#v031"><span class="v">0.3.1</span><time datetime="2026-10">Oct 2026</time>
-        <span><b>F1 TV design and OBS.</b> A second design, OBS control on the control page, team championship with your own points, access by code.</span></a></li>
-      <li><a href="versionen.html#v030"><span class="v">0.3.0</span><time datetime="2026-10">Oct 2026</time>
-        <span><b>Rebuilt in C++.</b> Server and HUD in one EXE, no console window.</span></a></li>
-    </ol>
-    <p class="verlauf-mehr"><a class="weiter" href="versionen.html">All versions</a></p>
   </div>
 </section>
 
@@ -314,6 +354,25 @@ document.documentElement.className += " js";
   </div>
 </section>
 
+<section class="sec" id="neu">
+  <div class="wrap">
+    <h2>Recent versions</h2>
+    <p class="sub">The program checks for updates on start and updates itself. A lot of this started as
+      a request on Discord.</p>
+    <ol class="verlauf">
+      <li><a href="versionen.html#v033"><span class="v">0.3.3</span><time datetime="2026-11">Nov 2026</time>
+        <span><b>VirtualCam.</b> Picture-in-picture with its own 3D camera, auto director and replays. Your own logos from <code>data\logos</code>.</span></a></li>
+      <li><a href="versionen.html#v032"><span class="v">0.3.2</span><time datetime="2026-11">Nov 2026</time>
+        <span><b>Pick a monitor.</b> With several screens, the control panel puts the HUD straight onto the one you want.</span></a></li>
+      <li><a href="versionen.html#v031"><span class="v">0.3.1</span><time datetime="2026-10">Oct 2026</time>
+        <span><b>F1 TV design and OBS.</b> A second design, OBS control on the control page, team championship with your own points, access by code.</span></a></li>
+      <li><a href="versionen.html#v030"><span class="v">0.3.0</span><time datetime="2026-10">Oct 2026</time>
+        <span><b>Rebuilt in C++.</b> Server and HUD in one EXE, no console window.</span></a></li>
+    </ol>
+    <p class="verlauf-mehr"><a class="weiter" href="versionen.html">All versions</a></p>
+  </div>
+</section>
+
 <section class="download" id="download">
   <div class="wrap dl-in">
     <div>
@@ -366,8 +425,8 @@ document.documentElement.className += " js";
         <h4>Tools</h4>
         <ul>
           <li><a href="regie.html">Control</a></li>
-          <li><a href="builder.html">Design Builder</a></li>
           <li><a href="obs.html">Recording & stream</a></li>
+          <li><a href="builder.html">Design Builder</a></li>
           <li><a href="leaks.html">Leaks</a></li>
         </ul>
       </div>
@@ -392,6 +451,6 @@ document.documentElement.className += " js";
   </div>
 </footer>
 
-<script src="../assets/js/site.js?v=30"></script>
+<script src="../assets/js/site.js?v=31"></script>
 </body>
 </html>

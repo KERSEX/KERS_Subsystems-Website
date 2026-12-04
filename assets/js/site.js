@@ -106,6 +106,39 @@
     gruppen.forEach(function (g) { if (!g.contains(e.target)) gruppeSetzen(g, false); });
   });
 
+  /* ── Sprungleiste: der Abschnitt, in dem man gerade liest ─────────────── */
+  // Aktiv ist der letzte Abschnitt, dessen Anfang ueber einem Drittel der
+  // Fensterhoehe liegt; ganz unten der letzte. Auf dem Handy rueckt die Leiste
+  // den aktiven Eintrag ins Bild.
+  var sprung = document.querySelector(".seitennav");
+  if (sprung) {
+    var sprungBox = sprung.querySelector(".seitennav-in");
+    var sprungLinks = [].slice.call(sprung.querySelectorAll('a[href^="#"]'));
+    var sprungZiele = sprungLinks.map(function (a) { return document.getElementById(a.getAttribute("href").slice(1)); });
+    var sprungAktiv = -2, sprungWartet = false;
+    var sprungLesen = function () {
+      sprungWartet = false;
+      var linie = window.innerHeight / 3, aktiv = -1;
+      sprungZiele.forEach(function (z, i) { if (z && z.getBoundingClientRect().top <= linie) aktiv = i; });
+      var de = document.documentElement;
+      if (aktiv >= 0 && window.innerHeight + window.scrollY >= de.scrollHeight - 4) aktiv = sprungZiele.length - 1;
+      if (aktiv === sprungAktiv) return;
+      sprungAktiv = aktiv;
+      sprungLinks.forEach(function (a, i) {
+        if (i === aktiv) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current");
+      });
+      if (aktiv < 0) return;
+      var a = sprungLinks[aktiv];
+      if (a.offsetLeft < sprungBox.scrollLeft || a.offsetLeft + a.offsetWidth > sprungBox.scrollLeft + sprungBox.clientWidth - 32)
+        sprungBox.scrollTo({ left: Math.max(0, a.offsetLeft - 24), behavior: sanft ? "auto" : "smooth" });
+    };
+    window.addEventListener("scroll", function () {
+      if (!sprungWartet) { sprungWartet = true; requestAnimationFrame(sprungLesen); }
+    }, { passive: true });
+    window.addEventListener("resize", sprungLesen);
+    sprungLesen();
+  }
+
   /* ── VirtualCam: das Skript erst holen, wenn eine in die Naehe kommt ─────── */
   // vcam.js (WebGL-Nachbau des Bild-im-Bild) und die Streckenkonturen wiegen
   // zusammen rund 90 KB - die braucht nur, wer bis dorthin scrollt. Bis dahin
@@ -190,56 +223,6 @@
                           { duration: 320, easing: "cubic-bezier(0, 0, .2, 1)" });
         };
     }, 3200);
-  }
-
-  /* ── Bausteine weich auf- und zuklappen ──────────────────────────────────── */
-  // <details> kennt von sich aus keine Animation - es springt. Deshalb faengt das
-  // Skript den Klick ab, faehrt die Hoehe des Textes hoch bzw. runter und setzt
-  // `open` erst danach. Ohne Skript bleibt das Aufklappen erhalten, nur eben hart.
-  if (!sanft) {
-    document.querySelectorAll(".card").forEach(function (karte) {
-      var kopf = karte.querySelector("summary");
-      var text = karte.querySelector("p");
-      if (!kopf || !text) return;
-      var laeuft = null;
-      var ziel = null;          // wohin der laufende Lauf will
-
-      kopf.addEventListener("click", function (e) {
-        e.preventDefault();
-
-        // Einen abgebrochenen Lauf zuerst zu Ende denken: `open` wird sonst nie
-        // gesetzt, und der naechste Klick liefe in die falsche Richtung.
-        if (laeuft) {
-          laeuft.cancel();
-          laeuft = null;
-          karte.open = ziel;
-          text.classList.remove("klappt");
-        }
-
-        var warOffen = karte.open;
-        // Zum Messen muss der Text im Fluss stehen - beim Oeffnen also zuerst auf.
-        if (!warOffen) karte.open = true;
-
-        var hoehe = text.scrollHeight;
-        var polster = getComputedStyle(text).paddingBottom;
-        text.classList.add("klappt");
-        ziel = !warOffen;
-
-        var zu = { height: "0px", paddingBottom: "0px", opacity: 0 };
-        var auf = { height: hoehe + "px", paddingBottom: polster, opacity: 1 };
-
-        laeuft = text.animate(
-          warOffen ? [auf, zu] : [zu, auf],
-          { duration: 300, easing: "cubic-bezier(.4, 0, .2, 1)" }
-        );
-
-        laeuft.onfinish = function () {
-          laeuft = null;
-          text.classList.remove("klappt");
-          karte.open = !warOffen;      // beim Zuklappen erst jetzt, sonst waere der Text sofort weg
-        };
-      });
-    });
   }
 
   /* ── Ankerraster: Baustein zieht auf den angeklickten Ankerpunkt ─────────── */

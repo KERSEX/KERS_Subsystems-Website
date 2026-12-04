@@ -28,6 +28,12 @@ Platzhalter im Rahmen:
     {{GRUPPE:name,name}}                    data-aktiv, wenn die Seite in der Liste steht
     {{STAND}}                               Version des neuesten Releases (stand.json)
 
+In einer Inhaltsdatei setzt die Marke <!-- SEITENNAV --> die Sprungleiste "Auf
+dieser Seite" ein. Ihre Eintraege sind alle Elemente mit id und data-nav, in der
+Reihenfolge auf der Seite:
+
+    <section class="sec" id="kameras" data-nav="Kameras">
+
 Text, der erst ab einer bestimmten Version des Overlays stimmt, steht in einer
 Weiche - in Inhaltsdateien wie im Rahmen, auch mitten im Satz:
 
@@ -60,7 +66,7 @@ QUELLEN = WURZEL / "seiten"
 # Cache-Kennzeichen an CSS und JS. Hochzaehlen, wenn sich eine der beiden Dateien
 # aendert - sonst behalten Browser die alte Version (GitHub Pages laesst sie
 # zwischenspeichern).
-VERSION = "30"
+VERSION = "31"
 
 # Deutsch liegt oben, damit die Adresse ohne Sprachkuerzel auskommt; Englisch
 # darunter. Die Reihenfolge bestimmt auch, was x-default bekommt.
@@ -157,11 +163,37 @@ def hole(texte: dict, pfad: str) -> str:
     return str(wert)
 
 
+SPRUNGZIEL = re.compile(r'<[a-z][a-z0-9]*\b[^>]*\bdata-nav="([^"]+)"[^>]*>')
+
+
+def sprungleiste(rumpf: str, titel: str, ort: str) -> str:
+    """Die Marke <!-- SEITENNAV --> durch die Leiste mit den Abschnitten ersetzen."""
+    if "<!-- SEITENNAV -->" not in rumpf:
+        if SPRUNGZIEL.search(rumpf):
+            raise SystemExit(f"{ort}: data-nav ohne <!-- SEITENNAV -->")
+        return rumpf
+    ziele = []
+    for m in SPRUNGZIEL.finditer(rumpf):
+        kennung = re.search(r'\bid="([^"]+)"', m.group(0))
+        if not kennung:
+            raise SystemExit(f"{ort}: data-nav=\"{m.group(1)}\" braucht eine id")
+        ziele.append((kennung.group(1), m.group(1)))
+    if len(ziele) < 2:
+        raise SystemExit(f"{ort}: eine Sprungleiste braucht mindestens zwei Ziele")
+    links = "\n".join(f'    <a href="#{k}">{t}</a>' for k, t in ziele)
+    leiste = (f'<nav class="seitennav" aria-label="{titel}">\n'
+              f'  <div class="wrap seitennav-in">\n'
+              f'    <span class="seitennav-titel">{titel}</span>\n{links}\n'
+              f'  </div>\n</nav>')
+    return rumpf.replace("<!-- SEITENNAV -->", leiste, 1)
+
+
 def baue(rahmen: str, sprache: str, name: str, inhalt: str, texte: dict,
          stand: str, erfuellt: set) -> str:
     rahmen = weichen_stellen(rahmen, stand, "rahmen.html", erfuellt)
     inhalt = weichen_stellen(inhalt, stand, f"{sprache}/{name}.html", erfuellt)
     titel, beschreibung, rumpf = kopfdaten(inhalt)
+    rumpf = sprungleiste(rumpf, hole(texte[sprache], "auf_dieser_seite"), f"{sprache}/{name}.html")
     unterordner = SPRACHEN[sprache]
     andere = texte[sprache]["andere"]
 

@@ -9,69 +9,13 @@
   </div>
 </section>
 
+<!-- SEITENNAV -->
 
-<section class="sec" id="regie">
+<section class="sec" id="ueberblick" data-nav="Overview">
   <div class="wrap">
-    <p class="sub">Under <code>/regie</code> runs a second page from which nothing goes into the
-      picture: the whole field with tyres, gaps and pit stops, race control, a pace comparison and
-      the live projection of the championship. From here you show and hide what is due, direct the VirtualCam and, if
-      you like, control OBS at the same time.</p>
-
-    <div class="ways drei">
-      <article class="way">
-        <span class="way-no">01</span>
-        <h3>Director’s Eye</h3>
-        <p>The camera hint tells you where something is happening: which duel, which lap, which
-           stop is worth the look.</p>
-      </article>
-      <article class="way">
-        <span class="way-no">02</span>
-        <h3>Tap the driver</h3>
-        <p>Every row of the leaderboard is the button itself: tap it and the camera <em>in the
-           game</em> jumps to that driver, and the row flashes briefly. Who you are on is shown by the
-           🎥 in the row. From your phone just the same.</p>
-      </article>
-      <article class="way">
-        <span class="way-no">03</span>
-        <h3>Cut-ins</h3>
-        <p>Charts, championship standings, battle and hotlap boxes can be brought on screen by hand
-           instead of waiting for the automatic.</p>
-      </article>
-      <article class="way">
-        <span class="way-no">04</span>
-        <h3>Twitch chat alongside</h3>
-        <p>Enter a channel name or link and the chat slides open on the right, with the stream
-           muted above it if you like. By default KERS reads the chat <em>directly</em>, which also
-           works in browsers that block the Twitch embed. One button switches back to the embed.</p>
-      </article>
-      <article class="way">
-        <span class="way-no">05</span>
-        <h3>Control OBS</h3>
-        <p>Switch on the WebSocket server in OBS and connect in <code>/settings</code> under
-           <em>OBS control</em>. The control page then shows the <em>OBS</em> card: scenes, sources,
-           audio, transitions, stream and recording. <em>Docks</em> picks which parts appear there;
-           your own browser docks from OBS come along too.</p>
-        <p class="way-note">Going live always asks first. The OBS password stays encrypted on the PC
-           running KERS.</p>
-      </article>
-      <article class="way">
-        <span class="way-no">06</span>
-        <h3>Switch the standings</h3>
-        <p>The <em>WM: Fahrer</em> button switches the standings on screen between drivers, teams and
-           both in turn, with the points system you set in the settings.</p>
-      </article>
-      <article class="way breit">
-        <span class="way-no">07</span>
-        <h3>Direct the VirtualCam <!-- VOR 0.3.4 --><span class="etikett">New in 0.3.3</span><!-- ENDE --></h3>
-        <p>The <em>VirtualCam</em> card switches the picture-in-picture on and off, picks the camera
-           (auto, bird, heli, chase, onboard, rear or TV) and the target: the auto director, which looks
-           for battles and overtakes by itself, or one particular driver from the list. That driver may
-           then be shown even while in the game camera. <em>Hide everything</em> takes the
-           picture-in-picture with it.</p>
-        <a class="weiter" href="virtualcam.html">Try the VirtualCam live</a>
-      </article>
-    </div>
-
+    <p class="sub">Under <code>/regie</code> you see the whole field with tyres, gaps and pit stops,
+      race control, a pace comparison and the live championship projection. From here you show and
+      hide what is due, direct the VirtualCam and, if you like, control OBS as well.</p>
     <div class="galerie bild-einzeln">
       <figure class="galerie-bild">
           <a href="../assets/img/bilder/regie-1600.webp" data-lupe>
@@ -83,15 +27,78 @@
           <figcaption><b>The control page in the built-in demo race.</b> In the middle the OBS card, on the right the drawer with Twitch chat and mini stream. OBS, chat and stream are staged for the picture. Click to enlarge.</figcaption>
         </figure>
     </div>
+  </div>
+</section>
 
-    <div class="callout">
-      <b>Access and camera:</b> the camera control sends key presses into the running game. That is
-      why only this PC gets into the control page as it is. Every other device enters the 6-digit
-      code from the control panel once on its first visit (<em>Access</em>). Under <em>Devices …</em>
-      any device can be blocked again; an open control page is thrown out right away. The camera keys
-      can also be switched off entirely in <code>/settings</code>. Switching the code off opens the
-      control page to every device on the network again.
+<section class="sec" id="funktionen" data-nav="Features">
+  <div class="wrap">
+    <h2>Features</h2>
+    <div class="ways drei">
+      <article class="way">
+        <h3>Director’s Eye</h3>
+        <p>The camera hint tells you where something is happening: which duel, which lap, which
+           stop is worth the look.</p>
+      </article>
+      <article class="way">
+        <h3>Tap the driver</h3>
+        <p>Every row of the leaderboard is the button itself: tap it and the camera <em>in the
+           game</em> jumps to that driver, and the row flashes briefly. Who you are on is shown by the
+           🎥 in the row. From your phone just the same.</p>
+      </article>
+      <article class="way">
+        <h3>Cut-ins</h3>
+        <p>Charts, championship standings, battle and hotlap boxes can be brought on screen by hand
+           instead of waiting for the automatic.</p>
+      </article>
+      <article class="way">
+        <h3>Twitch chat alongside</h3>
+        <p>Enter a channel name or link and the chat slides open on the right, with the stream
+           muted above it if you like. By default KERS reads the chat <em>directly</em>, which also
+           works in browsers that block the Twitch embed. One button switches back to the embed.</p>
+      </article>
+      <article class="way">
+        <h3>Control OBS</h3>
+        <p>Switch on the WebSocket server in OBS and connect in <code>/settings</code> under
+           <em>OBS control</em>. The control page then shows the <em>OBS</em> card: scenes, sources,
+           audio, transitions, stream and recording. <em>Docks</em> picks which parts appear there;
+           your own browser docks from OBS come along too.</p>
+        <p class="way-note">Going live always asks first. The OBS password stays encrypted on the PC
+           running KERS.</p>
+      </article>
+      <article class="way">
+        <h3>Switch the standings</h3>
+        <p>The <em>WM: Fahrer</em> button switches the standings on screen between drivers, teams and
+           both in turn, with the points system you set in the settings.</p>
+      </article>
+      <article class="way breit">
+        <h3>Direct the VirtualCam <!-- VOR 0.3.4 --><span class="etikett">New in 0.3.3</span><!-- ENDE --></h3>
+        <p>The <em>VirtualCam</em> card switches the picture-in-picture on and off, picks the camera
+           (auto, bird, heli, chase, onboard, rear or TV) and the target: the auto director, which looks
+           for battles and overtakes by itself, or one particular driver from the list. That driver may
+           then be shown even while in the game camera. <em>Hide everything</em> takes the
+           picture-in-picture with it.</p>
+        <a class="weiter" href="virtualcam.html">Try the VirtualCam live</a>
+      </article>
     </div>
   </div>
 </section>
 
+<section class="sec" id="zugriff" data-nav="Access">
+  <div class="wrap">
+    <h2>Access</h2>
+    <div class="hinweise">
+      <div class="hinweis">
+        <h3>Code only</h3>
+        <p>The camera control sends key presses into the running game. That is why only this PC gets
+          into the control page as it is. Every other device enters the 6-digit code from the control
+          panel once on its first visit (<em>Access</em>).</p>
+      </div>
+      <div class="hinweis">
+        <h3>Block and switch off</h3>
+        <p>Under <em>Devices …</em> any device can be blocked again; an open control page is thrown out
+          right away. The camera keys can be switched off entirely in <code>/settings</code>. Switching
+          the code off opens the control page to every device on the network again.</p>
+      </div>
+    </div>
+  </div>
+</section>

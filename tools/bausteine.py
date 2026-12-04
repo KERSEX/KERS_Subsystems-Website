@@ -43,9 +43,32 @@ ZAHLWORT = {
 # Steht fuer einen Baustein noch keine Beschreibung bereit, kommt dieser Text -
 # sichtbar, aber nicht falsch.
 PLATZHALTER = {
-    "de": "Neu in dieser Version — die Beschreibung folgt.",
-    "en": "New in this version — description to follow.",
+    "de": "Neu in dieser Version, die Beschreibung folgt.",
+    "en": "New in this version, description to follow.",
 }
+
+# LAYOUT_TEILE beschriftet auf Deutsch. Fuer die englische Seite die Namen hier;
+# was fehlt, behaelt den Namen aus dem Overlay.
+NAMEN = {
+    "en": {"trackmap": "Track map", "racemsg": "Race control banner",
+           "flbanner": "Fastest lap banner", "lights": "Start lights",
+           "battles": "Battle boxes", "hotlaps": "Hot lap boxes",
+           "lowerthird": "Lower third", "danger": "Danger zone",
+           "pitproj": "Pit projection", "pitcards": "Pit stop cards",
+           "champ": "Standings"},
+}
+
+# Die Gruppen auf der Bausteine-Seite und in der Uebersicht auf der Startseite.
+# Ein Baustein, der hier noch nicht steht, landet unter "Weitere" - so fehlt
+# nach einem Release nie einer.
+GRUPPEN = (
+    ("ueberblick", {"de": "Überblick", "en": "Overview"}, ("tower", "trackmap", "champ")),
+    ("rennen", {"de": "Rennen", "en": "Race"}, ("lights", "battles", "pitproj", "pitcards")),
+    ("quali", {"de": "Qualifying", "en": "Qualifying"}, ("hotlaps", "danger")),
+    ("einblendungen", {"de": "Einblendungen", "en": "Cut-ins"}, ("racemsg", "flbanner", "lowerthird")),
+    ("kamera", {"de": "Kamera", "en": "Camera"}, ("onboard", "virtualcam")),
+)
+WEITERE = ("weitere", {"de": "Weitere", "en": "More"})
 
 
 # Wo LAYOUT_TEILE steht, in der Reihenfolge, in der gesucht wird. Die C++-Quelle
@@ -144,28 +167,60 @@ def lies_groesse(release: dict | None) -> str | None:
     return None
 
 
-def baue_karten(teile, texte, sprache) -> tuple[str, list[str]]:
-    """Die Karten als HTML, dazu die Schluessel ohne eigene Beschreibung."""
-    zeilen, fehlen = [], []
-    for schluessel, name in teile:
-        text = texte.get(schluessel)
-        if not text:
-            fehlen.append(schluessel)
-            text = PLATZHALTER[sprache]
-        zeilen.append(
-            '      <details class="card">\n'
-            f'        <summary><h3>{name}</h3></summary>\n'
-            f'        <p>{text}</p>\n'
-            '      </details>'
-        )
-    return "\n".join(zeilen), fehlen
+def gruppieren(teile) -> list[tuple[str, dict, list[tuple[str, str]]]]:
+    """Die Bausteine nach GRUPPEN ordnen, in der Reihenfolge von LAYOUT_TEILE."""
+    bekannt = {s for _, _, liste in GRUPPEN for s in liste}
+    gruppen = []
+    for kennung, titel, liste in GRUPPEN:
+        drin = [(s, n) for s, n in teile if s in liste]
+        if drin:
+            gruppen.append((kennung, titel, drin))
+    rest = [(s, n) for s, n in teile if s not in bekannt]
+    if rest:
+        gruppen.append((WEITERE[0], WEITERE[1], rest))
+    return gruppen
+
+
+def baue_karten(teile, texte, sprache) -> tuple[str, str, list[str]]:
+    """Die Bausteine als HTML: offen und gruppiert fuer die Bausteine-Seite, als
+    knappe Liste fuer die Startseite. Dazu die Schluessel ohne Beschreibung."""
+    seite, kurz, fehlen = [], [], []
+    namen = NAMEN.get(sprache, {})
+    for kennung, titel, drin in gruppieren(teile):
+        karten = []
+        for schluessel, name in drin:
+            name = namen.get(schluessel, name)
+            text = texte.get(schluessel)
+            if not text:
+                fehlen.append(schluessel)
+                text = PLATZHALTER[sprache]
+            karten.append(
+                f'          <article class="baustein" id="b-{schluessel}">\n'
+                f'            <h3>{name}</h3>\n'
+                f'            <p>{text}</p>\n'
+                '          </article>')
+        seite.append(
+            f'      <div class="bs-gruppe" id="g-{kennung}" data-nav="{titel[sprache]}">\n'
+            f'        <h2 class="bs-titel">{titel[sprache]} <span>{len(drin)}</span></h2>\n'
+            '        <div class="bs-raster">\n' + "\n".join(karten) + '\n'
+            '        </div>\n'
+            '      </div>')
+        eintraege = "\n".join(
+            f'          <li><a href="bausteine.html#b-{schluessel}">{namen.get(schluessel, name)}</a></li>'
+            for schluessel, name in drin)
+        kurz.append(
+            '      <div class="ub-gruppe">\n'
+            f'        <h3>{titel[sprache]}</h3>\n'
+            f'        <ul>\n{eintraege}\n        </ul>\n'
+            '      </div>')
+    return "\n".join(seite), "\n".join(kurz), fehlen
 
 
 def ersetze_zwischen(seite: str, marke: str, neu: str) -> str:
     start, ende = f"<!-- {marke}:START -->", f"<!-- {marke}:ENDE -->"
     muster = re.compile(re.escape(start) + r".*?" + re.escape(ende), re.S)
     if not muster.search(seite):
-        raise SystemExit(f"Marke {marke} fehlt in index.html")
+        raise SystemExit(f"Marke {marke} fehlt")
     return muster.sub(f"{start}\n{neu}\n      {ende}", seite)
 
 
@@ -194,8 +249,8 @@ def main() -> int:
     anzahl = len(teile)
 
     # Die Marken und Felder liegen ueber mehrere Quelldateien verteilt: die Liste
-    # in bausteine.html, die Anzahl auch auf der Startseite, die Version im
-    # Download-Abschnitt. Jede Sprache hat ihren eigenen Ordner unter seiten/.
+    # in bausteine.html, die knappe Uebersicht und die Anzahl auf der Startseite,
+    # die Version im Download-Abschnitt. Jede Sprache hat ihren eigenen Ordner unter seiten/.
     geaendert = []
     for sprache in sorted(d.name for d in (HIER / "seiten").iterdir() if d.is_dir()):
         texte = alle_texte.get(sprache)
@@ -203,7 +258,7 @@ def main() -> int:
             print(f"  ⚠ bausteine.json kennt die Sprache '{sprache}' nicht", file=sys.stderr)
             continue
 
-        karten, fehlen = baue_karten(teile, texte, sprache)
+        karten, uebersicht, fehlen = baue_karten(teile, texte, sprache)
         wort = ZAHLWORT[sprache].get(anzahl, str(anzahl))
 
         for k in fehlen:
@@ -218,6 +273,8 @@ def main() -> int:
             neu = alt
             if "<!-- BAUSTEINE:START -->" in neu:
                 neu = ersetze_zwischen(neu, "BAUSTEINE", karten)
+            if "<!-- UEBERSICHT:START -->" in neu:
+                neu = ersetze_zwischen(neu, "UEBERSICHT", uebersicht)
             felder = [("anzahl", str(anzahl)), ("anzahl-wort", wort), ("version", version)]
             if groesse:
                 felder.append(("groesse", groesse))

@@ -9,19 +9,20 @@
   </div>
 </section>
 
-<!-- ══════════════ SCHNELLSTART ══════════════ -->
-<section class="sec alt" id="start">
-  <div class="wrap">
+<!-- SEITENNAV -->
 
+<section class="sec" id="start">
+  <div class="wrap">
     <ol class="steps">
-      <li>
+      <li id="laden" data-nav="1 Herunterladen">
         <h3>Herunterladen</h3>
-        <p>Die <code>KERS_Subsystems.exe</code> in einen eigenen Ordner legen. Der Knopf oben lädt sie direkt.
-           Keine Installation. Beim ersten Start entsteht daneben ein Ordner <code>data\</code>.
-           Dort liegen deine Einstellungen, Fensterlage, WM-Stände, eigenen Layouts, die selbst
-           gefahrenen Streckenkonturen samt Boxengasse, die Aufzeichnungen und in <code>data\logos</code> deine eigenen Logos.</p>
+        <p>Die <code>KERS_Subsystems.exe</code> in einen eigenen Ordner legen. Eine Installation gibt es nicht.</p>
+        <p><a class="btn btn-sm" href="https://github.com/KERSEX/KERS_Overlay/releases/latest/download/KERS_Subsystems.exe">KERS_Subsystems.exe laden</a></p>
+        <p class="urls-note"><b>Der Ordner <code>data\</code></b> entsteht beim ersten Start daneben. Dort
+           liegen Einstellungen, Fensterlage, WM-Stände, eigene Layouts, gelernte Strecken samt
+           Boxengasse, Aufzeichnungen und in <code>data\logos</code> deine eigenen Logos.</p>
       </li>
-      <li>
+      <li id="telemetrie" data-nav="2 Telemetrie">
         <h3>Telemetrie einschalten</h3>
         <p>Im Spiel unter <em>Einstellungen → Telemetrie</em>:</p>
         <div class="kv">
@@ -31,48 +32,56 @@
           <div><span>Port</span><b>20777</b></div>
           <div><span>Spielernamen</span><b>An</b></div>
         </div>
-        <p class="urls-note"><b>Im Rennen mit anderen:</b> Diese Einstellungen macht jeder Fahrer für
-           sich. Damit im Overlay Namen statt Platzhalter stehen, muss auch bei den anderen in der Lobby
-           <em>Spielernamen</em> auf <b>An</b> stehen. Wer seine Telemetrie zusätzlich von
-           <em>Eingeschränkt</em> auf <b>Öffentlich</b> stellt, liefert auch das, was Onboard und
-           Reifenanzeige brauchen. Nötig ist das nicht, das Overlay läuft auch ohne.</p>
+        <p class="urls-note"><b>Im Rennen mit anderen</b> stellt das jeder Fahrer für sich ein. Damit im
+           Overlay Namen statt Platzhalter stehen, brauchen auch die anderen in der Lobby
+           <em>Spielernamen</em> auf <b>An</b>. Wer seine Telemetrie von <em>Eingeschränkt</em> auf
+           <b>Öffentlich</b> stellt, liefert zusätzlich, was Onboard und Reifenanzeige brauchen. Nötig
+           ist das nicht.</p>
       </li>
-      <li>
+      <li id="starten" data-nav="3 Starten">
         <h3>Starten</h3>
         <p>EXE öffnen. Schaltbrett, HUD und Server gehen zusammen auf, sonst ist nichts zu tun.</p>
-        <p class="urls-note"><b>Beim ersten Start</b> fragt die Windows-Firewall, ob das Programm im
-           Netzwerk erreichbar sein darf. Für Regie und Settings vom Handy oder zweiten PC
-           <b>Private Netzwerke</b> erlauben. Wer nur am eigenen Rechner arbeitet, braucht das nicht.</p>
-        <p class="urls-note"><b>Mehrere Monitore?</b> Im Schaltbrett unter <em>Bildschirm</em> den Monitor
+        <p class="urls-note"><b>Firewall:</b> Beim ersten Start fragt Windows, ob das Programm im
+           Netzwerk erreichbar sein darf. Für Regie und Einstellungen vom Handy oder zweiten PC
+           <b>Private Netzwerke</b> erlauben. Nur am eigenen Rechner braucht es das nicht.</p>
+        <p class="urls-note"><b>Mehrere Monitore:</b> Im Schaltbrett unter <em>Bildschirm</em> den Monitor
            fürs HUD wählen. Es legt sich bildschirmfüllend darauf und erscheint beim nächsten Start
            wieder dort.</p>
       </li>
-      <li>
+      <li id="einrichten" data-nav="4 Einrichten">
         <h3>Einrichten</h3>
-        <p>Zwei Seiten im Browser. Im Schaltbrett gibt es für beide einen Knopf, oder du rufst sie direkt auf,
+        <p>Zwei Seiten im Browser. Im Schaltbrett hat jede einen Knopf; direkt erreichst du sie,
            sobald der Server läuft:</p>
         <div class="urls">
           <div><code>/regie</code><span>Das ganze Feld, Kamera-Tipp, Kamera setzen, die Einblendungen, VirtualCam und OBS</span></div>
           <div><code>/settings</code><span>Design, Branding, Farben, Deckkraft, Sichtbarkeit, Layout, WM-Punkte, VirtualCam, OBS</span></div>
         </div>
         <p class="urls-note"><b>Vom Handy, Tablet oder zweiten PC</b> fragt die Seite beim ersten Aufruf
-           nach einem Code. Er steht im Schaltbrett unter <em>Zugriff</em>. Einmal eingegeben, bleibt
-           das Gerät freigegeben.</p>
-        <p class="urls-note">Das Overlay selbst wird nicht im Browser aufgerufen. Es läuft im HUD-Fenster
-           und für die Aufnahme im OBS-Fenster.</p>
+           nach dem Code aus dem Schaltbrett (<em>Zugriff</em>). Danach bleibt das Gerät freigegeben.</p>
+        <p class="urls-note"><b>Das Overlay selbst</b> öffnest du nicht im Browser. Es läuft im
+           HUD-Fenster und für die Aufnahme im <a href="obs.html">OBS-Fenster</a>.</p>
       </li>
     </ol>
+  </div>
+</section>
 
-    <div class="callout">
-      <b>Selbst-Update.</b> Beim Start sieht das Programm still nach, ob es eine neuere Version gibt.
-      Der Download wird gegen Größe und SHA-256 geprüft, bevor er die laufende Datei ersetzt.
-      Die alte bleibt als Rückfallebene liegen, bis die neue einmal gestartet ist.
-      Eine bestimmte Version wählst du im Schaltbrett gezielt aus.
-    </div>
-    <div class="callout" id="update">
-      <b>Schon 0.2.x im Einsatz?</b> Dann bringt dich der Update-Knopf ganz normal auf die neue
-      C++-Version. Einstellungen, WM-Stände und Fensterlage bleiben, die alte Datei räumt die neue beim
-      ersten Start selbst weg. Zurück auf eine 0.2.x geht im Schaltbrett genauso.
+<section class="sec" id="updates" data-nav="Updates">
+  <div class="wrap">
+    <h2>Updates</h2>
+    <div class="hinweise">
+      <div class="hinweis">
+        <h3>Selbst-Update</h3>
+        <p>Beim Start sieht das Programm still nach, ob es eine neuere Version gibt. Der Download
+          wird gegen Größe und SHA-256 geprüft, bevor er die laufende Datei ersetzt. Die alte bleibt
+          als Rückfallebene liegen, bis die neue einmal gestartet ist. Eine bestimmte Version wählst
+          du im Schaltbrett gezielt aus.</p>
+      </div>
+      <div class="hinweis" id="update">
+        <h3>Von 0.2.x umsteigen</h3>
+        <p>Der Update-Knopf bringt dich ganz normal auf die C++-Version. Einstellungen, WM-Stände und
+          Fensterlage bleiben, die alte Datei räumt die neue beim ersten Start selbst weg. Zurück auf
+          eine 0.2.x geht im Schaltbrett genauso.</p>
+      </div>
     </div>
   </div>
 </section>

@@ -29,7 +29,7 @@
 <meta name="twitter:card" content="summary_large_image">
 
 <link rel="preload" href="assets/fonts/Teko.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/site.css?v=30">
+<link rel="stylesheet" href="assets/css/site.css?v=31">
 <script>
 // Vor dem ersten Anstrich: .js schaltet die Einblend-Animationen frei, und wer
 // die Seite in der falschen Sprache aufruft, wird gleich hier umgeleitet - so
@@ -78,9 +78,16 @@ document.documentElement.className += " js";
           <a href="layout.html"><b>Layout & Designs</b><small>Ankerpunkte, Größe, Ebene und die zwei Designs</small></a>
         </div>
       </div>
-      <a href="regie.html">Regie</a>
-      <a href="builder.html">Builder</a>
-      <a href="obs.html">OBS</a>
+      <div class="gruppe">
+        <button class="gruppe-knopf" type="button" aria-expanded="false" aria-controls="g-werkzeuge">Werkzeuge
+          <svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+        <div class="gruppe-panel" id="g-werkzeuge">
+          <a href="regie.html"><b>Regie</b><small>Einblendungen, Kamera und OBS steuern, auch vom Handy</small></a>
+          <a href="obs.html"><b>Aufnahme & Stream</b><small>Eigenes Fenster, Fensteraufnahme, Farbschlüssel</small></a>
+          <a href="builder.html"><b>Design Builder</b><small>Farben, Schriften und Lage im Browser zusammenstellen</small></a>
+          <a href="leaks.html"><b>Leaks</b><small>Was gerade entsteht</small></a>
+        </div>
+      </div>
       <div class="gruppe" data-aktiv>
         <button class="gruppe-knopf" type="button" aria-expanded="false" aria-controls="g-hilfe">Hilfe
           <svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
@@ -90,7 +97,6 @@ document.documentElement.className += " js";
           <a href="versionen.html" aria-current="page"><b>Versionen</b><small>Was in welcher Version dazugekommen ist</small></a>
         </div>
       </div>
-      <a href="leaks.html">Leaks</a>
       <span class="menu-rechts">
         <a class="stand" href="versionen.html" title="Aktuelle Version: was neu ist" aria-current="page">v0.3.3</a>
         <a class="sprachwahl" href="en/versionen.html" id="sprachwahl"
@@ -113,10 +119,21 @@ document.documentElement.className += " js";
   </div>
 </section>
 
+<nav class="seitennav" aria-label="Auf dieser Seite">
+  <div class="wrap seitennav-in">
+    <span class="seitennav-titel">Auf dieser Seite</span>
+    <a href="#v033">0.3.3 VirtualCam</a>
+    <a href="#v032">0.3.2 Monitor</a>
+    <a href="#v031">0.3.1 F1 TV &amp; OBS</a>
+    <a href="#v030">0.3.0 C++</a>
+    <a href="#v02">0.2 Python</a>
+  </div>
+</nav>
+
 <section class="sec">
   <div class="wrap">
 
-    <article class="version aktuell" id="v033">
+    <article class="version aktuell" id="v033" data-nav="0.3.3 VirtualCam">
       <div class="version-kopf"><b>0.3.3</b><span>November 2026</span><span class="etikett">Aktuell</span></div>
       <div>
         <h2>VirtualCam</h2>
@@ -136,7 +153,7 @@ document.documentElement.className += " js";
       </div>
     </article>
 
-    <article class="version" id="v032">
+    <article class="version" id="v032" data-nav="0.3.2 Monitor">
       <div class="version-kopf"><b>0.3.2</b><span>November 2026</span></div>
       <div>
         <h2>Monitor wählen</h2>
@@ -147,7 +164,7 @@ document.documentElement.className += " js";
       </div>
     </article>
 
-    <article class="version" id="v031">
+    <article class="version" id="v031" data-nav="0.3.1 F1 TV &amp; OBS">
       <div class="version-kopf"><b>0.3.1</b><span>Oktober 2026</span></div>
       <div>
         <h2>F1-TV-Look, OBS und Zugriff</h2>
@@ -163,7 +180,7 @@ document.documentElement.className += " js";
       </div>
     </article>
 
-    <article class="version" id="v030">
+    <article class="version" id="v030" data-nav="0.3.0 C++">
       <div class="version-kopf"><b>0.3.0</b><span>Oktober 2026</span></div>
       <div>
         <h2>Neu in C++</h2>
@@ -178,7 +195,7 @@ document.documentElement.className += " js";
       </div>
     </article>
 
-    <article class="version" id="v02">
+    <article class="version" id="v02" data-nav="0.2 Python">
       <div class="version-kopf"><b>0.2</b><span>bis September 2026</span></div>
       <div>
         <h2>Die Python-Version</h2>
@@ -214,8 +231,8 @@ document.documentElement.className += " js";
         <h4>Werkzeuge</h4>
         <ul>
           <li><a href="regie.html">Regie</a></li>
-          <li><a href="builder.html">Design Builder</a></li>
           <li><a href="obs.html">Aufnahme & Stream</a></li>
+          <li><a href="builder.html">Design Builder</a></li>
           <li><a href="leaks.html">Leaks</a></li>
         </ul>
       </div>
@@ -240,6 +257,6 @@ document.documentElement.className += " js";
   </div>
 </footer>
 
-<script src="assets/js/site.js?v=30"></script>
+<script src="assets/js/site.js?v=31"></script>
 </body>
 </html>

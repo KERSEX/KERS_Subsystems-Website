@@ -29,7 +29,7 @@
 <meta name="twitter:card" content="summary_large_image">
 
 <link rel="preload" href="../assets/fonts/Teko.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/css/site.css?v=30">
+<link rel="stylesheet" href="../assets/css/site.css?v=31">
 <script>
 // Vor dem ersten Anstrich: .js schaltet die Einblend-Animationen frei, und wer
 // die Seite in der falschen Sprache aufruft, wird gleich hier umgeleitet - so
@@ -78,9 +78,16 @@ document.documentElement.className += " js";
           <a href="layout.html"><b>Layout & designs</b><small>Anchors, size, layer and the two designs</small></a>
         </div>
       </div>
-      <a href="regie.html">Control</a>
-      <a href="builder.html">Builder</a>
-      <a href="obs.html">OBS</a>
+      <div class="gruppe">
+        <button class="gruppe-knopf" type="button" aria-expanded="false" aria-controls="g-werkzeuge">Tools
+          <svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+        <div class="gruppe-panel" id="g-werkzeuge">
+          <a href="regie.html"><b>Control</b><small>Control cut-ins, camera and OBS, from your phone too</small></a>
+          <a href="obs.html"><b>Recording & stream</b><small>Own window, window capture, colour key</small></a>
+          <a href="builder.html"><b>Design Builder</b><small>Put colours, fonts and positions together in the browser</small></a>
+          <a href="leaks.html"><b>Leaks</b><small>What is being built right now</small></a>
+        </div>
+      </div>
       <div class="gruppe" data-aktiv>
         <button class="gruppe-knopf" type="button" aria-expanded="false" aria-controls="g-hilfe">Help
           <svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
@@ -90,7 +97,6 @@ document.documentElement.className += " js";
           <a href="versionen.html"><b>Versions</b><small>What came with which version</small></a>
         </div>
       </div>
-      <a href="leaks.html">Leaks</a>
       <span class="menu-rechts">
         <a class="stand" href="versionen.html" title="Current version: what's new">v0.3.3</a>
         <a class="sprachwahl" href="../start.html" id="sprachwahl"
@@ -111,18 +117,29 @@ document.documentElement.className += " js";
   </div>
 </section>
 
+<nav class="seitennav" aria-label="On this page">
+  <div class="wrap seitennav-in">
+    <span class="seitennav-titel">On this page</span>
+    <a href="#laden">1 Download</a>
+    <a href="#telemetrie">2 Telemetry</a>
+    <a href="#starten">3 Start</a>
+    <a href="#einrichten">4 Set up</a>
+    <a href="#updates">Updates</a>
+  </div>
+</nav>
 
 <section class="sec" id="start">
   <div class="wrap">
     <ol class="steps">
-      <li>
+      <li id="laden" data-nav="1 Download">
         <h3>Download</h3>
-        <p>Put <code>KERS_Subsystems.exe</code> into a folder of its own. The button above
-           downloads it directly. No installation. On the first start a folder <code>data\</code>
-           appears next to it. That is where your settings, window position, championship
-           standings, own layouts, the circuit outlines you drove including the pit lane, the recordings and, in <code>data\logos</code>, your own logos live.</p>
+        <p>Put <code>KERS_Subsystems.exe</code> into a folder of its own. There is nothing to install.</p>
+        <p><a class="btn btn-sm" href="https://github.com/KERSEX/KERS_Overlay/releases/latest/download/KERS_Subsystems.exe">Get KERS_Subsystems.exe</a></p>
+        <p class="urls-note"><b>The <code>data\</code> folder</b> appears next to it on the first start.
+           It holds your settings, window position, championship standings, own layouts, learned
+           tracks including the pit lane, recordings and, in <code>data\logos</code>, your own logos.</p>
       </li>
-      <li>
+      <li id="telemetrie" data-nav="2 Telemetry">
         <h3>Switch telemetry on</h3>
         <p>In the game under <em>Settings → Telemetry</em>:</p>
         <div class="kv">
@@ -132,48 +149,55 @@ document.documentElement.className += " js";
           <div><span>Port</span><b>20777</b></div>
           <div><span>Player names</span><b>On</b></div>
         </div>
-        <p class="urls-note"><b>Racing with others:</b> every driver sets this for themselves. For
-           names instead of placeholders to show in the overlay, the others in the lobby need
-           <em>player names</em> set to <b>On</b> as well. Anyone who also switches their telemetry
-           from <em>restricted</em> to <b>public</b> supplies what onboard and the tyre display need.
-           That is optional, the overlay runs without it.</p>
+        <p class="urls-note"><b>Racing with others,</b> every driver sets this for themselves. For names
+           instead of placeholders in the overlay, the others in the lobby need <em>player names</em>
+           set to <b>On</b> as well. Switching your telemetry from <em>restricted</em> to <b>public</b>
+           also supplies what onboard and the tyre display need. That is optional.</p>
       </li>
-      <li>
+      <li id="starten" data-nav="3 Start">
         <h3>Start</h3>
         <p>Open the EXE. Control panel, HUD and server come up together, there is nothing else to do.</p>
-        <p class="urls-note"><b>On the first start</b> the Windows firewall asks whether the program
-           may be reached on the network. For the control page and settings from your phone or a
-           second PC, allow <b>private networks</b>. If you only use this PC, you don't need to.</p>
-        <p class="urls-note"><b>Several monitors?</b> Pick the monitor for the HUD under <em>Screen</em>
+        <p class="urls-note"><b>Firewall:</b> on the first start Windows asks whether the program may be
+           reached on the network. For the control page and settings from your phone or a second PC,
+           allow <b>private networks</b>. On this PC alone you don't need to.</p>
+        <p class="urls-note"><b>Several monitors:</b> pick the monitor for the HUD under <em>Screen</em>
            on the control panel. The HUD lays itself full-screen onto it and appears there again on the
            next start.</p>
       </li>
-      <li>
+      <li id="einrichten" data-nav="4 Set up">
         <h3>Set up</h3>
-        <p>Two pages in the browser. The control panel has a button for each, or you open them directly once
-           the server runs:</p>
+        <p>Two pages in the browser. Each has a button on the control panel; you can also open them
+           directly once the server runs:</p>
         <div class="urls">
           <div><code>/regie</code><span>The whole field, camera hint, camera control, the cut-ins, VirtualCam and OBS</span></div>
           <div><code>/settings</code><span>Design, branding, colours, opacity, visibility, layout, championship points, VirtualCam, OBS</span></div>
         </div>
-        <p class="urls-note"><b>From a phone, tablet or second PC</b> the page asks for a code on the first
-           visit. It is on the control panel under <em>Access</em>. Once entered, the device stays
-           cleared.</p>
-        <p class="urls-note">The overlay itself is not opened in a browser. It runs in the HUD
-           window and, for recording, in the OBS window.</p>
+        <p class="urls-note"><b>From a phone, tablet or second PC</b> the page asks for the code from the
+           control panel (<em>Access</em>) on the first visit. After that the device stays cleared.</p>
+        <p class="urls-note"><b>The overlay itself</b> is not opened in a browser. It runs in the HUD
+           window and, for recording, in the <a href="obs.html">OBS window</a>.</p>
       </li>
     </ol>
+  </div>
+</section>
 
-    <div class="callout">
-      <b>Self-update.</b> On start the program quietly checks whether a newer version exists. The
-      download is verified against size and SHA-256 before it replaces the running file. The old
-      one stays behind as a fallback until the new one has started once.
-      A specific version can be picked on the control panel.
-    </div>
-    <div class="callout" id="update">
-      <b>Already on 0.2.x?</b> Then the update button takes you to the new C++ version as usual.
-      Settings, championship standings and window position stay; the new file clears away the old one
-      on its first start. Going back to a 0.2.x works the same way on the control panel.
+<section class="sec" id="updates" data-nav="Updates">
+  <div class="wrap">
+    <h2>Updates</h2>
+    <div class="hinweise">
+      <div class="hinweis">
+        <h3>Self-update</h3>
+        <p>On start the program quietly checks whether a newer version exists. The download is
+          verified against size and SHA-256 before it replaces the running file. The old one stays
+          behind as a fallback until the new one has started once. A specific version can be picked
+          on the control panel.</p>
+      </div>
+      <div class="hinweis" id="update">
+        <h3>Moving up from 0.2.x</h3>
+        <p>The update button takes you to the C++ version as usual. Settings, championship standings
+          and window position stay; the new file clears away the old one on its first start. Going
+          back to a 0.2.x works the same way on the control panel.</p>
+      </div>
     </div>
   </div>
 </section>
@@ -201,8 +225,8 @@ document.documentElement.className += " js";
         <h4>Tools</h4>
         <ul>
           <li><a href="regie.html">Control</a></li>
-          <li><a href="builder.html">Design Builder</a></li>
           <li><a href="obs.html">Recording & stream</a></li>
+          <li><a href="builder.html">Design Builder</a></li>
           <li><a href="leaks.html">Leaks</a></li>
         </ul>
       </div>
@@ -227,6 +251,6 @@ document.documentElement.className += " js";
   </div>
 </footer>
 
-<script src="../assets/js/site.js?v=30"></script>
+<script src="../assets/js/site.js?v=31"></script>
 </body>
 </html>

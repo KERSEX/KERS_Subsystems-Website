@@ -21,9 +21,7 @@
       "layout": "Layout & Designs",
       "layout_text": "Ankerpunkte, Größe, Ebene und die zwei Designs",
       "regie": "Regie",
-      "builder": "Builder",
       "builder_lang": "Design Builder",
-      "obs": "OBS",
       "obs_lang": "Aufnahme & Stream",
       "start": "Schnellstart",
       "start_text": "In vier Schritten zum laufenden Overlay",
@@ -32,7 +30,12 @@
       "versionen": "Versionen",
       "versionen_text": "Was in welcher Version dazugekommen ist",
       "leaks": "Leaks",
-      "download": "Download"
+      "download": "Download",
+      "werkzeuge": "Werkzeuge",
+      "regie_text": "Einblendungen, Kamera und OBS steuern, auch vom Handy",
+      "obs_text": "Eigenes Fenster, Fensteraufnahme, Farbschlüssel",
+      "builder_text": "Farben, Schriften und Lage im Browser zusammenstellen",
+      "leaks_text": "Was gerade entsteht"
     },
     "stand_titel": "Aktuelle Version: was neu ist",
     "fuss_text": "Telemetrie-Overlay für F1 26. Kostenlos, quelloffen, entwickelt zusammen mit der Community im Discord.",
@@ -45,7 +48,8 @@
       "seite": "Quellcode dieser Seite"
     },
     "og_locale": "de_DE",
-    "vorschau_alt": "KERS Subsystems: Telemetrie-Overlay für F1 26 mit Timing Tower und VirtualCam"
+    "vorschau_alt": "KERS Subsystems: Telemetrie-Overlay für F1 26 mit Timing Tower und VirtualCam",
+    "auf_dieser_seite": "Auf dieser Seite"
   },
   "en": {
     "sprache": "en",
@@ -69,9 +73,7 @@
       "layout": "Layout & designs",
       "layout_text": "Anchors, size, layer and the two designs",
       "regie": "Control",
-      "builder": "Builder",
       "builder_lang": "Design Builder",
-      "obs": "OBS",
       "obs_lang": "Recording & stream",
       "start": "Quick start",
       "start_text": "Four steps to a running overlay",
@@ -80,7 +82,12 @@
       "versionen": "Versions",
       "versionen_text": "What came with which version",
       "leaks": "Leaks",
-      "download": "Download"
+      "download": "Download",
+      "werkzeuge": "Tools",
+      "regie_text": "Control cut-ins, camera and OBS, from your phone too",
+      "obs_text": "Own window, window capture, colour key",
+      "builder_text": "Put colours, fonts and positions together in the browser",
+      "leaks_text": "What is being built right now"
     },
     "stand_titel": "Current version: what's new",
     "fuss_text": "Telemetry overlay for F1 26. Free, open source, built together with the community on Discord.",
@@ -93,6 +100,7 @@
       "seite": "Source of this site"
     },
     "og_locale": "en_US",
-    "vorschau_alt": "KERS Subsystems: telemetry overlay for F1 26 with timing tower and VirtualCam"
+    "vorschau_alt": "KERS Subsystems: telemetry overlay for F1 26 with timing tower and VirtualCam",
+    "auf_dieser_seite": "On this page"
   }
 }

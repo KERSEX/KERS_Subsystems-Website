@@ -12,6 +12,7 @@
 <!-- ══════════════ OBS ══════════════ -->
 <section class="sec" id="obs">
   <div class="wrap">
+    <h2>In drei Schritten</h2>
     <p class="sub">KERS Subsystems zeichnet dieselbe Szene dafür ein zweites Mal:
       undurchsichtig, in Canvas-Größe, eigens für die Aufnahme.</p>
 
@@ -27,7 +28,7 @@
         <span class="way-no">02</span>
         <h3>In OBS aufnehmen</h3>
         <p><em>Fensteraufnahme</em> → Fenster <code>[KERS_Subsystems]: KERS OBS</code>,
-           Methode „Windows 10 (1903 und neuer)", <em>Fensterrahmen aufnehmen</em> aus.</p>
+           Methode „Windows 10 (1903 und neuer)“, <em>Fensterrahmen aufnehmen</em> aus.</p>
       </article>
       <article class="way">
         <span class="way-no">03</span>
@@ -38,35 +39,44 @@
            vorkommt. Grün kollidiert mit Sektoren und DRS, Blau mit Alpine, Williams und RB.</p>
       </article>
     </div>
+  </div>
+</section>
 
-    <div class="callout">
-      <b>Und die Monitoraufnahme?</b> Das HUD liegt auf dem Desktop, also ist es bei einer
-      Bildschirmaufnahme automatisch mit im Bild. Zum Streamen taugt das trotzdem wenig: du bekommst
-      alles mit, was sonst noch auf dem Bildschirm liegt, das Overlay hängt an der Auflösung und Lage
-      deines Monitors statt an der OBS-Canvas, und einzeln ein- oder ausblenden lässt sich nichts mehr.
-      Das eigene OBS-Fenster ist deshalb der empfohlene Weg.
-    </div>
-
-    <div class="callout">
-      <b>Warum nicht das HUD-Fenster selbst?</b> Ein durchsichtiges Fenster zeichnet unter Windows über
-      DirectComposition unmittelbar in den Desktop. Die Windows Graphics Capture, aus der OBS seine
-      Fensteraufnahme speist, liest dagegen die DWM-Umleitungsfläche, und die bekommt bei so einem
-      Fenster keine neuen Bilder mehr. An einem Fenster ist das nicht lösbar: entweder durchsichtig für
-      den Desktop oder undurchsichtig für die Aufnahme. Deshalb zwei.
-    </div>
-    <div class="callout">
-      <b>OBS aus der Regie steuern.</b> In OBS unter <em>Werkzeuge → WebSocket-Server-Einstellungen</em>
-      den Server einschalten, dann in <code>/settings</code> unter <em>OBS-Steuerung</em> verbinden.
-      Adresse und Passwort braucht es nur, wenn OBS auf einem anderen PC läuft bzw. eins verlangt. In der
-      <a href="regie.html">Regie</a> steht dann die Karte <em>OBS</em>: Szenen umschalten, Quellen ein- und
-      ausblenden, Audio, Übergänge, Stream und Aufnahme. Das Passwort bleibt verschlüsselt auf dem PC mit KERS.
-    </div>
-    <div class="callout">
-      <b>Die VirtualCam ist mit dabei.</b> Das Bild-im-Bild läuft auch im OBS-Fenster, gerechnet in der
-      Größe, die der Baustein im Layout hat, also auch bei 1440p scharf, und deckend, damit der
-      Farbschlüssel nichts davon frisst. Die Bildrate in den Einstellungen (<em>VirtualCam</em>) gilt für
-      beide Fenster: Wer Grafiklast sparen will, stellt sie dort auf 60 oder 30.
-      <a href="virtualcam.html">Zur VirtualCam</a>
+<section class="sec" id="wissen">
+  <div class="wrap">
+    <h2>Gut zu wissen</h2>
+    <div class="hinweise">
+      <div class="hinweis">
+        <h3>OBS aus der Regie steuern</h3>
+        <p>In OBS unter <em>Werkzeuge → WebSocket-Server-Einstellungen</em> den Server einschalten, dann
+          in <code>/settings</code> unter <em>OBS-Steuerung</em> verbinden. Adresse und Passwort braucht es
+          nur, wenn OBS auf einem anderen PC läuft bzw. eins verlangt.</p>
+        <p>In der <a href="regie.html">Regie</a> steht dann die Karte <em>OBS</em>: Szenen, Quellen,
+          Audio, Übergänge, Stream und Aufnahme. Das Passwort bleibt verschlüsselt auf dem PC mit KERS.</p>
+      </div>
+      <div class="hinweis">
+        <h3>Die VirtualCam ist mit dabei</h3>
+        <p>Das Bild-im-Bild läuft auch im OBS-Fenster, gerechnet in der Größe, die der Baustein im
+          Layout hat (also auch bei 1440p scharf), und deckend, damit der Farbschlüssel nichts davon
+          frisst.</p>
+        <p>Die Bildrate in den Einstellungen (<em>VirtualCam</em>) gilt für beide Fenster. Wer
+          Grafiklast sparen will, stellt sie dort auf 60 oder 30. <a href="virtualcam.html">Zur VirtualCam</a></p>
+      </div>
+      <div class="hinweis">
+        <h3>Und die Monitoraufnahme?</h3>
+        <p>Das HUD liegt auf dem Desktop, also ist es bei einer Bildschirmaufnahme automatisch mit im
+          Bild. Zum Streamen taugt das wenig: Du bekommst alles mit, was sonst auf dem Bildschirm liegt,
+          das Overlay hängt an Auflösung und Lage deines Monitors statt an der OBS-Canvas, und einzeln
+          ausblenden lässt sich nichts mehr.</p>
+      </div>
+      <div class="hinweis">
+        <h3>Warum zwei Fenster?</h3>
+        <p>Ein durchsichtiges Fenster zeichnet unter Windows über DirectComposition unmittelbar in den
+          Desktop. Die Windows Graphics Capture, aus der OBS seine Fensteraufnahme speist, liest dagegen
+          die DWM-Umleitungsfläche, und die bekommt bei so einem Fenster keine neuen Bilder mehr.
+          Ein Fenster kann nur eins: durchsichtig für den Desktop oder deckend für die Aufnahme.</p>
+      </div>
     </div>
   </div>
 </section>
+

@@ -11,10 +11,9 @@
       <!-- VOR 0.3.4 --><a class="bald" href="#virtualcam"><b>Neu</b>0.3.3: die VirtualCam, Bild-im-Bild mit eigener 3D-Kamera <i aria-hidden="true">→</i></a><!-- SONST --><a class="bald" href="versionen.html"><b>Neu</b>Was in Version {{STAND}} dazugekommen ist <i aria-hidden="true">→</i></a><!-- ENDE -->
       <h1>Dein Rennen,<br><em id="wechsel" data-saetze="in Zahlen.|in Echtzeit.|auf einen Blick.|aus jedem Winkel.|sofort lesbar.">in Zahlen.</em></h1>
       <p class="lead">
-        KERS Subsystems hört auf den Telemetrie-Strom von <strong>F1&nbsp;26</strong> und macht daraus
-        ein Overlay, das die Lage sofort lesbar macht: Timing Tower, Trackmap, Kampfgruppen,
-        Boxenstopps, Strafen, dazu eine eigene 3D-Kamera für das, was woanders passiert.
-        Als rahmenloses Fenster über dem Spiel und als eigenes Fenster für die Aufnahme in OBS.
+        KERS Subsystems macht aus der Telemetrie von <strong>F1&nbsp;26</strong> ein Live-Overlay:
+        Timing Tower, Trackmap, Battle-Boxen und eine eigene 3D-Kamera. Es liegt über dem Spiel und
+        hat ein eigenes Fenster für OBS.
       </p>
       <div class="cta">
         <a class="btn btn-lg" href="https://github.com/KERSEX/KERS_Overlay/releases/latest/download/KERS_Subsystems.exe">
@@ -61,20 +60,74 @@
   <div class="wrap trio">
     <article>
       <h3>Über dem Spiel</h3>
-      <p>Ein rahmenloses Fenster, das immer oben bleibt, auf dem Monitor deiner Wahl. Wenn du es
-         sperrst, gehen alle Klicks hindurch und du spielst ganz normal weiter.</p>
+      <p>Ein rahmenloses Fenster, immer oben, auf dem Monitor deiner Wahl. Gesperrt gehen alle
+         Klicks durch zum Spiel.</p>
+      <a class="weiter" href="start.html">Einrichten</a>
     </article>
     <article>
       <h3>In OBS</h3>
-      <p>Ein zweites, undurchsichtiges Fenster in Canvas-Größe. In OBS holst du es per
-         Fensteraufnahme und stellst den Farbschlüssel auf Magenta.</p>
+      <p>Ein eigenes, deckendes Fenster in Canvas-Größe. Fensteraufnahme, Farbschlüssel auf
+         Magenta, fertig.</p>
+      <a class="weiter" href="obs.html">Anleitung für OBS</a>
     </article>
     <article>
       <h3>Vom Handy</h3>
-      <p>Regie und Einstellungen sind Webseiten, die das Programm selbst ausliefert. Im selben WLAN
-         bedienst du sie auch vom Handy, sobald du es einmal mit dem Code aus dem Schaltbrett
-         freigegeben hast. Über die Regie lässt sich sogar die <a href="regie.html">Kamera im Spiel</a> umschalten.</p>
+      <p>Regie und Einstellungen laufen im Browser, im selben WLAN auch auf dem Handy. Von dort
+         steuerst du Einblendungen und die Kamera im Spiel.</p>
+      <a class="weiter" href="regie.html">Zur Regie</a>
     </article>
+  </div>
+</section>
+
+<section class="sec" id="bausteine">
+  <div class="wrap">
+    <h2>Die Bausteine</h2>
+    <p class="sub"><span data-gen="anzahl-wort">Vierzehn</span> Teile, jedes einzeln schaltbar und frei
+      platzierbar. Was gerade nichts zu zeigen hat, bleibt still.</p>
+    <div class="uebersicht">
+      <!-- UEBERSICHT:START -->
+      <div class="ub-gruppe">
+        <h3>Überblick</h3>
+        <ul>
+          <li><a href="bausteine.html#b-tower">Timing Tower</a></li>
+          <li><a href="bausteine.html#b-trackmap">Trackmap</a></li>
+          <li><a href="bausteine.html#b-champ">WM-Stand</a></li>
+        </ul>
+      </div>
+      <div class="ub-gruppe">
+        <h3>Rennen</h3>
+        <ul>
+          <li><a href="bausteine.html#b-lights">Start-Ampel</a></li>
+          <li><a href="bausteine.html#b-battles">Battle-Boxen</a></li>
+          <li><a href="bausteine.html#b-pitproj">Pit-Projektion</a></li>
+          <li><a href="bausteine.html#b-pitcards">Boxenstopp-Karten</a></li>
+        </ul>
+      </div>
+      <div class="ub-gruppe">
+        <h3>Qualifying</h3>
+        <ul>
+          <li><a href="bausteine.html#b-hotlaps">Hotlap-Boxen</a></li>
+          <li><a href="bausteine.html#b-danger">Gefahrenzone</a></li>
+        </ul>
+      </div>
+      <div class="ub-gruppe">
+        <h3>Einblendungen</h3>
+        <ul>
+          <li><a href="bausteine.html#b-racemsg">Meldungs-Banner</a></li>
+          <li><a href="bausteine.html#b-flbanner">Fastest-Lap-Banner</a></li>
+          <li><a href="bausteine.html#b-lowerthird">Lower-Third</a></li>
+        </ul>
+      </div>
+      <div class="ub-gruppe">
+        <h3>Kamera</h3>
+        <ul>
+          <li><a href="bausteine.html#b-onboard">Onboard</a></li>
+          <li><a href="bausteine.html#b-virtualcam">VirtualCam</a></li>
+        </ul>
+      </div>
+      <!-- UEBERSICHT:ENDE -->
+    </div>
+    <p class="verlauf-mehr"><a class="weiter" href="bausteine.html">Alle Bausteine erklärt</a></p>
   </div>
 </section>
 
@@ -126,25 +179,6 @@
           <a class="weiter" href="regie.html">Steuerung in der Regie</a></p>
       </div>
     </div>
-  </div>
-</section>
-
-<section class="sec" id="neu">
-  <div class="wrap">
-    <h2>Letzte Versionen</h2>
-    <p class="sub">Das Programm sucht beim Start nach Updates und aktualisiert sich selbst. Vieles davon
-      kam als Wunsch aus dem Discord.</p>
-    <ol class="verlauf">
-      <li><a href="versionen.html#v033"><span class="v">0.3.3</span><time datetime="2026-11">Nov 2026</time>
-        <span><b>VirtualCam.</b> Bild-im-Bild mit eigener 3D-Kamera, Auto-Regie und Wiederholungen. Eigene Logos aus <code>data\logos</code>.</span></a></li>
-      <li><a href="versionen.html#v032"><span class="v">0.3.2</span><time datetime="2026-11">Nov 2026</time>
-        <span><b>Monitor wählen.</b> Bei mehreren Bildschirmen legt das Schaltbrett das HUD direkt auf den gewünschten.</span></a></li>
-      <li><a href="versionen.html#v031"><span class="v">0.3.1</span><time datetime="2026-10">Okt 2026</time>
-        <span><b>F1-TV-Design und OBS.</b> Zweites Design, OBS-Steuerung in der Regie, Team-WM mit eigenen Punkten, Zugriff mit Code.</span></a></li>
-      <li><a href="versionen.html#v030"><span class="v">0.3.0</span><time datetime="2026-10">Okt 2026</time>
-        <span><b>Neu in C++.</b> Server und HUD in einer EXE, ohne Konsolenfenster.</span></a></li>
-    </ol>
-    <p class="verlauf-mehr"><a class="weiter" href="versionen.html">Alle Versionen</a></p>
   </div>
 </section>
 
@@ -209,6 +243,25 @@
         </figure>
       </div>
     </div>
+  </div>
+</section>
+
+<section class="sec" id="neu">
+  <div class="wrap">
+    <h2>Letzte Versionen</h2>
+    <p class="sub">Das Programm sucht beim Start nach Updates und aktualisiert sich selbst. Vieles davon
+      kam als Wunsch aus dem Discord.</p>
+    <ol class="verlauf">
+      <li><a href="versionen.html#v033"><span class="v">0.3.3</span><time datetime="2026-11">Nov 2026</time>
+        <span><b>VirtualCam.</b> Bild-im-Bild mit eigener 3D-Kamera, Auto-Regie und Wiederholungen. Eigene Logos aus <code>data\logos</code>.</span></a></li>
+      <li><a href="versionen.html#v032"><span class="v">0.3.2</span><time datetime="2026-11">Nov 2026</time>
+        <span><b>Monitor wählen.</b> Bei mehreren Bildschirmen legt das Schaltbrett das HUD direkt auf den gewünschten.</span></a></li>
+      <li><a href="versionen.html#v031"><span class="v">0.3.1</span><time datetime="2026-10">Okt 2026</time>
+        <span><b>F1-TV-Design und OBS.</b> Zweites Design, OBS-Steuerung in der Regie, Team-WM mit eigenen Punkten, Zugriff mit Code.</span></a></li>
+      <li><a href="versionen.html#v030"><span class="v">0.3.0</span><time datetime="2026-10">Okt 2026</time>
+        <span><b>Neu in C++.</b> Server und HUD in einer EXE, ohne Konsolenfenster.</span></a></li>
+    </ol>
+    <p class="verlauf-mehr"><a class="weiter" href="versionen.html">Alle Versionen</a></p>
   </div>
 </section>
 

@@ -12,6 +12,7 @@
 
 <section class="sec" id="obs">
   <div class="wrap">
+    <h2>In three steps</h2>
     <p class="sub">KERS Subsystems draws the same scene a second time for that: opaque,
       at canvas size, purely for recording.</p>
 
@@ -38,36 +39,44 @@
            Green clashes with sectors and DRS, blue with Alpine, Williams and RB.</p>
       </article>
     </div>
+  </div>
+</section>
 
-    <div class="callout">
-      <b>What about a display capture?</b> The HUD sits on the desktop, so a screen capture picks it
-      up automatically. It still makes a poor stream: you get everything else on screen as well, the
-      overlay depends on your monitor's resolution and position instead of the OBS canvas, and
-      nothing can be shown or hidden separately any more. The dedicated OBS window is the
-      recommended way.
-    </div>
-
-    <div class="callout">
-      <b>Why not the HUD window itself?</b> A transparent window draws straight into the desktop via
-      DirectComposition on Windows. Windows Graphics Capture, which feeds the OBS window capture,
-      reads the DWM redirection surface instead, and that stops receiving new frames for such a
-      window. With one window it can't be solved: either transparent for the desktop or opaque for
-      the recording. Hence two.
-    </div>
-    <div class="callout">
-      <b>Control OBS from the control page.</b> In OBS, switch on the server under <em>Tools → WebSocket
-      Server Settings</em>, then connect in <code>/settings</code> under <em>OBS control</em>. Address and
-      password are only needed if OBS runs on another PC or asks for one. The
-      <a href="regie.html">control page</a> then shows the <em>OBS</em> card: switch scenes, show and hide
-      sources, audio, transitions, stream and recording. The password stays encrypted on the PC running KERS.
-    </div>
-    <div class="callout">
-      <b>The VirtualCam comes along.</b> The picture-in-picture runs in the OBS window too, rendered at the
-      size the module has in the layout, so it stays sharp at 1440p, and opaque so the colour key doesn’t
-      eat into it. The frame rate in the settings (<em>VirtualCam</em>) applies to both windows: to save
-      GPU load, set it to 60 or 30 there.
-      <a href="virtualcam.html">To the VirtualCam</a>
+<section class="sec" id="wissen">
+  <div class="wrap">
+    <h2>Good to know</h2>
+    <div class="hinweise">
+      <div class="hinweis">
+        <h3>Control OBS from the control page</h3>
+        <p>In OBS, switch on the server under <em>Tools → WebSocket Server Settings</em>, then connect in
+          <code>/settings</code> under <em>OBS control</em>. Address and password are only needed if OBS
+          runs on another PC or asks for one.</p>
+        <p>The <a href="regie.html">control page</a> then shows the <em>OBS</em> card: scenes, sources,
+          audio, transitions, stream and recording. The password stays encrypted on the PC running KERS.</p>
+      </div>
+      <div class="hinweis">
+        <h3>The VirtualCam comes along</h3>
+        <p>The picture-in-picture runs in the OBS window too, rendered at the size the module has in the
+          layout (so it stays sharp at 1440p), and opaque so the colour key doesn’t eat into it.</p>
+        <p>The frame rate in the settings (<em>VirtualCam</em>) applies to both windows. To save GPU
+          load, set it to 60 or 30 there. <a href="virtualcam.html">To the VirtualCam</a></p>
+      </div>
+      <div class="hinweis">
+        <h3>What about a display capture?</h3>
+        <p>The HUD sits on the desktop, so a screen capture picks it up automatically. It still makes a
+          poor stream: you get everything else on screen as well, the overlay depends on your monitor's
+          resolution and position instead of the OBS canvas, and nothing can be hidden separately any
+          more.</p>
+      </div>
+      <div class="hinweis">
+        <h3>Why two windows?</h3>
+        <p>A transparent window draws straight into the desktop via DirectComposition on Windows.
+          Windows Graphics Capture, which feeds the OBS window capture, reads the DWM redirection
+          surface instead, and that stops receiving new frames for such a window. One window can only
+          do one: transparent for the desktop or opaque for the recording.</p>
+      </div>
     </div>
   </div>
 </section>
+
 
