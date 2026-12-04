@@ -961,11 +961,13 @@
     w.innerHTML = '<div class="vc-kopf"><span class="vc-punkt"><b>REPLAY</b></span><span class="vc-titel"></span>'
       + '<span class="vc-name">VIRTUAL CAM</span></div>'
       + '<div class="vc-bild"><canvas></canvas><div class="vc-schilder"></div>'
+      + '<div class="vc-wisch" aria-hidden="true"><i></i><i></i><b>REPLAY</b></div>'
       + '<p class="vc-ohne">' + this.T.ohne + '</p>'
       + '<button type="button" class="vc-play" aria-label="' + this.T.start + '"><span></span></button></div>';
     this.canvas = w.querySelector("canvas");
     this.titelEl = w.querySelector(".vc-titel");
     this.schilderEl = w.querySelector(".vc-schilder");
+    this.wischEl = w.querySelector(".vc-wisch");
     this.schildEls = [];
     for (var i = 0; i < 6; i++) {
       var s = document.createElement("div");
@@ -1235,7 +1237,51 @@
     this.schilder(Z, art, c.clientWidth, c.clientHeight);
     var t = this.titel();
     if (t !== this.titelText) { this.titelText = t; this.titelEl.textContent = t || "—"; }
-    this.wurzel.classList.toggle("vc-replay", !!this.wdh);
+    var replay = !!this.wdh;
+    if (replay !== this.warReplay) {
+      if (this.warReplay !== undefined) this.wischen(replay);
+      this.warReplay = replay;
+    }
+    this.wurzel.classList.toggle("vc-replay", replay);
+  };
+
+  // Wischer bei Beginn und Ende einer Wiederholung, wie ReplayWipe.qml (ab 0.3.4):
+  // zwei schraege Baender im dunklen F1-TV-Grau mit feinen weissen Kanten ziehen von
+  // links ueber das Bild (das hellere laeuft voraus), halten kurz - zu Beginn mit
+  // "REPLAY" - und ziehen nach rechts ab. Kein Rot.
+  VC.wischen = function (mitSchrift) {
+    var w = this.wischEl;
+    if (!w || !w.animate || (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches)) return;
+    var W = w.clientWidth, H = w.clientHeight;
+    if (!W || !H) return;
+    var s = H * 0.35, start = -(W + 2 * s), mitte = -s, ende = W + s;
+    var halt = mitSchrift ? 500 : 100, ab = 340 + 150 + halt, T = ab + 340;
+    var raus = "cubic-bezier(.33,1,.68,1)", rein = "cubic-bezier(.32,0,.67,0)";
+    var lage = function (x) { return "translateX(" + x.toFixed(1) + "px) skewX(-19.29deg)"; };
+    var baender = w.querySelectorAll("i"), hinten = baender[0], vorn = baender[1], schrift = w.querySelector("b");
+    schrift.textContent = mitSchrift ? "REPLAY" : "";
+    (this.wischLauf || []).forEach(function (a) { a.cancel(); });
+    w.classList.add("an");
+    this.wischLauf = [
+      hinten.animate([
+        { transform: lage(start), offset: 0, easing: raus },
+        { transform: lage(mitte), offset: 260 / T },
+        { transform: lage(mitte), offset: ab / T, easing: rein },
+        { transform: lage(ende), offset: (ab + 260) / T },
+        { transform: lage(ende), offset: 1 }], { duration: T, fill: "both" }),
+      vorn.animate([
+        { transform: lage(start), offset: 0 },
+        { transform: lage(start), offset: 80 / T, easing: raus },
+        { transform: lage(mitte), offset: 340 / T },
+        { transform: lage(mitte), offset: (ab + 80) / T, easing: rein },
+        { transform: lage(ende), offset: 1 }], { duration: T, fill: "both" }),
+      schrift.animate([
+        { opacity: 0, offset: 0 }, { opacity: 0, offset: 340 / T }, { opacity: 1, offset: 490 / T },
+        { opacity: 1, offset: ab / T }, { opacity: 0, offset: (ab + 120) / T }, { opacity: 0, offset: 1 }],
+        { duration: T, fill: "both" })
+    ];
+    var self = this;
+    this.wischLauf[1].onfinish = function () { w.classList.remove("an"); self.wischLauf = null; };
   };
 
   // Namensschilder: Motiv-Autos + bis zu drei nahe, wer sich ueberdeckt, rueckt hoch.

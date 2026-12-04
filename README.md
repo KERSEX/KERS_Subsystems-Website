@@ -70,7 +70,7 @@ Teilen-Link (`#d=…`).
 `src/hud/vcam*.cpp`) mit WebGL nach: dieselben prozeduralen Netze (Auto nach den
 2026er Regeln, Strecke auf Gelände mit Randsteinen und Start/Ziel-Strich), dieselben
 Kameras (Vogel, Heli, Verfolger, Onboard, Heck, TV mit denselben Standorten), die
-Auto-Regie mit Punkten, Sperrzone um das Spielbild und Wiederholungen, die
+Auto-Regie mit Punkten, Sperrzone um das Spielbild und Wiederholungen samt Wischer (ab 0.3.4), die
 Namensschilder samt Entzerren und beide Looks (KERS und F1 TV). Erfunden ist nur das
 Rennen darauf — ein kleines Modell mit Tempoprofil aus der Kurvenkrümmung,
 Windschatten-Überholen und einem Gummiband, das das Feld beisammenhält.
@@ -157,7 +157,10 @@ Das kommt aus dem Hauptprojekt, damit es nicht still veraltet:
   der Download-Knopf lädt genau dessen Anhängsel
 
 `tools/bausteine.py` schreibt daraus die Karten zwischen den Marken
-`<!-- BAUSTEINE:START -->` und `<!-- BAUSTEINE:ENDE -->`, die Felder
+`<!-- BAUSTEINE:START -->` und `<!-- BAUSTEINE:ENDE -->` (offen und nach den
+`GRUPPEN` im Skript sortiert; ein Baustein ohne Gruppe landet unter „Weitere“),
+die knappe Übersicht auf der Startseite zwischen `<!-- UEBERSICHT:START -->` und
+`<!-- UEBERSICHT:ENDE -->`, die englischen Namen aus `NAMEN`, die Felder
 `data-gen="anzahl"`, `"anzahl-wort"`, `"version"` und `"groesse"` sowie
 `seiten/stand.json` — in die Quellen unter `seiten/`, aus denen `tools/seiten.py`
 danach die Seiten baut. Der Pages-Workflow holt das Overlay dafür im Stand des
@@ -190,6 +193,13 @@ Schlüssel aus `LAYOUT_TEILE`. Sie sind Prosa und können nicht aus dem Quelltex
 neuer Baustein bekommt deshalb zunächst einen Platzhalter, und das Skript meldet
 ihn auf stderr. Ein Schlüssel, den es im Overlay nicht mehr gibt, wird ebenfalls
 gemeldet.
+
+## Sprungleiste „Auf dieser Seite“
+
+Steht in einer Inhaltsdatei die Marke `<!-- SEITENNAV -->`, baut `tools/seiten.py`
+dort die Leiste aus allen Elementen mit `id` und `data-nav="Beschriftung"`, in der
+Reihenfolge auf der Seite. Sie klebt unter der Kopfzeile; `site.js` markiert den
+Abschnitt, in dem man gerade liest.
 
 ## Text für die nächste Version vorab
 

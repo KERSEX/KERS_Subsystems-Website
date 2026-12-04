@@ -1,5 +1,5 @@
 <!-- titel: Versionen — KERS Subsystems -->
-<!-- beschreibung: Was in welcher Version von KERS Subsystems dazugekommen ist: VirtualCam in 0.3.3, Monitor-Auswahl in 0.3.2, F1-TV-Design und OBS-Steuerung in 0.3.1, die Umstellung auf C++ in 0.3.0. -->
+<!-- beschreibung: Was in welcher Version von KERS Subsystems dazugekommen ist: neue Regie und Nameplate in 0.3.4, VirtualCam in 0.3.3, Monitor-Auswahl in 0.3.2, F1-TV-Design und OBS-Steuerung in 0.3.1, die Umstellung auf C++ in 0.3.0. -->
 
 <section class="seitenkopf">
   <div class="wrap">
@@ -16,8 +16,32 @@
 <section class="sec">
   <div class="wrap">
 
-    <article class="version <!-- VOR 0.3.4 -->aktuell<!-- ENDE -->" id="v033" data-nav="0.3.3 VirtualCam">
-      <div class="version-kopf"><b>0.3.3</b><span>November 2026</span><!-- VOR 0.3.4 --><span class="etikett">Aktuell</span><!-- ENDE --></div>
+    <article class="version <!-- VOR 0.3.5 -->aktuell<!-- ENDE -->" id="v034" data-nav="0.3.4 Regie &amp; Nameplate">
+      <div class="version-kopf"><b>0.3.4</b><span>Dezember 2026</span><!-- VOR 0.3.5 --><span class="etikett">Aktuell</span><!-- ENDE --></div>
+      <div>
+        <h2>Neue Regie, Nameplate und das Rennende</h2>
+        <p class="sub">Regie und Einstellungen sind neu gebaut, ein fünfzehnter Baustein zeigt, wer im
+          Stream dabei ist, und das F1-TV-Design zeigt das Rennende wie im Fernsehen.</p>
+        <ul class="checks">
+          <li><b>Neue Regie unter <code>/regie</code>:</b> Module frei im Raster, ab Werk die Reiter <em>Infos</em> und <em>Sendung</em>, 23 Module im Katalog. Jedes Gerät merkt sich seine Anordnung, über <em>Teilen</em> wandert sie per Code mit. Die alte Regie liegt unter <code>/regie_old</code>.</li>
+          <li><b>Leaderboard in der Regie:</b> ERS in Prozent, letzte Runde und eigene Bestzeit, Flügelschaden als kleines Auto. Dazu <em>Läuft gerade auf …</em>: wo eine Quali-Runde landen würde und wer im Rennen auf die schnellste Runde zufährt.</li>
+          <li><b>Chat-Leiste:</b> Twitch-Chat lesen oder mitschreiben, auf Wunsch mit Stream, am Handy als Blatt von unten.</li>
+          <li><b>Neue Einstellungen unter <code>/settings</code>:</b> das Sendebild zum Anklicken und Ziehen, Suche, geänderte Werte markiert und einzeln zurücksetzbar. Die alten liegen unter <code>/settings_old</code>.</li>
+          <li><b>Nameplate:</b> zeigt, wer im Stream dabei ist. Drei Stile, dauerhaft oder als Banner.</li>
+          <li><b>F1 TV:</b> FINAL LAP in der letzten Runde, Zielflagge und karierte Zeilen im Ziel, die Plätze seit dem Start, in der Quali die besten Sektoren und die theoretische Bestzeit, die Pit-Projektion im F1-TV-Stil.</li>
+          <li><b>Meldungen:</b> FINAL LAP und jede Kollision, die das Spiel meldet.</li>
+          <li><b>VirtualCam:</b> Wiederholungen beginnen und enden mit einem Wischer.</li>
+          <li><b>Sprint-Quali</b> zählt als Quali, mit SQ1 bis SQ3, Ausscheide-Zone und Gefahrenzone.</li>
+          <li><b>Trackmap in der Quali:</b> Wird die Runde des Kamera-Fahrers ungültig, läuft Rot einmal um die Strecke.</li>
+          <li><b>Das HUD-Fenster</b> ist ab Werk in OBS auffindbar.</li>
+          <li><b>Korrekturen:</b> kein lila S3 mehr aus einer ungültigen Runde, die Wettervorhersage liest alle 64 Einträge, das Rennende springt nicht mehr zurück, keine Battle-Boxen zwischen Fahrern im Ziel, und ein gezogener Baustein nimmt den nächsten Ankerpunkt.</li>
+        </ul>
+        <div class="version-fuss"><a class="weiter" href="regie.html">Die neue Regie</a><a class="weiter" href="bausteine.html#b-nameplate">Die Nameplate</a><a class="weiter" href="layout.html#designs">Das F1-TV-Design</a></div>
+      </div>
+    </article>
+
+    <article class="version" id="v033" data-nav="0.3.3 VirtualCam">
+      <div class="version-kopf"><b>0.3.3</b><span>November 2026</span></div>
       <div>
         <h2>VirtualCam</h2>
         <p class="sub">Ein Bild-im-Bild mit eigener 3D-Kamera, das zeigt, was woanders auf der Strecke

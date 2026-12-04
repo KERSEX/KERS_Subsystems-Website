@@ -75,7 +75,9 @@
     { key: "pitproj", name: "Pit-Projektion", sicht: "pitproj", szene: ["rennen"] },
     { key: "pitcards", name: "Boxenstopp-Karten", szene: ["rennen"] },
     { key: "champ", name: "WM-Stand", szene: [] },
-    { key: "virtualcam", name: "VirtualCam", szene: ["rennen"] }
+    { key: "virtualcam", name: "VirtualCam", szene: ["rennen"] },
+    // Nameplate (ab 0.3.4): wer im Stream dabei ist - an und aus in der Regie, daher ohne "sicht"
+    { key: "nameplate", name: "Nameplate", szene: ["rennen", "quali"] }
   ];
   const TEIL = {};
   TEILE.forEach((x) => { TEIL[x.key] = x; });
@@ -143,7 +145,7 @@
     tower: e("tl", 48, 10, 30), trackmap: e("tr", 12, 12, 42), racemsg: e("tc", 0, 22, 46), flbanner: e("tc", 0, 84, 47),
     lights: e("tc", 0, 170, 80), battles: e("bc", 0, 28, 40), hotlaps: e("bc", 0, 28, 40), lowerthird: e("bc", 0, 380, 41),
     danger: e("bc", 0, 230, 46), onboard: e("bl", 24, 28, 44), pitproj: e("bl", 24, 296, 44), pitcards: e("br", 24, 28, 45),
-    champ: e("br", 24, 40, 45), virtualcam: e("bl", 24, 28, 44)
+    champ: e("br", 24, 40, 45), virtualcam: e("bl", 24, 28, 44), nameplate: e("tr", 12, 430, 46)
   };
   const LAYOUT_VORLAGEN = [
     { id: "standard", name: t("Standard", "Default"), L: STANDARD },
@@ -151,17 +153,17 @@
       tower: e("tl", 24, 10, 30, 0.85), trackmap: e("tr", 12, 12, 42, 0.75), racemsg: e("tc", 0, 16, 46, 0.9), flbanner: e("tc", 0, 70, 47, 0.9),
       lights: e("tc", 0, 150, 80, 0.85), battles: e("bc", 0, 20, 40, 0.85), hotlaps: e("bc", 0, 20, 40, 0.85), lowerthird: e("bc", 0, 300, 41, 0.9),
       danger: e("bc", 0, 190, 46, 0.85), onboard: e("bl", 16, 20, 44, 0.85), pitproj: e("bl", 16, 248, 44, 0.85), pitcards: e("br", 16, 20, 45, 0.85),
-      champ: e("br", 16, 24, 45, 0.85), virtualcam: e("bl", 16, 20, 44, 0.85) } },
+      champ: e("br", 16, 24, 45, 0.85), virtualcam: e("bl", 16, 20, 44, 0.85), nameplate: e("tr", 12, 330, 46, 0.85) } },
     { id: "gespiegelt", name: t("Gespiegelt", "Mirrored"), L: {
       tower: e("tr", 24, 10, 30), trackmap: e("tl", 12, 12, 42), racemsg: e("tc", 0, 22, 46), flbanner: e("tc", 0, 84, 47),
       lights: e("tc", 0, 170, 80), battles: e("bc", 0, 28, 40), hotlaps: e("bc", 0, 28, 40), lowerthird: e("bc", 0, 380, 41),
       danger: e("bc", 0, 230, 46), onboard: e("br", 24, 28, 44), pitproj: e("br", 24, 296, 44), pitcards: e("bl", 24, 28, 45),
-      champ: e("bl", 24, 40, 45), virtualcam: e("br", 24, 28, 44) } },
+      champ: e("bl", 24, 40, 45), virtualcam: e("br", 24, 28, 44), nameplate: e("tl", 12, 430, 46) } },
     { id: "stream", name: t("Stream mit Facecam", "Stream with facecam"), L: {
       tower: e("tl", 24, 10, 30, 0.9), trackmap: e("tr", 12, 12, 42, 0.8), racemsg: e("tc", 0, 22, 46), flbanner: e("tc", 0, 84, 47),
       lights: e("tc", 0, 170, 80), battles: e("bc", -150, 28, 40, 0.9), hotlaps: e("bc", -150, 28, 40, 0.9), lowerthird: e("bc", -150, 340, 41),
       danger: e("bc", -150, 220, 46), onboard: e("rc", 24, 40, 44, 0.9), pitproj: e("rc", 24, -170, 44, 0.9), pitcards: e("tr", 24, 360, 45, 0.9),
-      champ: e("rc", 270, 40, 45, 0.85), virtualcam: e("rc", 24, 40, 44, 0.9) } }
+      champ: e("rc", 270, 40, 45, 0.85), virtualcam: e("rc", 24, 40, 44, 0.9), nameplate: e("tr", 24, 600, 46, 0.9) } }
   ];
 
   /* ── Schriften ─────────────────────────────────────────────────────────── */
@@ -315,6 +317,12 @@
         + '<path d="M70 214C140 186 190 140 240 112" stroke="#cd2626" stroke-width="7" stroke-dasharray="9 9" fill="none"/>'
         + auto(a, 212, 156, -32) + auto(b, 176, 186, -36) + "</svg>"
         + schild(a, 5, 44, 47) + schild(b, 6, 37, 60) + "</div></div>";
+    },
+    nameplate() {
+      // Stil "Balken" wie Nameplate.qml: schraeg, Rolle auf heller Flaeche, Name gross, helle Kappe
+      const zeile = (rolle, name) => '<div class="m-np-zeile"><span class="m-np-rolle"><i>' + rolle + '</i></span><span class="m-np-name"><i>'
+        + name + '</i></span><span class="m-np-kappe"></span></div>';
+      return '<div class="m-np">' + zeile("Streamer", t("Dein Name", "Your name")) + zeile(t("Kommentator", "Commentator"), t("Gast", "Guest")) + "</div>";
     },
     champ() {
       let h = '<div class="m-karte m-champ"><div class="m-kopf">' + t("Fahrerwertung", "Drivers' standings") + "</div>";
@@ -1315,8 +1323,8 @@
 
     const schritt = (titel, text) => { const d = el("div", "bb-schritt"); d.append(h4(titel)); if (text) d.append(hinweis(text)); p.append(d); return d; };
 
-    const s1 = schritt("design.json", t("Ersetzt die <code>design.json</code> in <code>data\\designs\\&lt;Name&gt;\\</code> — den Ordner legt <code>/settings</code> → <em>Design</em> → <em>Kopieren</em> an. Basis dort: <b>",
-      "Replaces <code>design.json</code> in <code>data\\designs\\&lt;name&gt;\\</code> — <code>/settings</code> → <em>Design</em> → <em>Copy</em> creates that folder. Copy from: <b>")
+    const s1 = schritt("design.json", t("Ersetzt die <code>design.json</code> in <code>data\\designs\\&lt;Name&gt;\\</code> — den Ordner legt <code>/settings</code> → <em>Aussehen</em> → <em>Design</em> → <em>Kopieren</em> an. Basis dort: <b>",
+      "Replaces <code>design.json</code> in <code>data\\designs\\&lt;name&gt;\\</code> — <code>/settings</code> → <em>Look</em> → <em>Design</em> → <em>Copy</em> creates that folder. Copy from: <b>")
       + (S.design.basis === "f1tv" ? "F1 TV" : "KERS") + "</b>.");
     const c1 = el("div", "bb-code", "<pre data-code=\"design\"></pre>");
     const r1 = el("div", "bb-reihe");
@@ -1324,8 +1332,8 @@
       knopf(t("Kopieren", "Copy"), "", () => kopiere(huebsch(designJson()), "design.json")));
     s1.append(c1, r1);
 
-    const s2 = schritt(t("Layout übernehmen", "Apply the layout"), t("Am PC mit KERS <code>/settings</code> öffnen, <kbd>F12</kbd> → <em>Konsole</em>, einfügen, Enter. Das Layout gilt sofort und steht danach unter <em>Eigene Layouts</em> als „",
-      "On the PC running KERS open <code>/settings</code>, <kbd>F12</kbd> → <em>Console</em>, paste, Enter. The layout applies at once and is then listed under <em>Custom layouts</em> as “")
+    const s2 = schritt(t("Layout übernehmen", "Apply the layout"), t("Am PC mit KERS <code>/settings</code> öffnen, <kbd>F12</kbd> → <em>Konsole</em>, einfügen, Enter. Das Layout gilt sofort und steht danach im Reiter <em>Presets</em> unter <em>Eigene Layouts</em> als „",
+      "On the PC running KERS open <code>/settings</code>, <kbd>F12</kbd> → <em>Console</em>, paste, Enter. The layout applies at once and is then listed on the <em>Presets</em> tab under <em>Custom layouts</em> as “")
       + esc(layoutName()) + t("“. Chrome will beim ersten Mal, dass du <code>allow pasting</code> tippst.", "”. The first time, Chrome wants you to type <code>allow pasting</code>."));
     const c2 = el("div", "bb-code umbruch", "<pre data-code=\"befehl\"></pre>");
     const r2 = el("div", "bb-reihe");

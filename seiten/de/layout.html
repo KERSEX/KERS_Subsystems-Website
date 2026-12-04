@@ -18,10 +18,11 @@
 
       <ul class="checks">
         <li><b>Mit der Maus.</b> „Layout bearbeiten“ im Schaltbrett: jeder Baustein bekommt einen Rahmen mit Namen, du ziehst ihn an seinen Platz und an den Ecken größer oder kleiner. Was gerade nichts anzeigt, steht als beschrifteter Platzhalter da.</li>
-        <li><b>Auf den Pixel genau.</b> In den Einstellungen gibt es zu jedem Baustein Regler für Ankerpunkt, Versatz, Größe und Ebene.</li>
-        <li><b>Was liegt vorn.</b> Die Liste <em>Ebenen</em> sortiert die Bausteine übereinander, oben liegt vorn. Das ändert wirklich nur die Ebene: wer noch auf Standard steht, behält seinen eingebauten Platz.</li>
-        <li><b>Mehrere Anordnungen.</b> Unter <em>Eigene Layouts</em> sicherst du die aktuelle Anordnung unter einem Namen, zum Beispiel eine fürs Rennen und eine für die Quali. Sie liegen auf dem Server und sind damit auch vom Handy aus da.</li>
-        <li><b>Zurück auf Anfang.</b> „Standard Layout“ stellt alle Positionen wieder her. Branding, Farben und der Rest bleiben, wie sie sind.</li>
+        <li><b>Der nächste Ankerpunkt.</b> Beim Ziehen nimmt ein Baustein den Ankerpunkt, dem er am nächsten liegt. Was du nach oben rechts ziehst, hängt also auch oben rechts.</li>
+        <li><b>Im Sendebild.</b> In <code>/settings</code> ist das Sendebild eine Skizze: Baustein anklicken, an- und ausschalten oder verschieben. Daneben stehen Ankerpunkt, Abstand, Größe und Ebene, darunter seine Optionen. Rennen und Quali lassen sich umschalten.</li>
+        <li><b>Was liegt vorn.</b> Im Sendebild beim gewählten Baustein mit <em>nach vorne</em> und <em>nach hinten</em>. Das ändert wirklich nur die Ebene: wer noch auf Standard steht, behält seinen eingebauten Platz.</li>
+        <li><b>Mehrere Anordnungen.</b> Im Reiter <em>Presets</em> unter <em>Eigene Layouts</em> sicherst du die aktuelle Anordnung unter einem Namen, zum Beispiel eine fürs Rennen und eine für die Quali. Sie liegen auf dem Server und sind damit auch vom Handy aus da.</li>
+        <li><b>Zurück auf Anfang.</b> „Standard Layout“ stellt alle Positionen wieder her. Branding, Farben und der Rest bleiben, wie sie sind. Einen einzelnen Baustein setzt im Sendebild <em>Position auf Standard</em> zurück.</li>
       </ul>
     </div>
 
@@ -38,30 +39,45 @@
       <p class="demo-caption">Auf einen Ankerpunkt klicken, und der Baustein zieht um. Alle Bausteine auf einmal: im <a href="builder.html">Design Builder</a>.</p>
     </div>
   </div>
+  <div class="wrap">
+    <div class="galerie bild-einzeln">
+      <figure class="galerie-bild">
+        <a href="assets/img/bilder/einstellungen-1600.webp" data-lupe>
+          <img src="assets/img/bilder/einstellungen-800.webp"
+               srcset="assets/img/bilder/einstellungen-800.webp 800w, assets/img/bilder/einstellungen-1600.webp 1600w"
+               sizes="(max-width: 1240px) 100vw, 1180px" width="1600" height="1000"
+               alt="Die neuen Einstellungen: links das Sendebild als Skizze mit allen Bausteinen, rechts Position und Optionen der gewählten Nameplate" loading="lazy" decoding="async">
+        </a>
+        <figcaption><b>Die Einstellungen (0.3.4).</b> Links das Sendebild, rechts Position und Optionen des gewählten Bausteins, hier der Nameplate. Mit Daten aus dem Demo-Rennen. Zum Vergrößern anklicken.</figcaption>
+      </figure>
+    </div>
+  </div>
 </section>
 
 <!-- ══════════════ DESIGNS ══════════════ -->
 <section class="sec" id="designs">
   <div class="wrap">
     <h2>Designs</h2>
-    <p class="sub">Wie HUD und OBS-Fenster aussehen, legt ein Design fest. Du wählst es in <code>/settings</code> unter <em>Design</em>.</p>
+    <p class="sub">Wie HUD und OBS-Fenster aussehen, legt ein Design fest. Du wählst es in <code>/settings</code> unter <em>Aussehen › Design</em>.</p>
     <div class="split designs-split">
       <ul class="checks">
         <li><b>KERS.</b> Der Look, mit dem alles angefangen hat: Tower mit Sektoren und DRS, Battle-Boxen, Trackmap.</li>
         <li><b>F1 TV.</b> Nachbau der F1-TV-Grafik: Tower mit vollen Namen und rotem P1, „LAP 32 / 57“, gelbes Safety-Car-Banner, Reifen als runde Scheibe mit dem Alter in Runden. Abstand und Intervall wechseln alle 8 s, eine lila Stoppuhr markiert die schnellste Runde. Statt eines F1-Logos steht oben dein eigenes aus den Branding-Einstellungen.</li>
-        <li><b>Zielzeit wie im Fernsehen.</b> In der Quali fährt, wer weiterkäme, gegen die Pole, wer ausscheiden würde, gegen die Zeit an der Cut-Linie, als Zwischenzeit am nächsten Sektor. Nach der Linie zeigt die Karte 5 s lang Zeit, Delta und neue Position.</li>
+        <li><b>Rennende wie im Fernsehen.</b> In der letzten Runde steht „FINAL LAP“ statt der Rundenzahl. Ist der Führende im Ziel, steht die Zielflagge links und rechts der Runden, und jeder Fahrer im Ziel bekommt eine karierte Zeile.</li>
+        <li><b>Plätze seit dem Start.</b> Nach Runde 1 und dann alle 3 Runden zeigt der Tower 10 s lang ▲ und ▼ statt der Abstände.</li>
+        <li><b>Zielzeit wie im Fernsehen.</b> In der Quali fährt, wer weiterkäme, gegen die Pole, wer ausscheiden würde, gegen die Zeit an der Cut-Linie, als Zwischenzeit am nächsten Sektor. Nach der Linie zeigt die Karte 5 s lang Zeit, Delta und neue Position. Unter dem Tower stehen die besten Sektoren mit Fahrer und die theoretische Bestzeit daraus.</li>
         <li><b>Der Kamera-Fahrer</b> bekommt eine hellere Zeile mit weißem Strich, einen kleinen Pfeil am Tower und einen weißen Rahmen um seine Hotlap-Karte.</li>
-        <li><b>Alles im selben Stil:</b> Battle-Boxen, Schnellste Runde, „DROP ZONE“, „RACE CONTROL“ und „STRATEGY“, der WM-Stand mit Live-Punkten und „PIT STOP“ mit Standzeit, Reifenwechsel und Ausfahrtsposition. Seit 0.3.3 auch die <a href="virtualcam.html">VirtualCam</a> (Kopf wie die Battle-Boxen, Schilder wie Tower-Zeilen), und der Abstandsbalken der Battle-Boxen sitzt zwischen dem Fahrer und seinem Vordermann.</li>
-        <li><b>Eigenes Design.</b> In <code>/settings</code> ein Design als eigenes kopieren. Im Ordner <code>data\designs\&lt;Name&gt;</code> liegen dann <code>design.json</code> (Farben, Deckkraft, Ecken, Schriften), ein Ordner für eigene Schriften und die komplette Szene; jede Datei dort ersetzt die eingebaute. Danach im Schaltbrett <em>Neu laden</em>.</li>
+        <li><b>Alles im selben Stil:</b> Battle-Boxen, Schnellste Runde, „DROP ZONE“, „RACE CONTROL“ und „STRATEGY“, der WM-Stand mit Live-Punkten und „PIT STOP“ mit Standzeit, Reifenwechsel und Ausfahrtsposition. Seit 0.3.3 auch die <a href="virtualcam.html">VirtualCam</a> (Kopf wie die Battle-Boxen, Schilder wie Tower-Zeilen), und der Abstandsbalken der Battle-Boxen sitzt zwischen dem Fahrer und seinem Vordermann. Seit 0.3.4 auch die Pit-Projektion.</li>
+        <li><b>Eigenes Design.</b> In <code>/settings</code> unter <em>Aussehen › Design</em> ein Design als eigenes kopieren. Im Ordner <code>data\designs\&lt;Name&gt;</code> liegen dann <code>design.json</code> (Farben, Deckkraft, Ecken, Schriften), ein Ordner für eigene Schriften und die komplette Szene; jede Datei dort ersetzt die eingebaute. Danach im Schaltbrett <em>Neu laden</em>.</li>
       </ul>
       <div class="f1tv-demo" aria-hidden="true">
         <div class="f1tv" data-f1tv>
           <div class="f1-kopf">Grand Prix</div>
-          <div class="f1-lap">LAP <b data-runde>32</b> / 57</div>
+          <div class="f1-lap"><i class="f1-flagge"></i><span class="f1-runden">LAP <b data-runde>52</b> / 57</span><span class="f1-final">FINAL LAP</span><i class="f1-flagge"></i></div>
           <div class="f1-band">SAFETY CAR</div>
           <div class="f1-body"></div>
         </div>
-        <p class="demo-caption">Nachbau des Designs „F1 TV“. Im Betrieb kommen die Werte aus dem Spiel.</p>
+        <p class="demo-caption">Nachbau des Designs „F1 TV“, mit dem Rennende aus 0.3.4. Im Betrieb kommen die Werte aus dem Spiel.</p>
       </div>
     </div>
     <div class="cta"><a class="btn" href="builder.html">Eigenes Design im Builder bauen →</a></div>

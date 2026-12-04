@@ -53,7 +53,7 @@
           <select class="wahl" id="vc-strecke" data-vc-strecke></select>
         </div>
         <div class="labor-gruppe">
-          <label for="vc-spiel">Spielkamera im Stream</label>
+          <label for="vc-spiel">Kamera im Spielbild</label>
           <select class="wahl" id="vc-spiel" data-vc-spielkamera>
             <option value="tv">TV-Kameras (120 m vor/hinter, 60 m Luftlinie)</option>
             <option value="verfolger">Verfolger / Heli (120 m vor, 30 m hinter)</option>
@@ -87,7 +87,7 @@
           das Auto, auf dem die Kamera im Spiel steht, und alles in einer Zone darum. Die Zone wird vor und hinter
           ihm auf der Strecke getrennt gemessen, dazu Luftlinie, weil Streckenteile nebeneinander liegen.</p>
         <ul class="checks">
-          <li><b>Einstellbar:</b> Wie groß die Zone ist, hängt an der Kamera, die in deinem Stream meistens läuft. Einstellen lässt sie sich in <code>/settings</code> unter <em>VirtualCam › Spielkamera im Stream</em>. Oben in der Karte siehst du sie.</li>
+          <li><b>Einstellbar:</b> Wie groß die Zone ist, hängt an der Kamera, die in deinem Stream meistens läuft. Einstellen lässt sie sich in <code>/settings</code> im Sendebild unter <em>VirtualCam › Kamera im Spielbild</em>. Oben in der Karte siehst du sie.</li>
           <li><b>Kein Flackern:</b> Wer einmal gesperrt war, ist erst ein Drittel weiter wieder frei.</li>
           <li><b>Von Hand geht alles:</b> Ein Fahrer, den du in der Regie als Ziel wählst, darf auch im Spielbild sein.</li>
           <li><b>Lieber aus als doppelt:</b> Ist das Kamera-Auto unbekannt oder alles in der Nähe, blendet sich das Bild-im-Bild aus.</li>
@@ -198,6 +198,7 @@
       <li><b>Überholmanöver:</b> höchstens eins je 30 Sekunden, und zwar das um den besseren Platz.</li>
       <li><b>Unfälle und Dreher:</b> ein Auto, das an einer sonst schnellen Stelle plötzlich fast steht. Sie kommen rund 10 s später; fährt das Auto bis dahin in die Box, hat es nur für die Einfahrt gebremst, und es gibt keine Wiederholung.</li>
       <li><b>Ausfälle auf der Strecke:</b> ein DNF draußen, nicht in der Boxengasse.</li>
+      <li><b>Mit Wischer:</b> Zu Beginn ziehen zwei schräge dunkle Bänder übers Bild, halten kurz mit „REPLAY“ und ziehen ab. Am Ende kommt dasselbe ohne Schrift, dann geht es live weiter. Seit 0.3.4, auch hier im Nachbau.</li>
       <li><b>Nur, was fehlte:</b> Wiederholt wird nur, was das Spielbild in dem Moment nicht gezeigt hat. Wählt die Regie einen Fahrer, gibt es keine Wiederholungen.</li>
     </ul>
   </div>
@@ -240,7 +241,7 @@
       <article class="way">
         <span class="way-no">01</span>
         <h3>Regie</h3>
-        <p>Die Karte <em>VirtualCam</em>: Bild-im-Bild an und aus, die Kamera (Auto, Vogel, Heli,
+        <p>Das Modul <em>VirtualCam</em>: Bild-im-Bild an und aus, die Kamera (Auto, Vogel, Heli,
            Verfolger, Onboard, Heck, TV) und das Ziel: Auto-Regie oder ein bestimmter Fahrer.
            <em>Alles ausblenden</em> nimmt das Bild-im-Bild mit.</p>
         <a class="weiter" href="regie.html">Zur Regie</a>
@@ -248,8 +249,8 @@
       <article class="way">
         <span class="way-no">02</span>
         <h3>Einstellungen</h3>
-        <p>In <code>/settings</code> unter <em>VirtualCam</em>: die <em>Bildrate</em> und
-           die <em>Spielkamera im Stream</em>. Bei der Bildrate rechnet <em>Bildschirm</em> jedes Bild
+        <p>In <code>/settings</code> im Sendebild unter <em>VirtualCam</em>: <em>Bilder pro Sekunde</em>
+           und <em>Kamera im Spielbild</em>. Bei den Bildern rechnet <em>Bildschirm</em> jedes Bild
            des Monitors, 20 bis 120 begrenzen nach oben und sparen Grafiklast.</p>
       </article>
       <article class="way">

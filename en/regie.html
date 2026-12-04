@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Control page — KERS Subsystems</title>
-<meta name="description" content="The control page: Director's Eye, set the camera in the game with a tap, steer cut-ins by hand, direct the VirtualCam, control OBS, Twitch chat alongside. Works from your phone too.">
+<meta name="description" content="The KERS Subsystems control page: since 0.3.4 a free grid of modules with leaderboard, camera on tap, cut-ins, VirtualCam, OBS and a chat bar. Every device remembers its own arrangement.">
 <meta name="theme-color" content="#0e0e13">
 <link rel="icon" href="../assets/img/favicon.ico" sizes="any">
 <link rel="icon" href="../assets/img/icon.png" type="image/png">
@@ -19,7 +19,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="KERS Subsystems">
 <meta property="og:title" content="Control page — KERS Subsystems">
-<meta property="og:description" content="The control page: Director's Eye, set the camera in the game with a tap, steer cut-ins by hand, direct the VirtualCam, control OBS, Twitch chat alongside. Works from your phone too.">
+<meta property="og:description" content="The KERS Subsystems control page: since 0.3.4 a free grid of modules with leaderboard, camera on tap, cut-ins, VirtualCam, OBS and a chat bar. Every device remembers its own arrangement.">
 <meta property="og:url" content="https://kersex.github.io/KERS_Subsystems-Website/en/regie.html">
 <meta property="og:locale" content="en_US">
 <meta property="og:image" content="https://kersex.github.io/KERS_Subsystems-Website/assets/img/vorschau-en.jpg">
@@ -29,7 +29,7 @@
 <meta name="twitter:card" content="summary_large_image">
 
 <link rel="preload" href="../assets/fonts/Teko.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/css/site.css?v=31">
+<link rel="stylesheet" href="../assets/css/site.css?v=32">
 <script>
 // Vor dem ersten Anstrich: .js schaltet die Einblend-Animationen frei, und wer
 // die Seite in der falschen Sprache aufruft, wird gleich hier umgeleitet - so
@@ -72,7 +72,7 @@ document.documentElement.className += " js";
         <button class="gruppe-knopf" type="button" aria-expanded="false" aria-controls="g-overlay">Overlay
           <svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
         <div class="gruppe-panel" id="g-overlay">
-          <a href="virtualcam.html"><b>VirtualCam <span class="etikett">New</span></b><small>Picture-in-picture with its own 3D camera, try it in the browser</small></a>
+          <a href="virtualcam.html"><b>VirtualCam</b><small>Picture-in-picture with its own 3D camera, try it in the browser</small></a>
           <a href="besonders.html"><b>Highlights</b><small>Battle forecast, camera on tap, predictions</small></a>
           <a href="bausteine.html"><b>Modules</b><small>Every part of the overlay, one by one</small></a>
           <a href="layout.html"><b>Layout & designs</b><small>Anchors, size, layer and the two designs</small></a>
@@ -82,7 +82,7 @@ document.documentElement.className += " js";
         <button class="gruppe-knopf" type="button" aria-expanded="false" aria-controls="g-werkzeuge">Tools
           <svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
         <div class="gruppe-panel" id="g-werkzeuge">
-          <a href="regie.html" aria-current="page"><b>Control</b><small>Control cut-ins, camera and OBS, from your phone too</small></a>
+          <a href="regie.html" aria-current="page"><b>Control <span class="etikett">New</span></b><small>Control cut-ins, camera and OBS, from your phone too</small></a>
           <a href="obs.html"><b>Recording & stream</b><small>Own window, window capture, colour key</small></a>
           <a href="builder.html"><b>Design Builder</b><small>Put colours, fonts and positions together in the browser</small></a>
           <a href="leaks.html"><b>Leaks</b><small>What is being built right now</small></a>
@@ -98,7 +98,7 @@ document.documentElement.className += " js";
         </div>
       </div>
       <span class="menu-rechts">
-        <a class="stand" href="versionen.html" title="Current version: what's new">v0.3.3</a>
+        <a class="stand" href="versionen.html" title="Current version: what's new">v0.3.4</a>
         <a class="sprachwahl" href="../regie.html" id="sprachwahl"
            title="Auf Deutsch wechseln" lang="de">DE</a>
         <a class="btn btn-sm" href="https://github.com/KERSEX/KERS_Overlay/releases/latest/download/KERS_Subsystems.exe">Download</a>
@@ -128,19 +128,20 @@ document.documentElement.className += " js";
 
 <section class="sec" id="ueberblick" data-nav="Overview">
   <div class="wrap">
-    <p class="sub">Under <code>/regie</code> you see the whole field with tyres, gaps and pit stops,
-      race control, a pace comparison and the live championship projection. From here you show and
-      hide what is due, direct the VirtualCam and, if you like, control OBS as well.</p>
+    <p class="sub">Since 0.3.4 the control page at <code>/regie</code> is a free grid of modules:
+      leaderboard, camera hint, cut-ins, VirtualCam, OBS and more, with the chat bar on the right. You
+      arrange them yourself, and every device remembers its own layout. The old control page is still
+      at <code>/regie_old</code>; a small button at the top switches between old and new.</p>
     <div class="galerie bild-einzeln">
       <figure class="galerie-bild">
-          <a href="../assets/img/bilder/regie-1600.webp" data-lupe>
-            <img src="../assets/img/bilder/regie-800.webp"
-                 srcset="../assets/img/bilder/regie-800.webp 800w, ../assets/img/bilder/regie-1600.webp 1600w"
-                 sizes="(max-width: 1240px) 100vw, 1180px" width="1600" height="1000"
-                 alt="The new control page in the browser, on the right the open drawer with Twitch chat and mini stream" loading="lazy" decoding="async">
-          </a>
-          <figcaption><b>The control page in the built-in demo race.</b> In the middle the OBS card, on the right the drawer with Twitch chat and mini stream. OBS, chat and stream are staged for the picture. Click to enlarge.</figcaption>
-        </figure>
+        <a href="../assets/img/bilder/regie-1600.webp" data-lupe>
+          <img src="../assets/img/bilder/regie-800.webp"
+               srcset="../assets/img/bilder/regie-800.webp 800w, ../assets/img/bilder/regie-1600.webp 1600w"
+               sizes="(max-width: 1240px) 100vw, 1180px" width="1600" height="1000"
+               alt="The new control page on the Infos tab: leaderboard, weather, cut-ins, VirtualCam, camera hint, battles and standings as modules on a grid, the chat bar on the right" loading="lazy" decoding="async">
+        </a>
+        <figcaption><b>The control page on the <em>Infos</em> tab,</b> with data from the built-in demo race. The <em>Broadcast</em> tab with the OBS modules sits next to it. Click to enlarge.</figcaption>
+      </figure>
     </div>
   </div>
 </section>
@@ -150,49 +151,44 @@ document.documentElement.className += " js";
     <h2>Features</h2>
     <div class="ways drei">
       <article class="way">
-        <h3>Director’s Eye</h3>
-        <p>The camera hint tells you where something is happening: which duel, which lap, which
-           stop is worth the look.</p>
+        <h3>Modules on a grid</h3>
+        <p>Two tabs out of the box: <em>Infos</em> and <em>Broadcast</em>. With <em>Customise</em> you drag modules by their header, the corner changes the size, and <em>Add module</em> opens the catalogue of 23 modules.</p>
+        <p>Tabs can be renamed, reordered and added. <em>Reset</em> brings back the factory arrangement.</p>
       </article>
       <article class="way">
-        <h3>Tap the driver</h3>
-        <p>Every row of the leaderboard is the button itself: tap it and the camera <em>in the
-           game</em> jumps to that driver, and the row flashes briefly. Who you are on is shown by the
-           🎥 in the row. From your phone just the same.</p>
+        <h3>Remembered per device</h3>
+        <p>Wide screen, tablet and phone remember their arrangements separately. <em>Share</em> carries one over to another device by code.</p>
+      </article>
+      <article class="way">
+        <h3>Leaderboard</h3>
+        <p>Per driver gaps, tyres with age, stops, penalties and ERS in percent, plus last lap and personal best (green and purple like on TV) and wing damage as a small car. On a phone it stays compact.</p>
+      </article>
+      <article class="way">
+        <h3>Camera on tap</h3>
+        <p>Tap and the camera <em>in the game</em> jumps there: a row in the leaderboard, a camera hint, a battle or a car on the track map. The 🎥 shows who you are on. From your phone just the same.</p>
+      </article>
+      <article class="way">
+        <h3>On course for …</h3>
+        <p>In qualifying, where the current lap would land. In the race, who is heading for the fastest lap or their own best, with the gap to it.</p>
       </article>
       <article class="way">
         <h3>Cut-ins</h3>
-        <p>Charts, championship standings, battle and hotlap boxes can be brought on screen by hand
-           instead of waiting for the automatic.</p>
+        <p>Charts, standings (drivers, teams or both in turn), battle and hot lap boxes and the <a href="bausteine.html#b-nameplate">nameplate</a> go on screen by hand instead of waiting for the automatic.</p>
       </article>
       <article class="way">
-        <h3>Twitch chat alongside</h3>
-        <p>Enter a channel name or link and the chat slides open on the right, with the stream
-           muted above it if you like. By default KERS reads the chat <em>directly</em>, which also
-           works in browsers that block the Twitch embed. One button switches back to the embed.</p>
+        <h3>Chat bar</h3>
+        <p>Read or write in Twitch chat, with the stream above it if you like. A bar on the right, a sheet from the bottom on your phone; collapsed, it counts unread messages.</p>
+        <p>By default KERS reads the chat <em>directly</em>. That also works in browsers that block the Twitch embed.</p>
       </article>
       <article class="way">
         <h3>Control OBS</h3>
-        <p>Switch on the WebSocket server in OBS and connect in <code>/settings</code> under
-           <em>OBS control</em>. The control page then shows the <em>OBS</em> card: scenes, sources,
-           audio, transitions, stream and recording. <em>Docks</em> picks which parts appear there;
-           your own browser docks from OBS come along too.</p>
-        <p class="way-note">Going live always asks first. The OBS password stays encrypted on the PC
-           running KERS.</p>
+        <p>Dedicated modules on the <em>Broadcast</em> tab: scenes, sources, audio, transitions, stream and recording, statistics and your own browser docks from OBS.</p>
+        <p class="way-note">Going live always asks first. The OBS password stays encrypted on the PC running KERS. <a href="obs.html#wissen">How to connect OBS</a></p>
       </article>
       <article class="way">
-        <h3>Switch the standings</h3>
-        <p>The <em>WM: Fahrer</em> button switches the standings on screen between drivers, teams and
-           both in turn, with the points system you set in the settings.</p>
-      </article>
-      <article class="way breit">
-        <h3>Direct the VirtualCam <span class="etikett">New in 0.3.3</span></h3>
-        <p>The <em>VirtualCam</em> card switches the picture-in-picture on and off, picks the camera
-           (auto, bird, heli, chase, onboard, rear or TV) and the target: the auto director, which looks
-           for battles and overtakes by itself, or one particular driver from the list. That driver may
-           then be shown even while in the game camera. <em>Hide everything</em> takes the
-           picture-in-picture with it.</p>
-        <a class="weiter" href="virtualcam.html">Try the VirtualCam live</a>
+        <h3>Direct the VirtualCam</h3>
+        <p>The <em>VirtualCam</em> module switches the picture-in-picture on and off, picks the camera (auto, bird, heli, chase, onboard, rear or TV) and the target: the auto director or one particular driver.</p>
+        <a class="weiter" href="virtualcam.html">Try the VirtualCam</a>
       </article>
     </div>
   </div>
@@ -211,7 +207,7 @@ document.documentElement.className += " js";
       <div class="hinweis">
         <h3>Block and switch off</h3>
         <p>Under <em>Devices …</em> any device can be blocked again; an open control page is thrown out
-          right away. The camera keys can be switched off entirely in <code>/settings</code>. Switching
+          right away. The camera keys can be switched off entirely in <code>/settings</code> on the <em>Camera keys</em> tab. Switching
           the code off opens the control page to every device on the network again.</p>
       </div>
     </div>
@@ -226,7 +222,7 @@ document.documentElement.className += " js";
       <div>
         <a class="foot-brand" href="index.html"><img src="../assets/img/logo.png" alt="" width="24" height="24"> KERS Subsystems</a>
         <p class="foot-text">Telemetry overlay for F1 26. Free, open source, built together with the community on Discord.</p>
-        <a class="stand foot-stand" href="versionen.html">Version v0.3.3</a>
+        <a class="stand foot-stand" href="versionen.html">Version v0.3.4</a>
       </div>
       <div>
         <h4>Overlay</h4>
@@ -267,6 +263,6 @@ document.documentElement.className += " js";
   </div>
 </footer>
 
-<script src="../assets/js/site.js?v=31"></script>
+<script src="../assets/js/site.js?v=32"></script>
 </body>
 </html>

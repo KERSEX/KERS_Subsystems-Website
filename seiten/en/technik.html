@@ -102,10 +102,17 @@
                on the control panel under <em>Devices …</em>.</p>
           </details>
           <details>
-            <summary>The OBS card on the control page stays “disconnected”.</summary>
+            <summary>The OBS modules on the control page stay “disconnected”.</summary>
             <p>Switch on the WebSocket server in OBS (<em>Tools → WebSocket Server Settings</em>, port
-               4455). If OBS asks for a password, enter it in <code>/settings</code> under <em>OBS
-               control</em>. If OBS runs on another PC, its address goes there too.</p>
+               4455). If OBS asks for a password, enter it in <code>/settings</code> on the <em>OBS</em>
+               tab. If OBS runs on another PC, its address goes there too.</p>
+          </details>
+          <details>
+            <summary>The control page looks completely different.</summary>
+            <p>Since 0.3.4, <code>/regie</code> is the new control page with modules on a grid and
+               <code>/settings</code> the new settings. The old pages are still at <code>/regie_old</code>
+               and <code>/settings_old</code>; a small button at the top of each page switches between old
+               and new. More on the <a href="regie.html">control page</a> page.</p>
           </details>
         </div>
       </div>
@@ -135,9 +142,10 @@
           <details>
             <summary>OBS can't find the window.</summary>
             <p>You are looking for <code>[KERS_Subsystems]: KERS OBS</code>, not the HUD window. If you
-               do want to capture the HUD itself, <em>make findable in OBS</em> has to be on: otherwise
-               the HUD runs as a tool window, and those are exactly what OBS drops from its list. The
-               price is an entry in the taskbar, because both hang on the same property.</p>
+               do want to capture the HUD itself: <em>make findable in OBS</em> on the control panel is on
+               out of the box since 0.3.4. If it is off, the HUD runs as a tool window, and those are
+               exactly what OBS drops from its list. The price of being findable is an entry in the taskbar,
+               because both hang on the same property. A setting saved earlier stays as it was.</p>
           </details>
         </div>
       </div>
@@ -151,14 +159,14 @@
             <p>First check on the control page that <em>picture-in-picture</em> is on. Otherwise it fades out
                on purpose when the game reports no camera car or everything is running close to the game
                camera. It should never show twice what the game shows anyway. How big that zone is lives in
-               <code>/settings</code> under <em>VirtualCam › Game camera on stream</em>; <em>Ignore</em> turns
+               <code>/settings</code> in the broadcast picture under <em>VirtualCam › Camera in the game picture</em>; <em>Ignore</em> turns
                the block off. More on the <a href="virtualcam.html">VirtualCam</a> page.</p>
           </details>
           <details>
             <summary>My own logo doesn’t show up.</summary>
             <p>Your own logos go into <code>data\logos</code> next to the EXE, as PNG, JPG, WebP, GIF or SVG.
-               In the settings they appear under <em>Branding › Logo in tower</em> next to the bundled ones;
-               <em>Open logos folder</em> jumps straight there. If a file has the same name as a bundled logo,
+               In <code>/settings</code> they appear under <em>Look › Title and logo</em> next to the bundled
+               ones; <em>Open folder</em> jumps straight there. If a file has the same name as a bundled logo,
                yours wins. If the HUD runs on a second PC, it needs the file there too.</p>
           </details>
           <details>

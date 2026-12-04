@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Versionen — KERS Subsystems</title>
-<meta name="description" content="Was in welcher Version von KERS Subsystems dazugekommen ist: VirtualCam in 0.3.3, Monitor-Auswahl in 0.3.2, F1-TV-Design und OBS-Steuerung in 0.3.1, die Umstellung auf C++ in 0.3.0.">
+<meta name="description" content="Was in welcher Version von KERS Subsystems dazugekommen ist: neue Regie und Nameplate in 0.3.4, VirtualCam in 0.3.3, Monitor-Auswahl in 0.3.2, F1-TV-Design und OBS-Steuerung in 0.3.1, die Umstellung auf C++ in 0.3.0.">
 <meta name="theme-color" content="#0e0e13">
 <link rel="icon" href="assets/img/favicon.ico" sizes="any">
 <link rel="icon" href="assets/img/icon.png" type="image/png">
@@ -19,7 +19,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="KERS Subsystems">
 <meta property="og:title" content="Versionen — KERS Subsystems">
-<meta property="og:description" content="Was in welcher Version von KERS Subsystems dazugekommen ist: VirtualCam in 0.3.3, Monitor-Auswahl in 0.3.2, F1-TV-Design und OBS-Steuerung in 0.3.1, die Umstellung auf C++ in 0.3.0.">
+<meta property="og:description" content="Was in welcher Version von KERS Subsystems dazugekommen ist: neue Regie und Nameplate in 0.3.4, VirtualCam in 0.3.3, Monitor-Auswahl in 0.3.2, F1-TV-Design und OBS-Steuerung in 0.3.1, die Umstellung auf C++ in 0.3.0.">
 <meta property="og:url" content="https://kersex.github.io/KERS_Subsystems-Website/versionen.html">
 <meta property="og:locale" content="de_DE">
 <meta property="og:image" content="https://kersex.github.io/KERS_Subsystems-Website/assets/img/vorschau-de.jpg">
@@ -29,7 +29,7 @@
 <meta name="twitter:card" content="summary_large_image">
 
 <link rel="preload" href="assets/fonts/Teko.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/site.css?v=31">
+<link rel="stylesheet" href="assets/css/site.css?v=32">
 <script>
 // Vor dem ersten Anstrich: .js schaltet die Einblend-Animationen frei, und wer
 // die Seite in der falschen Sprache aufruft, wird gleich hier umgeleitet - so
@@ -72,7 +72,7 @@ document.documentElement.className += " js";
         <button class="gruppe-knopf" type="button" aria-expanded="false" aria-controls="g-overlay">Overlay
           <svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
         <div class="gruppe-panel" id="g-overlay">
-          <a href="virtualcam.html"><b>VirtualCam <span class="etikett">Neu</span></b><small>Bild-im-Bild mit eigener 3D-Kamera, im Browser ausprobieren</small></a>
+          <a href="virtualcam.html"><b>VirtualCam</b><small>Bild-im-Bild mit eigener 3D-Kamera, im Browser ausprobieren</small></a>
           <a href="besonders.html"><b>Was es ausmacht</b><small>Battle-Prognose, Kamera per Tipp, Vorhersagen</small></a>
           <a href="bausteine.html"><b>Bausteine</b><small>Alle Teile des Overlays einzeln erklärt</small></a>
           <a href="layout.html"><b>Layout & Designs</b><small>Ankerpunkte, Größe, Ebene und die zwei Designs</small></a>
@@ -82,7 +82,7 @@ document.documentElement.className += " js";
         <button class="gruppe-knopf" type="button" aria-expanded="false" aria-controls="g-werkzeuge">Werkzeuge
           <svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
         <div class="gruppe-panel" id="g-werkzeuge">
-          <a href="regie.html"><b>Regie</b><small>Einblendungen, Kamera und OBS steuern, auch vom Handy</small></a>
+          <a href="regie.html"><b>Regie <span class="etikett">Neu</span></b><small>Einblendungen, Kamera und OBS steuern, auch vom Handy</small></a>
           <a href="obs.html"><b>Aufnahme & Stream</b><small>Eigenes Fenster, Fensteraufnahme, Farbschlüssel</small></a>
           <a href="builder.html"><b>Design Builder</b><small>Farben, Schriften und Lage im Browser zusammenstellen</small></a>
           <a href="leaks.html"><b>Leaks</b><small>Was gerade entsteht</small></a>
@@ -98,7 +98,7 @@ document.documentElement.className += " js";
         </div>
       </div>
       <span class="menu-rechts">
-        <a class="stand" href="versionen.html" title="Aktuelle Version: was neu ist" aria-current="page">v0.3.3</a>
+        <a class="stand" href="versionen.html" title="Aktuelle Version: was neu ist" aria-current="page">v0.3.4</a>
         <a class="sprachwahl" href="en/versionen.html" id="sprachwahl"
            title="Switch to English" lang="en">EN</a>
         <a class="btn btn-sm" href="https://github.com/KERSEX/KERS_Overlay/releases/latest/download/KERS_Subsystems.exe">Download</a>
@@ -122,6 +122,7 @@ document.documentElement.className += " js";
 <nav class="seitennav" aria-label="Auf dieser Seite">
   <div class="wrap seitennav-in">
     <span class="seitennav-titel">Auf dieser Seite</span>
+    <a href="#v034">0.3.4 Regie &amp; Nameplate</a>
     <a href="#v033">0.3.3 VirtualCam</a>
     <a href="#v032">0.3.2 Monitor</a>
     <a href="#v031">0.3.1 F1 TV &amp; OBS</a>
@@ -133,8 +134,32 @@ document.documentElement.className += " js";
 <section class="sec">
   <div class="wrap">
 
-    <article class="version aktuell" id="v033" data-nav="0.3.3 VirtualCam">
-      <div class="version-kopf"><b>0.3.3</b><span>November 2026</span><span class="etikett">Aktuell</span></div>
+    <article class="version aktuell" id="v034" data-nav="0.3.4 Regie &amp; Nameplate">
+      <div class="version-kopf"><b>0.3.4</b><span>Dezember 2026</span><span class="etikett">Aktuell</span></div>
+      <div>
+        <h2>Neue Regie, Nameplate und das Rennende</h2>
+        <p class="sub">Regie und Einstellungen sind neu gebaut, ein fünfzehnter Baustein zeigt, wer im
+          Stream dabei ist, und das F1-TV-Design zeigt das Rennende wie im Fernsehen.</p>
+        <ul class="checks">
+          <li><b>Neue Regie unter <code>/regie</code>:</b> Module frei im Raster, ab Werk die Reiter <em>Infos</em> und <em>Sendung</em>, 23 Module im Katalog. Jedes Gerät merkt sich seine Anordnung, über <em>Teilen</em> wandert sie per Code mit. Die alte Regie liegt unter <code>/regie_old</code>.</li>
+          <li><b>Leaderboard in der Regie:</b> ERS in Prozent, letzte Runde und eigene Bestzeit, Flügelschaden als kleines Auto. Dazu <em>Läuft gerade auf …</em>: wo eine Quali-Runde landen würde und wer im Rennen auf die schnellste Runde zufährt.</li>
+          <li><b>Chat-Leiste:</b> Twitch-Chat lesen oder mitschreiben, auf Wunsch mit Stream, am Handy als Blatt von unten.</li>
+          <li><b>Neue Einstellungen unter <code>/settings</code>:</b> das Sendebild zum Anklicken und Ziehen, Suche, geänderte Werte markiert und einzeln zurücksetzbar. Die alten liegen unter <code>/settings_old</code>.</li>
+          <li><b>Nameplate:</b> zeigt, wer im Stream dabei ist. Drei Stile, dauerhaft oder als Banner.</li>
+          <li><b>F1 TV:</b> FINAL LAP in der letzten Runde, Zielflagge und karierte Zeilen im Ziel, die Plätze seit dem Start, in der Quali die besten Sektoren und die theoretische Bestzeit, die Pit-Projektion im F1-TV-Stil.</li>
+          <li><b>Meldungen:</b> FINAL LAP und jede Kollision, die das Spiel meldet.</li>
+          <li><b>VirtualCam:</b> Wiederholungen beginnen und enden mit einem Wischer.</li>
+          <li><b>Sprint-Quali</b> zählt als Quali, mit SQ1 bis SQ3, Ausscheide-Zone und Gefahrenzone.</li>
+          <li><b>Trackmap in der Quali:</b> Wird die Runde des Kamera-Fahrers ungültig, läuft Rot einmal um die Strecke.</li>
+          <li><b>Das HUD-Fenster</b> ist ab Werk in OBS auffindbar.</li>
+          <li><b>Korrekturen:</b> kein lila S3 mehr aus einer ungültigen Runde, die Wettervorhersage liest alle 64 Einträge, das Rennende springt nicht mehr zurück, keine Battle-Boxen zwischen Fahrern im Ziel, und ein gezogener Baustein nimmt den nächsten Ankerpunkt.</li>
+        </ul>
+        <div class="version-fuss"><a class="weiter" href="regie.html">Die neue Regie</a><a class="weiter" href="bausteine.html#b-nameplate">Die Nameplate</a><a class="weiter" href="layout.html#designs">Das F1-TV-Design</a></div>
+      </div>
+    </article>
+
+    <article class="version" id="v033" data-nav="0.3.3 VirtualCam">
+      <div class="version-kopf"><b>0.3.3</b><span>November 2026</span></div>
       <div>
         <h2>VirtualCam</h2>
         <p class="sub">Ein Bild-im-Bild mit eigener 3D-Kamera, das zeigt, was woanders auf der Strecke
@@ -216,7 +241,7 @@ document.documentElement.className += " js";
       <div>
         <a class="foot-brand" href="index.html"><img src="assets/img/logo.png" alt="" width="24" height="24"> KERS Subsystems</a>
         <p class="foot-text">Telemetrie-Overlay für F1 26. Kostenlos, quelloffen, entwickelt zusammen mit der Community im Discord.</p>
-        <a class="stand foot-stand" href="versionen.html">Version v0.3.3</a>
+        <a class="stand foot-stand" href="versionen.html">Version v0.3.4</a>
       </div>
       <div>
         <h4>Overlay</h4>
@@ -257,6 +282,6 @@ document.documentElement.className += " js";
   </div>
 </footer>
 
-<script src="assets/js/site.js?v=31"></script>
+<script src="assets/js/site.js?v=32"></script>
 </body>
 </html>

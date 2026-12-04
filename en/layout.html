@@ -29,7 +29,7 @@
 <meta name="twitter:card" content="summary_large_image">
 
 <link rel="preload" href="../assets/fonts/Teko.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/css/site.css?v=31">
+<link rel="stylesheet" href="../assets/css/site.css?v=32">
 <script>
 // Vor dem ersten Anstrich: .js schaltet die Einblend-Animationen frei, und wer
 // die Seite in der falschen Sprache aufruft, wird gleich hier umgeleitet - so
@@ -72,7 +72,7 @@ document.documentElement.className += " js";
         <button class="gruppe-knopf" type="button" aria-expanded="false" aria-controls="g-overlay">Overlay
           <svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
         <div class="gruppe-panel" id="g-overlay">
-          <a href="virtualcam.html"><b>VirtualCam <span class="etikett">New</span></b><small>Picture-in-picture with its own 3D camera, try it in the browser</small></a>
+          <a href="virtualcam.html"><b>VirtualCam</b><small>Picture-in-picture with its own 3D camera, try it in the browser</small></a>
           <a href="besonders.html"><b>Highlights</b><small>Battle forecast, camera on tap, predictions</small></a>
           <a href="bausteine.html"><b>Modules</b><small>Every part of the overlay, one by one</small></a>
           <a href="layout.html" aria-current="page"><b>Layout & designs</b><small>Anchors, size, layer and the two designs</small></a>
@@ -82,7 +82,7 @@ document.documentElement.className += " js";
         <button class="gruppe-knopf" type="button" aria-expanded="false" aria-controls="g-werkzeuge">Tools
           <svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
         <div class="gruppe-panel" id="g-werkzeuge">
-          <a href="regie.html"><b>Control</b><small>Control cut-ins, camera and OBS, from your phone too</small></a>
+          <a href="regie.html"><b>Control <span class="etikett">New</span></b><small>Control cut-ins, camera and OBS, from your phone too</small></a>
           <a href="obs.html"><b>Recording & stream</b><small>Own window, window capture, colour key</small></a>
           <a href="builder.html"><b>Design Builder</b><small>Put colours, fonts and positions together in the browser</small></a>
           <a href="leaks.html"><b>Leaks</b><small>What is being built right now</small></a>
@@ -98,7 +98,7 @@ document.documentElement.className += " js";
         </div>
       </div>
       <span class="menu-rechts">
-        <a class="stand" href="versionen.html" title="Current version: what's new">v0.3.3</a>
+        <a class="stand" href="versionen.html" title="Current version: what's new">v0.3.4</a>
         <a class="sprachwahl" href="../layout.html" id="sprachwahl"
            title="Auf Deutsch wechseln" lang="de">DE</a>
         <a class="btn btn-sm" href="https://github.com/KERSEX/KERS_Overlay/releases/latest/download/KERS_Subsystems.exe">Download</a>
@@ -128,15 +128,18 @@ document.documentElement.className += " js";
         <li><b>With the mouse.</b> “Edit layout” on the control panel: every module gets a frame with
           its name, you drag it into place and resize it from the corners. Whatever shows nothing
           right now sits there as a labelled placeholder.</li>
-        <li><b>Pixel exact.</b> In the settings every module has sliders for anchor point, offset,
-          size and layer.</li>
-        <li><b>What sits in front.</b> The <em>Layers</em> list stacks the modules, top is front.
+        <li><b>The nearest anchor.</b> While dragging, a module takes the anchor point it sits
+          closest to. Whatever you drag to the top right also hangs at the top right.</li>
+        <li><b>In the broadcast picture.</b> In <code>/settings</code> the broadcast picture is a sketch:
+          click a module, switch it on or off or move it. Next to it are anchor, offset, size and layer,
+          below that its options. Race and qualifying can be switched.</li>
+        <li><b>What sits in front.</b> In the broadcast picture, with <em>to front</em> and <em>to back</em> on the selected module.
           It really only changes the layer: anything still on default keeps its built-in place.</li>
-        <li><b>Several arrangements.</b> Under <em>My layouts</em> you save the current arrangement
+        <li><b>Several arrangements.</b> On the <em>Presets</em> tab under <em>My layouts</em> you save the current arrangement
           under a name, say one for the race and one for qualifying. They live on the server, so they are
           there from your phone too.</li>
         <li><b>Back to the start.</b> “Default layout” restores every position. Branding, colours
-          and the rest stay as they are.</li>
+          and the rest stay as they are. A single module goes back with <em>Default position</em> in the broadcast picture.</li>
       </ul>
     </div>
 
@@ -152,30 +155,45 @@ document.documentElement.className += " js";
       <p class="demo-caption">Click an anchor point and the module moves there. All modules at once: in the <a href="builder.html">Design Builder</a>.</p>
     </div>
   </div>
+  <div class="wrap">
+    <div class="galerie bild-einzeln">
+      <figure class="galerie-bild">
+        <a href="../assets/img/bilder/einstellungen-1600.webp" data-lupe>
+          <img src="../assets/img/bilder/einstellungen-800.webp"
+               srcset="../assets/img/bilder/einstellungen-800.webp 800w, ../assets/img/bilder/einstellungen-1600.webp 1600w"
+               sizes="(max-width: 1240px) 100vw, 1180px" width="1600" height="1000"
+               alt="The new settings: on the left the broadcast picture as a sketch with every module, on the right position and options of the selected nameplate" loading="lazy" decoding="async">
+        </a>
+        <figcaption><b>The settings (0.3.4).</b> On the left the broadcast picture, on the right position and options of the selected module, here the nameplate. With data from the demo race. Click to enlarge.</figcaption>
+      </figure>
+    </div>
+  </div>
 </section>
 
 <!-- ══════════════ DESIGNS ══════════════ -->
 <section class="sec" id="designs">
   <div class="wrap">
     <h2>Designs</h2>
-    <p class="sub">What the HUD and the OBS window look like is set by a design. You pick it in <code>/settings</code> under <em>Design</em>.</p>
+    <p class="sub">What the HUD and the OBS window look like is set by a design. You pick it in <code>/settings</code> under <em>Look › Design</em>.</p>
     <div class="split designs-split">
       <ul class="checks">
         <li><b>KERS.</b> The look it all started with: tower with sectors and DRS, battle boxes, track map.</li>
         <li><b>F1 TV.</b> A recreation of the F1 TV graphics: tower with full names and a red P1, “LAP 32 / 57”, yellow safety car banner, tyres as a round disc with their age in laps. Gap and interval take turns every 8 s, a purple stopwatch marks the fastest lap. Instead of an F1 logo, your own from the branding settings sits on top.</li>
-        <li><b>Target time like on TV.</b> In qualifying, whoever would go through runs against pole, whoever would drop out runs against the time at the cut line, as a split at the next sector. After the line the card shows time, delta and new position for 5 s.</li>
+        <li><b>Race finish like on TV.</b> On the last lap the tower shows “FINAL LAP” instead of the lap count. Once the leader is home, the chequered flag sits left and right of the laps, and every driver who has finished gets a chequered row.</li>
+        <li><b>Positions since the start.</b> After lap 1 and then every 3 laps the tower shows ▲ and ▼ instead of the gaps for 10 s.</li>
+        <li><b>Target time like on TV.</b> In qualifying, whoever would go through runs against pole, whoever would drop out runs against the time at the cut line, as a split at the next sector. After the line the card shows time, delta and new position for 5 s. Below the tower sit the best sectors with their drivers and the theoretical best lap from them.</li>
         <li><b>The camera driver</b> gets a brighter row with a white stripe, a small arrow next to the tower and a white frame around their hot lap card.</li>
-        <li><b>Everything in the same style:</b> battle boxes, fastest lap, “DROP ZONE”, “RACE CONTROL” and “STRATEGY”, the standings with live points and “PIT STOP” with stationary time, tyre change and exit position. Since 0.3.3 also the <a href="virtualcam.html">VirtualCam</a> (header like the battle boxes, name tags like tower rows), and the gap bar in the battle boxes sits between a driver and the car ahead.</li>
-        <li><b>Your own design.</b> In <code>/settings</code>, copy a design as your own. The folder <code>data\designs\&lt;name&gt;</code> then holds <code>design.json</code> (colours, opacity, corners, fonts), a folder for your own fonts and the complete scene; every file there replaces the built-in one. Then press <em>Reload</em> on the control panel.</li>
+        <li><b>Everything in the same style:</b> battle boxes, fastest lap, “DROP ZONE”, “RACE CONTROL” and “STRATEGY”, the standings with live points and “PIT STOP” with stationary time, tyre change and exit position. Since 0.3.3 also the <a href="virtualcam.html">VirtualCam</a> (header like the battle boxes, name tags like tower rows), and the gap bar in the battle boxes sits between a driver and the car ahead. Since 0.3.4 the pit projection too.</li>
+        <li><b>Your own design.</b> In <code>/settings</code> under <em>Look › Design</em>, copy a design as your own. The folder <code>data\designs\&lt;name&gt;</code> then holds <code>design.json</code> (colours, opacity, corners, fonts), a folder for your own fonts and the complete scene; every file there replaces the built-in one. Then press <em>Reload</em> on the control panel.</li>
       </ul>
       <div class="f1tv-demo" aria-hidden="true">
         <div class="f1tv" data-f1tv>
           <div class="f1-kopf">Grand Prix</div>
-          <div class="f1-lap">LAP <b data-runde>32</b> / 57</div>
+          <div class="f1-lap"><i class="f1-flagge"></i><span class="f1-runden">LAP <b data-runde>52</b> / 57</span><span class="f1-final">FINAL LAP</span><i class="f1-flagge"></i></div>
           <div class="f1-band">SAFETY CAR</div>
           <div class="f1-body"></div>
         </div>
-        <p class="demo-caption">Recreation of the “F1 TV” design. In use the values come from the game.</p>
+        <p class="demo-caption">Recreation of the “F1 TV” design, with the race finish from 0.3.4. In use the values come from the game.</p>
       </div>
     </div>
     <div class="cta"><a class="btn" href="builder.html">Build your own design in the builder →</a></div>
@@ -191,7 +209,7 @@ document.documentElement.className += " js";
       <div>
         <a class="foot-brand" href="index.html"><img src="../assets/img/logo.png" alt="" width="24" height="24"> KERS Subsystems</a>
         <p class="foot-text">Telemetry overlay for F1 26. Free, open source, built together with the community on Discord.</p>
-        <a class="stand foot-stand" href="versionen.html">Version v0.3.3</a>
+        <a class="stand foot-stand" href="versionen.html">Version v0.3.4</a>
       </div>
       <div>
         <h4>Overlay</h4>
@@ -232,6 +250,6 @@ document.documentElement.className += " js";
   </div>
 </footer>
 
-<script src="../assets/js/site.js?v=31"></script>
+<script src="../assets/js/site.js?v=32"></script>
 </body>
 </html>

@@ -29,7 +29,7 @@
 <meta name="twitter:card" content="summary_large_image">
 
 <link rel="preload" href="assets/fonts/Teko.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/site.css?v=31">
+<link rel="stylesheet" href="assets/css/site.css?v=32">
 <script>
 // Vor dem ersten Anstrich: .js schaltet die Einblend-Animationen frei, und wer
 // die Seite in der falschen Sprache aufruft, wird gleich hier umgeleitet - so
@@ -72,7 +72,7 @@ document.documentElement.className += " js";
         <button class="gruppe-knopf" type="button" aria-expanded="false" aria-controls="g-overlay">Overlay
           <svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
         <div class="gruppe-panel" id="g-overlay">
-          <a href="virtualcam.html"><b>VirtualCam <span class="etikett">Neu</span></b><small>Bild-im-Bild mit eigener 3D-Kamera, im Browser ausprobieren</small></a>
+          <a href="virtualcam.html"><b>VirtualCam</b><small>Bild-im-Bild mit eigener 3D-Kamera, im Browser ausprobieren</small></a>
           <a href="besonders.html"><b>Was es ausmacht</b><small>Battle-Prognose, Kamera per Tipp, Vorhersagen</small></a>
           <a href="bausteine.html"><b>Bausteine</b><small>Alle Teile des Overlays einzeln erklärt</small></a>
           <a href="layout.html"><b>Layout & Designs</b><small>Ankerpunkte, Größe, Ebene und die zwei Designs</small></a>
@@ -82,7 +82,7 @@ document.documentElement.className += " js";
         <button class="gruppe-knopf" type="button" aria-expanded="false" aria-controls="g-werkzeuge">Werkzeuge
           <svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
         <div class="gruppe-panel" id="g-werkzeuge">
-          <a href="regie.html"><b>Regie</b><small>Einblendungen, Kamera und OBS steuern, auch vom Handy</small></a>
+          <a href="regie.html"><b>Regie <span class="etikett">Neu</span></b><small>Einblendungen, Kamera und OBS steuern, auch vom Handy</small></a>
           <a href="obs.html"><b>Aufnahme & Stream</b><small>Eigenes Fenster, Fensteraufnahme, Farbschlüssel</small></a>
           <a href="builder.html" aria-current="page"><b>Design Builder</b><small>Farben, Schriften und Lage im Browser zusammenstellen</small></a>
           <a href="leaks.html"><b>Leaks</b><small>Was gerade entsteht</small></a>
@@ -98,7 +98,7 @@ document.documentElement.className += " js";
         </div>
       </div>
       <span class="menu-rechts">
-        <a class="stand" href="versionen.html" title="Aktuelle Version: was neu ist">v0.3.3</a>
+        <a class="stand" href="versionen.html" title="Aktuelle Version: was neu ist">v0.3.4</a>
         <a class="sprachwahl" href="en/builder.html" id="sprachwahl"
            title="Switch to English" lang="en">EN</a>
         <a class="btn btn-sm" href="https://github.com/KERSEX/KERS_Overlay/releases/latest/download/KERS_Subsystems.exe">Download</a>
@@ -109,7 +109,7 @@ document.documentElement.className += " js";
 
 <main id="inhalt">
 
-<link rel="stylesheet" href="assets/css/builder.css?v=31">
+<link rel="stylesheet" href="assets/css/builder.css?v=32">
 
 <section class="seitenkopf">
   <div class="wrap weit">
@@ -135,7 +135,7 @@ document.documentElement.className += " js";
       <article class="way">
         <span class="way-no">01</span>
         <h3>Design anlegen</h3>
-        <p>KERS starten, <code>/settings</code> → <em>Design</em>: die Basis wählen, die du im Builder hattest (KERS oder F1 TV), einen Namen eintragen und <em>Kopieren</em>. Dann liegt <code>data\designs\&lt;Name&gt;</code> neben der EXE.</p>
+        <p>KERS starten, <code>/settings</code> → <em>Aussehen</em> → <em>Design</em>: die Basis wählen, die du im Builder hattest (KERS oder F1 TV), einen Namen eintragen und <em>Kopieren</em>. Dann liegt <code>data\designs\&lt;Name&gt;</code> neben der EXE.</p>
       </article>
       <article class="way">
         <span class="way-no">02</span>
@@ -145,14 +145,14 @@ document.documentElement.className += " js";
       <article class="way">
         <span class="way-no">03</span>
         <h3>Layout übernehmen</h3>
-        <p>Unter <em>Export</em> den Befehl kopieren, in <code>/settings</code> mit <kbd>F12</kbd> die Konsole öffnen, einfügen, Enter. Das Layout gilt sofort und liegt unter <em>Eigene Layouts</em>. Ohne Konsole: <code>layouts.json</code> nach <code>data\</code>, KERS neu starten.</p>
+        <p>Unter <em>Export</em> den Befehl kopieren, in <code>/settings</code> mit <kbd>F12</kbd> die Konsole öffnen, einfügen, Enter. Das Layout gilt sofort und liegt im Reiter <em>Presets</em> unter <em>Eigene Layouts</em>. Ohne Konsole: <code>layouts.json</code> nach <code>data\</code>, KERS neu starten.</p>
       </article>
     </div>
     <div class="callout"><b>Alles bleibt bei dir.</b> Der Builder lädt nichts hoch, auch kein Hintergrundbild. Dein Stand wird nur in diesem Browser gemerkt; zum Weitergeben gibt es den Link unter <em>Export</em>.</div>
   </div>
 </section>
 
-<script src="assets/js/builder.js?v=31"></script>
+<script src="assets/js/builder.js?v=32"></script>
 
 </main>
 
@@ -162,7 +162,7 @@ document.documentElement.className += " js";
       <div>
         <a class="foot-brand" href="index.html"><img src="assets/img/logo.png" alt="" width="24" height="24"> KERS Subsystems</a>
         <p class="foot-text">Telemetrie-Overlay für F1 26. Kostenlos, quelloffen, entwickelt zusammen mit der Community im Discord.</p>
-        <a class="stand foot-stand" href="versionen.html">Version v0.3.3</a>
+        <a class="stand foot-stand" href="versionen.html">Version v0.3.4</a>
       </div>
       <div>
         <h4>Overlay</h4>
@@ -203,6 +203,6 @@ document.documentElement.className += " js";
   </div>
 </footer>
 
-<script src="assets/js/site.js?v=31"></script>
+<script src="assets/js/site.js?v=32"></script>
 </body>
 </html>

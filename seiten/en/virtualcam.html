@@ -53,7 +53,7 @@
           <select class="wahl" id="vc-strecke" data-vc-strecke></select>
         </div>
         <div class="labor-gruppe">
-          <label for="vc-spiel">Game camera on stream</label>
+          <label for="vc-spiel">Camera in the game picture</label>
           <select class="wahl" id="vc-spiel" data-vc-spielkamera>
             <option value="tv">TV cameras (120 m ahead/behind, 60 m radius)</option>
             <option value="verfolger">Chase / heli (120 m ahead, 30 m behind)</option>
@@ -87,7 +87,7 @@
           the car the in-game camera is on, plus everything in a zone around it. The zone is measured ahead and behind on
           track separately, plus a radius, because parts of a track run side by side.</p>
         <ul class="checks">
-          <li><b>Adjustable:</b> how big the zone is depends on the camera your stream mostly uses. You set it in <code>/settings</code> under <em>VirtualCam › Game camera on stream</em>. The map above shows it.</li>
+          <li><b>Adjustable:</b> how big the zone is depends on the camera your stream mostly uses. You set it in <code>/settings</code> in the broadcast picture under <em>VirtualCam › Camera in the game picture</em>. The map above shows it.</li>
           <li><b>No flicker:</b> once a car was blocked, it only becomes free again a third further away.</li>
           <li><b>By hand, anything goes:</b> a driver you pick as the target on the control page may also be in the game camera.</li>
           <li><b>Off rather than twice:</b> if the camera car is unknown or everything is close by, the picture-in-picture fades out.</li>
@@ -198,6 +198,7 @@
       <li><b>Overtakes:</b> at most one every 30 seconds, and it’s the one for the better position.</li>
       <li><b>Crashes and spins:</b> a car that suddenly almost stops at an otherwise fast spot. They come about 10 s later; if the car drives into the pits by then, it only braked for the pit entry, and there is no replay.</li>
       <li><b>Retirements on track:</b> a DNF out on the circuit, not in the pit lane.</li>
+      <li><b>With a wipe:</b> at the start two slanted dark bands sweep across the picture, hold briefly with “REPLAY” and pull away. At the end the same comes without text, then it goes back to live. Since 0.3.4, in this replica too.</li>
       <li><b>Only what was missing:</b> only what the game camera didn’t show at that moment is replayed. If the control page picks a driver, there are no replays.</li>
     </ul>
   </div>
@@ -240,7 +241,7 @@
       <article class="way">
         <span class="way-no">01</span>
         <h3>Control page</h3>
-        <p>The <em>VirtualCam</em> card: picture-in-picture on and off, the camera (Auto, bird, heli,
+        <p>The <em>VirtualCam</em> module: picture-in-picture on and off, the camera (Auto, bird, heli,
            chase, onboard, rear, TV) and the target: auto director or one particular driver.
            <em>Hide everything</em> takes the picture-in-picture with it.</p>
         <a class="weiter" href="regie.html">To the control page</a>
@@ -248,9 +249,9 @@
       <article class="way">
         <span class="way-no">02</span>
         <h3>Settings</h3>
-        <p>In <code>/settings</code> under <em>VirtualCam</em>: the <em>frame rate</em> and the
-           <em>game camera on stream</em>. For the frame rate, <em>Screen</em> draws every frame of the
-           monitor, 20 to 120 set an upper limit and save GPU load.</p>
+        <p>In <code>/settings</code> in the broadcast picture under <em>VirtualCam</em>: <em>frames per
+           second</em> and <em>camera in the game picture</em>. For the frames, <em>Screen</em> draws every
+           frame of the monitor, 20 to 120 set an upper limit and save GPU load.</p>
       </article>
       <article class="way">
         <span class="way-no">03</span>

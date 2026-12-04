@@ -29,7 +29,7 @@
 <meta name="twitter:card" content="summary_large_image">
 
 <link rel="preload" href="assets/fonts/Teko.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/site.css?v=31">
+<link rel="stylesheet" href="assets/css/site.css?v=32">
 <script>
 // Vor dem ersten Anstrich: .js schaltet die Einblend-Animationen frei, und wer
 // die Seite in der falschen Sprache aufruft, wird gleich hier umgeleitet - so
@@ -72,7 +72,7 @@ document.documentElement.className += " js";
         <button class="gruppe-knopf" type="button" aria-expanded="false" aria-controls="g-overlay">Overlay
           <svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
         <div class="gruppe-panel" id="g-overlay">
-          <a href="virtualcam.html"><b>VirtualCam <span class="etikett">Neu</span></b><small>Bild-im-Bild mit eigener 3D-Kamera, im Browser ausprobieren</small></a>
+          <a href="virtualcam.html"><b>VirtualCam</b><small>Bild-im-Bild mit eigener 3D-Kamera, im Browser ausprobieren</small></a>
           <a href="besonders.html"><b>Was es ausmacht</b><small>Battle-Prognose, Kamera per Tipp, Vorhersagen</small></a>
           <a href="bausteine.html"><b>Bausteine</b><small>Alle Teile des Overlays einzeln erklärt</small></a>
           <a href="layout.html"><b>Layout & Designs</b><small>Ankerpunkte, Größe, Ebene und die zwei Designs</small></a>
@@ -82,7 +82,7 @@ document.documentElement.className += " js";
         <button class="gruppe-knopf" type="button" aria-expanded="false" aria-controls="g-werkzeuge">Werkzeuge
           <svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
         <div class="gruppe-panel" id="g-werkzeuge">
-          <a href="regie.html"><b>Regie</b><small>Einblendungen, Kamera und OBS steuern, auch vom Handy</small></a>
+          <a href="regie.html"><b>Regie <span class="etikett">Neu</span></b><small>Einblendungen, Kamera und OBS steuern, auch vom Handy</small></a>
           <a href="obs.html" aria-current="page"><b>Aufnahme & Stream</b><small>Eigenes Fenster, Fensteraufnahme, Farbschlüssel</small></a>
           <a href="builder.html"><b>Design Builder</b><small>Farben, Schriften und Lage im Browser zusammenstellen</small></a>
           <a href="leaks.html"><b>Leaks</b><small>Was gerade entsteht</small></a>
@@ -98,7 +98,7 @@ document.documentElement.className += " js";
         </div>
       </div>
       <span class="menu-rechts">
-        <a class="stand" href="versionen.html" title="Aktuelle Version: was neu ist">v0.3.3</a>
+        <a class="stand" href="versionen.html" title="Aktuelle Version: was neu ist">v0.3.4</a>
         <a class="sprachwahl" href="en/obs.html" id="sprachwahl"
            title="Switch to English" lang="en">EN</a>
         <a class="btn btn-sm" href="https://github.com/KERSEX/KERS_Overlay/releases/latest/download/KERS_Subsystems.exe">Download</a>
@@ -157,18 +157,19 @@ document.documentElement.className += " js";
       <div class="hinweis">
         <h3>OBS aus der Regie steuern</h3>
         <p>In OBS unter <em>Werkzeuge → WebSocket-Server-Einstellungen</em> den Server einschalten, dann
-          in <code>/settings</code> unter <em>OBS-Steuerung</em> verbinden. Adresse und Passwort braucht es
+          in <code>/settings</code> im Reiter <em>OBS</em> verbinden. Adresse und Passwort braucht es
           nur, wenn OBS auf einem anderen PC läuft bzw. eins verlangt.</p>
-        <p>In der <a href="regie.html">Regie</a> steht dann die Karte <em>OBS</em>: Szenen, Quellen,
-          Audio, Übergänge, Stream und Aufnahme. Das Passwort bleibt verschlüsselt auf dem PC mit KERS.</p>
+        <p>In der <a href="regie.html">Regie</a> gibt es dafür eigene Module im Reiter <em>Sendung</em>:
+          Szenen, Quellen, Audio, Übergänge, Stream und Aufnahme, Statistik und deine Browser-Docks aus OBS.
+          Das Passwort bleibt verschlüsselt auf dem PC mit KERS.</p>
       </div>
       <div class="hinweis">
         <h3>Die VirtualCam ist mit dabei</h3>
         <p>Das Bild-im-Bild läuft auch im OBS-Fenster, gerechnet in der Größe, die der Baustein im
           Layout hat (also auch bei 1440p scharf), und deckend, damit der Farbschlüssel nichts davon
           frisst.</p>
-        <p>Die Bildrate in den Einstellungen (<em>VirtualCam</em>) gilt für beide Fenster. Wer
-          Grafiklast sparen will, stellt sie dort auf 60 oder 30. <a href="virtualcam.html">Zur VirtualCam</a></p>
+        <p>Die Bilder pro Sekunde in den Einstellungen (Sendebild › <em>VirtualCam</em>) gelten für beide
+          Fenster. Wer Grafiklast sparen will, stellt sie dort auf 60 oder 30. <a href="virtualcam.html">Zur VirtualCam</a></p>
       </div>
       <div class="hinweis">
         <h3>Und die Monitoraufnahme?</h3>
@@ -196,7 +197,7 @@ document.documentElement.className += " js";
       <div>
         <a class="foot-brand" href="index.html"><img src="assets/img/logo.png" alt="" width="24" height="24"> KERS Subsystems</a>
         <p class="foot-text">Telemetrie-Overlay für F1 26. Kostenlos, quelloffen, entwickelt zusammen mit der Community im Discord.</p>
-        <a class="stand foot-stand" href="versionen.html">Version v0.3.3</a>
+        <a class="stand foot-stand" href="versionen.html">Version v0.3.4</a>
       </div>
       <div>
         <h4>Overlay</h4>
@@ -237,6 +238,6 @@ document.documentElement.className += " js";
   </div>
 </footer>
 
-<script src="assets/js/site.js?v=31"></script>
+<script src="assets/js/site.js?v=32"></script>
 </body>
 </html>

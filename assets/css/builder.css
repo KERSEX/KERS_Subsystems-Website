@@ -405,6 +405,16 @@ input[type=range]:focus-visible{outline:2px solid var(--accent);outline-offset:2
 .m-hl-ziel b.lang{color:#ffd000}
 
 /* Lower-Third */
+/* Nameplate (ab 0.3.4), Stil "Balken": 48 px je Zeile, rund 14 Grad schraeg */
+.m-np{display:grid;gap:9px;padding-left:12px;filter:drop-shadow(0 12px 22px rgba(0,0,0,.5))}
+.m-np-zeile{display:flex;height:48px;transform:skewX(-14deg)}
+.m-np-zeile i{display:block;font-style:normal;transform:skewX(14deg);white-space:nowrap}
+.m-np-rolle{display:flex;align-items:center;padding:0 20px;background:#f3f3f5;color:#15151e;
+  font:600 15px/1 var(--b-sans);letter-spacing:1px;text-transform:uppercase}
+.m-np-name{display:flex;align-items:center;min-width:220px;padding:0 26px;background:var(--b-panel);color:#fff;
+  font:500 34px/1 var(--b-display);letter-spacing:1px;text-transform:uppercase;padding-top:4px}
+.m-np-kappe{width:9px;margin-left:5px;background:#f3f3f5}
+.stil-f1tv .m-np-name{font-size:26px;font-weight:700;padding-top:0}
 .m-lt{display:flex;align-items:stretch;filter:drop-shadow(0 12px 22px rgba(0,0,0,.5))}
 .m-lt-pos{display:grid;place-items:center;padding:0 16px;background:var(--b-accent);font:700 38px/1 var(--b-display);padding-top:4px;
   border-radius:var(--b-radius) 0 0 var(--b-radius)}

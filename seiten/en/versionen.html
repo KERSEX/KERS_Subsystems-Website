@@ -1,5 +1,5 @@
 <!-- titel: Versions — KERS Subsystems -->
-<!-- beschreibung: What came with which version of KERS Subsystems: the VirtualCam in 0.3.3, monitor selection in 0.3.2, the F1 TV design and OBS control in 0.3.1, the switch to C++ in 0.3.0. -->
+<!-- beschreibung: What came with which version of KERS Subsystems: new control page and nameplate in 0.3.4, the VirtualCam in 0.3.3, monitor selection in 0.3.2, the F1 TV design and OBS control in 0.3.1, the switch to C++ in 0.3.0. -->
 
 <section class="seitenkopf">
   <div class="wrap">
@@ -16,8 +16,32 @@
 <section class="sec">
   <div class="wrap">
 
-    <article class="version <!-- VOR 0.3.4 -->aktuell<!-- ENDE -->" id="v033" data-nav="0.3.3 VirtualCam">
-      <div class="version-kopf"><b>0.3.3</b><span>November 2026</span><!-- VOR 0.3.4 --><span class="etikett">Current</span><!-- ENDE --></div>
+    <article class="version <!-- VOR 0.3.5 -->aktuell<!-- ENDE -->" id="v034" data-nav="0.3.4 Control &amp; nameplate">
+      <div class="version-kopf"><b>0.3.4</b><span>December 2026</span><!-- VOR 0.3.5 --><span class="etikett">Current</span><!-- ENDE --></div>
+      <div>
+        <h2>New control page, nameplate and the race finish</h2>
+        <p class="sub">The control page and the settings are rebuilt, a fifteenth module shows who is on
+          the stream, and the F1 TV design shows the end of the race like on TV.</p>
+        <ul class="checks">
+          <li><b>New control page at <code>/regie</code>:</b> modules freely on a grid, the <em>Infos</em> and <em>Broadcast</em> tabs out of the box, 23 modules in the catalogue. Every device remembers its own arrangement, and <em>Share</em> carries it over by code. The old control page lives at <code>/regie_old</code>.</li>
+          <li><b>Leaderboard on the control page:</b> ERS in percent, last lap and personal best, wing damage as a small car. Plus <em>On course for …</em>: where a qualifying lap would land and who is heading for the fastest lap in the race.</li>
+          <li><b>Chat bar:</b> read or write in Twitch chat, with the stream if you like, as a sheet from the bottom on your phone.</li>
+          <li><b>New settings at <code>/settings</code>:</b> the broadcast picture to click and drag, search, changed values marked and resettable one by one. The old ones live at <code>/settings_old</code>.</li>
+          <li><b>Nameplate:</b> shows who is on the stream. Three styles, always on or as a banner.</li>
+          <li><b>F1 TV:</b> FINAL LAP on the last lap, chequered flag and chequered rows at the finish, positions gained since the start, the best sectors and the theoretical best in qualifying, the pit projection in F1 TV style.</li>
+          <li><b>Messages:</b> FINAL LAP and every collision the game reports.</li>
+          <li><b>VirtualCam:</b> replays start and end with a wipe.</li>
+          <li><b>Sprint qualifying</b> counts as qualifying, with SQ1 to SQ3, elimination zone and danger zone.</li>
+          <li><b>Track map in qualifying:</b> if the camera driver's lap is invalidated, red runs once around the track.</li>
+          <li><b>The HUD window</b> can be found by OBS out of the box.</li>
+          <li><b>Fixes:</b> no more purple S3 from an invalid lap, the weather forecast reads all 64 entries, the race finish no longer jumps back, no battle boxes between drivers who have finished, and a dragged module takes the nearest anchor.</li>
+        </ul>
+        <div class="version-fuss"><a class="weiter" href="regie.html">The new control page</a><a class="weiter" href="bausteine.html#b-nameplate">The nameplate</a><a class="weiter" href="layout.html#designs">The F1 TV design</a></div>
+      </div>
+    </article>
+
+    <article class="version" id="v033" data-nav="0.3.3 VirtualCam">
+      <div class="version-kopf"><b>0.3.3</b><span>November 2026</span></div>
       <div>
         <h2>VirtualCam</h2>
         <p class="sub">A picture-in-picture with its own 3D camera that shows what happens elsewhere on

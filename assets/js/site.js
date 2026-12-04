@@ -417,16 +417,19 @@
   // Verhalten wie in designs/f1tv (Tower.qml, F1TowerRow.qml): Abstand zum
   // Fuehrenden und Intervall wechseln alle 8 s, P1 zeigt dann "Leader" bzw.
   // "Interval"; Platzwechsel mit Pfeil fuer 3 s; lila Stoppuhr bei der
-  // schnellsten Runde; der Kamera-Fahrer bekommt Strich und Pfeil.
+  // schnellsten Runde; der Kamera-Fahrer bekommt Strich und Pfeil. Ab 0.3.4 das
+  // Rennende: "FINAL LAP" in der letzten Runde, dann Zielflagge links und rechts
+  // und karierte Zeilen fuer jeden im Ziel; nach Runde 1 und alle 3 Runden fuer
+  // 10 s die Plaetze seit dem Start statt der Abstaende.
   var F1FELD = [
-    { name: "Verstappen", farbe: "var(--t-redbull)",  reifen: "M", alter: 18 },
-    { name: "Norris",     farbe: "var(--t-mclaren)",  reifen: "H", alter: 9, schnellste: true },
-    { name: "Leclerc",    farbe: "var(--t-ferrari)",  reifen: "M", alter: 17 },
-    { name: "Piastri",    farbe: "var(--t-mclaren)",  reifen: "H", alter: 9 },
-    { name: "Russell",    farbe: "var(--t-mercedes)", reifen: "M", alter: 21 },
-    { name: "Hamilton",   farbe: "var(--t-ferrari)",  reifen: "H", alter: 12, strafe: 5 },
-    { name: "Antonelli",  farbe: "var(--t-mercedes)", reifen: "S", alter: 4 },
-    { name: "Alonso",     farbe: "var(--t-aston)",    reifen: "M", alter: 19 }
+    { name: "Verstappen", farbe: "var(--t-redbull)",  reifen: "M", alter: 18, start: 1 },
+    { name: "Norris",     farbe: "var(--t-mclaren)",  reifen: "H", alter: 9, schnellste: true, start: 4 },
+    { name: "Leclerc",    farbe: "var(--t-ferrari)",  reifen: "M", alter: 17, start: 2 },
+    { name: "Piastri",    farbe: "var(--t-mclaren)",  reifen: "H", alter: 9, start: 3 },
+    { name: "Russell",    farbe: "var(--t-mercedes)", reifen: "M", alter: 21, start: 6 },
+    { name: "Hamilton",   farbe: "var(--t-ferrari)",  reifen: "H", alter: 12, strafe: 5, start: 8 },
+    { name: "Antonelli",  farbe: "var(--t-mercedes)", reifen: "S", alter: 4, start: 5 },
+    { name: "Alonso",     farbe: "var(--t-aston)",    reifen: "M", alter: 19, start: 7 }
   ];
   var REIFENFARBE = { S: "#ff3333", M: "#ffd400", H: "#f2f2f2", I: "#2bd04b", W: "#2e8bff" };
   // Scheibe plus zwei Boegen zu je 116 Grad, oben und unten offen (F1Reifen.qml:
@@ -442,17 +445,17 @@
 
   document.querySelectorAll("[data-f1tv]").forEach(function (tower) {
     var koerper = tower.querySelector(".f1-body"), runde = tower.querySelector("[data-runde]");
-    var ZEILE = 34, lap = 32;
+    var ZEILE = 34, RUNDEN = 57, AB = 52, lap = AB, ende = false;
     koerper.style.height = (F1FELD.length * ZEILE) + "px";
 
     var fahrer = F1FELD.map(function (d, i) {
       var el = document.createElement("div");
       el.className = "f1-row";
-      el.innerHTML = '<div class="f1-pos"><span class="num"></span><span class="chg"></span></div>'
+      el.innerHTML = '<i class="f1-karo"></i><div class="f1-pos"><span class="num"></span><span class="chg"></span></div>'
         + '<i class="f1-team" style="--tc:' + d.farbe + '"></i>'
         + '<div class="f1-name">' + d.name + (d.strafe ? '<span class="f1-pen">+' + d.strafe + '</span>' : '')
         + (d.schnellste ? UHR : '') + '</div>'
-        + '<div class="f1-wert"><span class="w-leader"></span><span class="w-int"></span></div>'
+        + '<div class="f1-wert"><span class="w-leader"></span><span class="w-int"></span><span class="w-plaetze"></span></div>'
         + '<div class="f1-reifen">' + reifenSvg(REIFENFARBE[d.reifen]) + '<b></b></div>'
         + '<i class="f1-drs"></i><i class="f1-pfeil"></i>';
       koerper.appendChild(el);
@@ -471,6 +474,9 @@
         f.el.querySelector(".num").textContent = f.platz + 1;
         f.el.querySelector(".w-leader").textContent = i === 0 ? "Leader" : "+" + f.luecke.toFixed(1);
         f.el.querySelector(".w-int").textContent = i === 0 ? "Interval" : "+" + Math.max(0.1, abstand).toFixed(1);
+        var gewonnen = f.d.start - (f.platz + 1), pl = f.el.querySelector(".w-plaetze");
+        pl.textContent = gewonnen > 0 ? "▲" + gewonnen : gewonnen < 0 ? "▼" + (-gewonnen) : "–";
+        pl.className = "w-plaetze " + (gewonnen > 0 ? "auf" : gewonnen < 0 ? "ab" : "gleich");
         var alt = f.el.querySelector(".f1-reifen b");
         alt.textContent = f.alter;
         alt.classList.toggle("zwei", f.alter >= 10);
@@ -491,6 +497,7 @@
     }, 1000);
     // Ab und zu ein Ueberholmanoever - mit Pfeil im Positionsfeld, 3 s lang.
     setInterval(function () {
+      if (ende) return;
       var oben = 1 + Math.floor(Math.random() * (fahrer.length - 2));
       var a = fahrer.filter(function (f) { return f.platz === oben; })[0];
       var b = fahrer.filter(function (f) { return f.platz === oben + 1; })[0];
@@ -507,12 +514,40 @@
     // Die Kamera wandert, die Runden laufen, und gelegentlich kommt das Safety Car.
     setInterval(function () { fokus = Math.floor(Math.random() * 6); zeichne(); }, 7000);
     setInterval(function () {
-      lap = lap >= 57 ? 1 : lap + 1;
+      if (ende) return;
+      if (lap >= RUNDEN) { zielEinlauf(); return; }
+      lap += 1;
       if (runde) runde.textContent = lap;
+      tower.classList.toggle("letzte", lap === RUNDEN);
+      if (lap === RUNDEN) tower.classList.remove("sc", "plaetze");
       fahrer.forEach(function (f) { f.alter += 1; });
+      // Plaetze seit dem Start: zu Beginn von Runde 2, 5, 8 ... (Tower.qml: 10 s; hier
+      // dauert eine Runde nur 9 s, also 6 s, damit es nicht in die naechste Runde ragt)
+      if (lap >= 2 && lap < RUNDEN && (lap - 2) % 3 === 0) {
+        tower.classList.add("plaetze");
+        setTimeout(function () { tower.classList.remove("plaetze"); }, 6000);
+      }
       zeichne();
     }, 9000);
+    // Der Fuehrende ist im Ziel: Flaggen an, dann jede Zeile kariert, sobald der
+    // Fahrer die Linie quert. Danach geht es von vorn los.
+    function zielEinlauf() {
+      ende = true;
+      tower.classList.remove("letzte", "sc", "plaetze");
+      tower.classList.add("ziel");
+      var reihe = fahrer.slice().sort(function (a, b) { return a.platz - b.platz; });
+      reihe.forEach(function (f, i) {
+        setTimeout(function () { f.el.classList.add("ziel"); }, 300 + i * 900 + f.luecke * 120);
+      });
+      setTimeout(function () {
+        fahrer.forEach(function (f) { f.el.classList.remove("ziel"); });
+        tower.classList.remove("ziel");
+        lap = AB; ende = false;
+        if (runde) runde.textContent = lap;
+      }, 16000);
+    }
     setInterval(function () {
+      if (ende || tower.classList.contains("letzte")) return;
       tower.classList.add("sc");
       setTimeout(function () { tower.classList.remove("sc"); }, 6000);
     }, 40000);

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Regie — KERS Subsystems</title>
-<meta name="description" content="Das Regie-Panel: Director's Eye, Kamera im Spiel per Tipp setzen, Einblendungen von Hand steuern, die VirtualCam lenken, OBS steuern, Twitch-Chat daneben. Geht auch vom Handy.">
+<meta name="description" content="Die Regie von KERS Subsystems: seit 0.3.4 ein freies Raster aus Modulen mit Leaderboard, Kamera per Tipp, Einblendungen, VirtualCam, OBS und Chat-Leiste. Jedes Gerät merkt sich seine Anordnung.">
 <meta name="theme-color" content="#0e0e13">
 <link rel="icon" href="assets/img/favicon.ico" sizes="any">
 <link rel="icon" href="assets/img/icon.png" type="image/png">
@@ -19,7 +19,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="KERS Subsystems">
 <meta property="og:title" content="Regie — KERS Subsystems">
-<meta property="og:description" content="Das Regie-Panel: Director's Eye, Kamera im Spiel per Tipp setzen, Einblendungen von Hand steuern, die VirtualCam lenken, OBS steuern, Twitch-Chat daneben. Geht auch vom Handy.">
+<meta property="og:description" content="Die Regie von KERS Subsystems: seit 0.3.4 ein freies Raster aus Modulen mit Leaderboard, Kamera per Tipp, Einblendungen, VirtualCam, OBS und Chat-Leiste. Jedes Gerät merkt sich seine Anordnung.">
 <meta property="og:url" content="https://kersex.github.io/KERS_Subsystems-Website/regie.html">
 <meta property="og:locale" content="de_DE">
 <meta property="og:image" content="https://kersex.github.io/KERS_Subsystems-Website/assets/img/vorschau-de.jpg">
@@ -29,7 +29,7 @@
 <meta name="twitter:card" content="summary_large_image">
 
 <link rel="preload" href="assets/fonts/Teko.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/site.css?v=31">
+<link rel="stylesheet" href="assets/css/site.css?v=32">
 <script>
 // Vor dem ersten Anstrich: .js schaltet die Einblend-Animationen frei, und wer
 // die Seite in der falschen Sprache aufruft, wird gleich hier umgeleitet - so
@@ -72,7 +72,7 @@ document.documentElement.className += " js";
         <button class="gruppe-knopf" type="button" aria-expanded="false" aria-controls="g-overlay">Overlay
           <svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
         <div class="gruppe-panel" id="g-overlay">
-          <a href="virtualcam.html"><b>VirtualCam <span class="etikett">Neu</span></b><small>Bild-im-Bild mit eigener 3D-Kamera, im Browser ausprobieren</small></a>
+          <a href="virtualcam.html"><b>VirtualCam</b><small>Bild-im-Bild mit eigener 3D-Kamera, im Browser ausprobieren</small></a>
           <a href="besonders.html"><b>Was es ausmacht</b><small>Battle-Prognose, Kamera per Tipp, Vorhersagen</small></a>
           <a href="bausteine.html"><b>Bausteine</b><small>Alle Teile des Overlays einzeln erklärt</small></a>
           <a href="layout.html"><b>Layout & Designs</b><small>Ankerpunkte, Größe, Ebene und die zwei Designs</small></a>
@@ -82,7 +82,7 @@ document.documentElement.className += " js";
         <button class="gruppe-knopf" type="button" aria-expanded="false" aria-controls="g-werkzeuge">Werkzeuge
           <svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
         <div class="gruppe-panel" id="g-werkzeuge">
-          <a href="regie.html" aria-current="page"><b>Regie</b><small>Einblendungen, Kamera und OBS steuern, auch vom Handy</small></a>
+          <a href="regie.html" aria-current="page"><b>Regie <span class="etikett">Neu</span></b><small>Einblendungen, Kamera und OBS steuern, auch vom Handy</small></a>
           <a href="obs.html"><b>Aufnahme & Stream</b><small>Eigenes Fenster, Fensteraufnahme, Farbschlüssel</small></a>
           <a href="builder.html"><b>Design Builder</b><small>Farben, Schriften und Lage im Browser zusammenstellen</small></a>
           <a href="leaks.html"><b>Leaks</b><small>Was gerade entsteht</small></a>
@@ -98,7 +98,7 @@ document.documentElement.className += " js";
         </div>
       </div>
       <span class="menu-rechts">
-        <a class="stand" href="versionen.html" title="Aktuelle Version: was neu ist">v0.3.3</a>
+        <a class="stand" href="versionen.html" title="Aktuelle Version: was neu ist">v0.3.4</a>
         <a class="sprachwahl" href="en/regie.html" id="sprachwahl"
            title="Switch to English" lang="en">EN</a>
         <a class="btn btn-sm" href="https://github.com/KERSEX/KERS_Overlay/releases/latest/download/KERS_Subsystems.exe">Download</a>
@@ -128,19 +128,20 @@ document.documentElement.className += " js";
 
 <section class="sec" id="ueberblick" data-nav="Überblick">
   <div class="wrap">
-    <p class="sub">Unter <code>/regie</code> siehst du das ganze Feld mit Reifen, Abständen und
-      Boxenstopps, die Rennleitung, einen Pace-Vergleich und die Live-Projektion des WM-Stands. Von
-      hier blendest du ein und aus, lenkst die VirtualCam und steuerst auf Wunsch OBS mit.</p>
+    <p class="sub">Seit 0.3.4 ist die Regie unter <code>/regie</code> ein freies Raster aus Modulen:
+      Leaderboard, Kamera-Tipp, Einblendungen, VirtualCam, OBS und mehr, rechts die Chat-Leiste. Du
+      ordnest sie selbst an, und jedes Gerät merkt sich seine Anordnung. Die alte Regie liegt weiter
+      unter <code>/regie_old</code>, ein kleiner Knopf oben wechselt zwischen alt und neu.</p>
     <div class="galerie bild-einzeln">
       <figure class="galerie-bild">
-          <a href="assets/img/bilder/regie-1600.webp" data-lupe>
-            <img src="assets/img/bilder/regie-800.webp"
-                 srcset="assets/img/bilder/regie-800.webp 800w, assets/img/bilder/regie-1600.webp 1600w"
-                 sizes="(max-width: 1240px) 100vw, 1180px" width="1600" height="1000"
-                 alt="Die neue Regie im Browser, rechts das aufgeklappte Fach mit Twitch-Chat und Mini-Stream" loading="lazy" decoding="async">
-          </a>
-          <figcaption><b>Die Regie im eingebauten Demo-Rennen.</b> In der Mitte die OBS-Karte, rechts das Fach mit Twitch-Chat und Mini-Stream. OBS, Chat und Stream sind fürs Bild nachgestellt. Zum Vergrößern anklicken.</figcaption>
-        </figure>
+        <a href="assets/img/bilder/regie-1600.webp" data-lupe>
+          <img src="assets/img/bilder/regie-800.webp"
+               srcset="assets/img/bilder/regie-800.webp 800w, assets/img/bilder/regie-1600.webp 1600w"
+               sizes="(max-width: 1240px) 100vw, 1180px" width="1600" height="1000"
+               alt="Die neue Regie im Reiter Infos: Leaderboard, Wetter, Einblendungen, VirtualCam, Kamera-Tipp, Battles und WM-Stand als Module im Raster, rechts die Chat-Leiste" loading="lazy" decoding="async">
+        </a>
+        <figcaption><b>Die Regie im Reiter <em>Infos</em>,</b> mit Daten aus dem eingebauten Demo-Rennen. Den Reiter <em>Sendung</em> mit den OBS-Modulen gibt es daneben. Zum Vergrößern anklicken.</figcaption>
+      </figure>
     </div>
   </div>
 </section>
@@ -150,49 +151,44 @@ document.documentElement.className += " js";
     <h2>Funktionen</h2>
     <div class="ways drei">
       <article class="way">
-        <h3>Director's Eye</h3>
-        <p>Der Kamera-Tipp sagt dir, wo gerade etwas passiert: welcher Zweikampf, welche Runde,
-           welcher Stopp den Blick lohnt.</p>
+        <h3>Module im Raster</h3>
+        <p>Ab Werk zwei Reiter: <em>Infos</em> und <em>Sendung</em>. Mit <em>Anpassen</em> ziehst du Module an ihrer Kopfleiste, die Ecke ändert die Größe, und <em>Modul hinzufügen</em> öffnet den Katalog mit 23 Modulen.</p>
+        <p>Reiter lassen sich umbenennen, umstellen und anlegen. <em>Auf Standard</em> holt die Anordnung ab Werk zurück.</p>
       </article>
       <article class="way">
-        <h3>Auf den Fahrer tippen</h3>
-        <p>Jede Zeile des Leaderboards ist selbst der Knopf: antippen, und die Kamera <em>im Spiel</em>
-           springt auf diesen Fahrer, und die Zeile blitzt kurz auf. Auf wem du gerade bist, zeigt das
-           🎥 in der Zeile. Vom Handy aus genauso.</p>
+        <h3>Je Gerät gemerkt</h3>
+        <p>Breiter Bildschirm, Tablet und Handy merken sich ihre Anordnung getrennt. Über <em>Teilen</em> nimmst du sie per Code auf ein anderes Gerät mit.</p>
       </article>
       <article class="way">
-        <h3>Einblenden</h3>
-        <p>Charts, WM-Stand, Battle- und Hotlap-Boxen lassen sich von Hand ins Bild holen, statt auf
-           die Automatik zu warten.</p>
+        <h3>Leaderboard</h3>
+        <p>Je Fahrer Abstände, Reifen mit Alter, Stopps, Strafen und ERS in Prozent, dazu letzte Runde und eigene Bestzeit (grün und lila wie im Fernsehen) und Flügelschaden als kleines Auto. Am Handy bleibt es kompakt.</p>
       </article>
       <article class="way">
-        <h3>Twitch-Chat daneben</h3>
-        <p>Kanalname oder Link eingeben, und rechts klappt der Chat auf, auf Wunsch mit dem Stream
-           stumm darüber. Ab Werk liest KERS den Chat <em>direkt</em>; das klappt auch in Browsern,
-           die die Twitch-Einbettung sperren. Ein Knopf schaltet zurück auf die Einbettung.</p>
+        <h3>Kamera per Tipp</h3>
+        <p>Antippen, und die Kamera <em>im Spiel</em> springt dorthin: eine Zeile im Leaderboard, ein Kamera-Tipp, ein Battle oder ein Auto auf der Strecke. Auf wem du gerade bist, zeigt das 🎥. Vom Handy aus genauso.</p>
+      </article>
+      <article class="way">
+        <h3>Läuft gerade auf …</h3>
+        <p>In der Quali, wo die laufende Runde landen würde. Im Rennen, wer gerade auf die schnellste Runde oder seine eigene Bestzeit zufährt, mit dem Abstand dazu.</p>
+      </article>
+      <article class="way">
+        <h3>Einblendungen</h3>
+        <p>Charts, WM-Stand (Fahrer, Teams oder im Wechsel), Battle- und Hotlap-Boxen und die <a href="bausteine.html#b-nameplate">Nameplate</a> holst du von Hand ins Bild, statt auf die Automatik zu warten.</p>
+      </article>
+      <article class="way">
+        <h3>Chat-Leiste</h3>
+        <p>Twitch-Chat lesen oder mitschreiben, auf Wunsch mit dem Stream darüber. Rechts als Leiste, am Handy als Blatt von unten; eingeklappt zählt sie ungelesene Nachrichten.</p>
+        <p>Ab Werk liest KERS den Chat <em>direkt</em>. Das klappt auch in Browsern, die die Twitch-Einbettung sperren.</p>
       </article>
       <article class="way">
         <h3>OBS steuern</h3>
-        <p>In OBS den WebSocket-Server einschalten, in <code>/settings</code> unter
-           <em>OBS-Steuerung</em> verbinden. Dann steht in der Regie die Karte <em>OBS</em>: Szenen,
-           Quellen, Audio, Übergänge, Stream und Aufnahme. Welche Bereiche dort stehen, wählst du mit
-           <em>Docks</em>; deine eigenen Browser-Docks aus OBS kommen dazu.</p>
-        <p class="way-note">Live gehen fragt immer nach. Das OBS-Passwort bleibt verschlüsselt auf dem
-           PC mit KERS.</p>
+        <p>Eigene Module im Reiter <em>Sendung</em>: Szenen, Quellen, Audio, Übergänge, Stream und Aufnahme, Statistik und deine Browser-Docks aus OBS.</p>
+        <p class="way-note">Live gehen fragt immer nach. Das OBS-Passwort bleibt verschlüsselt auf dem PC mit KERS. <a href="obs.html#wissen">So verbindest du OBS</a></p>
       </article>
       <article class="way">
-        <h3>WM umschalten</h3>
-        <p>Der Knopf <em>WM: Fahrer</em> schaltet den eingeblendeten WM-Stand zwischen Fahrern, Teams
-           und beidem im Wechsel um, mit dem Punkteschema, das du in den Einstellungen festlegst.</p>
-      </article>
-      <article class="way breit">
-        <h3>VirtualCam lenken <span class="etikett">Neu in 0.3.3</span></h3>
-        <p>Die Karte <em>VirtualCam</em> schaltet das Bild-im-Bild an und aus, wählt die Kamera
-           (Auto, Vogel, Heli, Verfolger, Onboard, Heck oder TV) und das Ziel: die Auto-Regie, die selbst
-           nach Kämpfen und Überholmanövern sucht, oder ein bestimmter Fahrer aus der Liste. Den darf sie
-           dann auch zeigen, wenn er gerade im Spielbild ist. <em>Alles ausblenden</em> nimmt das
-           Bild-im-Bild mit.</p>
-        <a class="weiter" href="virtualcam.html">Die VirtualCam live ausprobieren</a>
+        <h3>VirtualCam lenken</h3>
+        <p>Das Modul <em>VirtualCam</em> schaltet das Bild-im-Bild an und aus, wählt die Kamera (Auto, Vogel, Heli, Verfolger, Onboard, Heck oder TV) und das Ziel: die Auto-Regie oder einen bestimmten Fahrer.</p>
+        <a class="weiter" href="virtualcam.html">Die VirtualCam ausprobieren</a>
       </article>
     </div>
   </div>
@@ -211,7 +207,7 @@ document.documentElement.className += " js";
       <div class="hinweis">
         <h3>Sperren und abschalten</h3>
         <p>Unter <em>Geräte …</em> lässt sich jedes Gerät wieder sperren; eine offene Regie fliegt dann
-          sofort raus. Die Kamera-Tasten lassen sich in <code>/settings</code> ganz abschalten. Wer den
+          sofort raus. Die Kamera-Tasten lassen sich in <code>/settings</code> im Reiter <em>Kamera-Tasten</em> ganz abschalten. Wer den
           Code abschaltet, öffnet die Regie wieder für jedes Gerät im Netz.</p>
       </div>
     </div>
@@ -226,7 +222,7 @@ document.documentElement.className += " js";
       <div>
         <a class="foot-brand" href="index.html"><img src="assets/img/logo.png" alt="" width="24" height="24"> KERS Subsystems</a>
         <p class="foot-text">Telemetrie-Overlay für F1 26. Kostenlos, quelloffen, entwickelt zusammen mit der Community im Discord.</p>
-        <a class="stand foot-stand" href="versionen.html">Version v0.3.3</a>
+        <a class="stand foot-stand" href="versionen.html">Version v0.3.4</a>
       </div>
       <div>
         <h4>Overlay</h4>
@@ -267,6 +263,6 @@ document.documentElement.className += " js";
   </div>
 </footer>
 
-<script src="assets/js/site.js?v=31"></script>
+<script src="assets/js/site.js?v=32"></script>
 </body>
 </html>
