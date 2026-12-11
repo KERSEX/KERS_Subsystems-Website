@@ -9,12 +9,13 @@
     "hotlaps": "Im Qualifying: wer gerade eine fliegende Runde fährt, Sektor für Sektor gegen die Bestzeit. Nach der Linie bleibt die Zeit 5 s stehen, auch wenn gleich die nächste schnelle Runde folgt.",
     "lowerthird": "Der Namens-Tag beim Kamerawechsel mit Fahrer, Team und Position.",
     "danger": "Countdown für den letzten sicheren Platz: wer fliegt raus, wenn die Session jetzt endet. Gilt seit 0.3.4 auch in der Sprint-Quali.",
+    "bestsectors": "In der Quali je Sektor die beste gültige Zeit mit Fahrer, darunter die theoretische Bestzeit, die sich daraus ergibt. Seit 0.3.5 ein eigener Kasten in jedem Design, ab Werk rechts in der Mitte. Bis 0.3.4 hing er unten am F1-TV-Tower.",
     "onboard": "Die Telemetrie des Kamera-Fahrers: Gang, Drehzahl, Gas, Bremse, ERS, Reifenzustand.",
     "pitproj": "„Wo käme er nach dem Stopp raus?“ Die Position, auf die der Fahrer bei einem Stopp jetzt zurückfiele.",
     "pitcards": "Live mitlaufender Standzeit-Timer, sobald ein Auto in der Box steht.",
     "champ": "Fahrer- oder Teamwertung, auch beide im Wechsel, aus deiner eigenen Meisterschaftsdatei, mit eigenem Punkteschema. Einblendbar und umschaltbar über die Regie.",
     "virtualcam": "Bild-im-Bild mit eigener 3D-Kamera: zeigt Kämpfe, Überholmanöver und Wiederholungen von woanders auf der Strecke, nie das, was die Kamera im Spiel gerade zeigt. Sieben Kameras, Auto-Regie nach Wichtigkeit, steuerbar aus der Regie. <a href=\"virtualcam.html\">Live ausprobieren →</a>",
-    "nameplate": "Zeigt, wer im Stream dabei ist, zum Beispiel Streamer und Kommentator, mit beliebig vielen Zeilen. Drei Stile: Balken, Bauchbinde und Karte mit eigenem Titel. Dauerhaft oder als Banner, der beim Einschalten in der Regie kommt und auf Wunsch alle paar Minuten wiederkehrt."
+    "nameplate": "Zeigt, wer im Stream dabei ist, zum Beispiel Streamer und Kommentator, mit beliebig vielen Zeilen. Drei Stile: Balken, Bauchbinde und Karte mit eigenem Titel. Dauerhaft oder als Banner, der beim Start und beim Einschalten in der Regie kommt und auf Wunsch alle paar Minuten wiederkehrt. Der Schalter in der Regie steht seit 0.3.5 nach jedem Start auf an."
   },
   "en": {
     "tower": "The running order with gap to the leader, interval, sectors, tyres and DRS. Position changes glide, penalties hang off the row as a pill.",
@@ -26,11 +27,12 @@
     "hotlaps": "In qualifying: who is on a flying lap right now, sector by sector against the best time. After the line the time stays for 5 s, even if the next flying lap follows straight away.",
     "lowerthird": "The name tag on a camera change, with driver, team and position.",
     "danger": "Countdown for the last safe spot: who drops out if the session ended now. Since 0.3.4 in sprint qualifying too.",
+    "bestsectors": "In qualifying, the best valid time in each sector with its driver, and below it the theoretical best lap they add up to. Its own box in every design since 0.3.5, on the right halfway down by default. Up to 0.3.4 it hung under the F1 TV tower.",
     "onboard": "Telemetry of the camera driver: gear, revs, throttle, brake, ERS, tyre condition.",
     "pitproj": "“Where would he come out?” The position the driver would fall back to if he pitted now.",
     "pitcards": "A live stationary timer as soon as a car is in the pit box.",
     "champ": "Drivers' or teams' standings, or both in turn, from your own championship file, with your own points system. Shown on demand and switched from the control page.",
     "virtualcam": "Picture-in-picture with its own 3D camera: shows battles, overtakes and replays from elsewhere on track, never what the camera in the game is showing. Seven cameras, an auto director by importance, controllable from the control page. <a href=\"virtualcam.html\">Try it live →</a>",
-    "nameplate": "Shows who is on the stream, say the streamer and a commentator, with as many rows as you like. Three styles: bar, lower third and a card with its own title. Always on, or as a banner that comes in when you switch it on from the control page and, if you like, returns every few minutes."
+    "nameplate": "Shows who is on the stream, say the streamer and a commentator, with as many rows as you like. Three styles: bar, lower third and a card with its own title. Always on, or as a banner that comes in at launch and when you switch it on from the control page and, if you like, returns every few minutes. Since 0.3.5 its switch there is on after every launch."
   }
 }

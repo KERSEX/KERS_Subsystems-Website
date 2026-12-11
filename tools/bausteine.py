@@ -64,7 +64,7 @@ NAMEN = {
 GRUPPEN = (
     ("ueberblick", {"de": "Überblick", "en": "Overview"}, ("tower", "trackmap", "champ")),
     ("rennen", {"de": "Rennen", "en": "Race"}, ("lights", "battles", "pitproj", "pitcards")),
-    ("quali", {"de": "Qualifying", "en": "Qualifying"}, ("hotlaps", "danger")),
+    ("quali", {"de": "Qualifying", "en": "Qualifying"}, ("hotlaps", "danger", "bestsectors")),
     ("einblendungen", {"de": "Einblendungen", "en": "Cut-ins"}, ("racemsg", "flbanner", "lowerthird", "nameplate")),
     ("kamera", {"de": "Kamera", "en": "Camera"}, ("onboard", "virtualcam")),
 )

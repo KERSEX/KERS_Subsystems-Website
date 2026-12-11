@@ -48,7 +48,7 @@ in Gruppen: **Overlay** (`virtualcam`, `besonders`, `bausteine`, `layout`), dazu
 ## Design Builder
 
 `builder.html` stellt Farben, Deckkraft, Ecken, Schriften und die Lage aller
-Bausteine über einer Vorschau in HUD-Pixeln zusammen. Exportiert wird genau das,
+Bausteine über einer Vorschau zusammen, die wie das Overlay rechnet. Exportiert wird genau das,
 was das Overlay liest:
 
 * `design.json` — wie `designs/kers/design.json` bzw. `designs/f1tv/design.json`
@@ -58,7 +58,10 @@ was das Overlay liest:
   `layouts.json`
 
 Die Lage rechnet wie `lx`/`ly` in `hud/qml/Overlay.qml`, der Tower skaliert wie
-`Tower.qml` (autoFit). Ändert sich im Overlay das Format von `design.json`, die
+`Tower.qml` (autoFit). Gezählt wird wie ab 0.3.5 in `hud/qml/Buehne.qml` in Einheiten
+einer Bühne von 1440 Höhe (die Breite folgt dem Seitenverhältnis der gewählten
+Auflösung); das Raster rastet wie *Layout bearbeiten* im Overlay ein (Versatz in
+20er-Schritten, Größe in 5-%-Schritten, Alt frei). Ändert sich im Overlay das Format von `design.json`, die
 Bausteinliste oder die Standard-Lage, müssen `KERS`, `F1TV`, `TEILE` und
 `STANDARD` oben in `assets/js/builder.js` nachgezogen werden. Der Builder lädt
 nichts hoch; gemerkt wird nur im `localStorage` (`kers-builder-v1`) und im

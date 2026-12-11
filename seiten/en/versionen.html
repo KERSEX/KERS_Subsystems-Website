@@ -1,5 +1,5 @@
 <!-- titel: Versions — KERS Subsystems -->
-<!-- beschreibung: What came with which version of KERS Subsystems: new control page and nameplate in 0.3.4, the VirtualCam in 0.3.3, monitor selection in 0.3.2, the F1 TV design and OBS control in 0.3.1, the switch to C++ in 0.3.0. -->
+<!-- beschreibung: What came with which version of KERS Subsystems: the same picture at every resolution and UDP forwarding in 0.3.5, new control page and nameplate in 0.3.4, the VirtualCam in 0.3.3, the switch to C++ in 0.3.0. -->
 
 <section class="seitenkopf">
   <div class="wrap">
@@ -16,8 +16,28 @@
 <section class="sec">
   <div class="wrap">
 
-    <article class="version <!-- VOR 0.3.5 -->aktuell<!-- ENDE -->" id="v034" data-nav="0.3.4 Control &amp; nameplate">
-      <div class="version-kopf"><b>0.3.4</b><span>December 2026</span><!-- VOR 0.3.5 --><span class="etikett">Current</span><!-- ENDE --></div>
+    <article class="version <!-- VOR 0.3.6 -->aktuell<!-- ENDE -->" id="v035" data-nav="0.3.5 Resolution &amp; UDP">
+      <div class="version-kopf"><b>0.3.5</b><span>December 2026</span><!-- VOR 0.3.6 --><span class="etikett">Current</span><!-- ENDE --></div>
+      <div>
+        <h2>The same picture at every resolution</h2>
+        <p class="sub">The HUD looks the same at 1080p, 1440p and 4K, <em>Edit layout</em> gets a grid,
+          Best Sectors becomes a module of its own, and KERS passes the game data on to other programs.</p>
+        <ul class="checks">
+          <li><b>One stage for every resolution:</b> the HUD works on a stage 1440 units tall and scales the whole thing to the window, with 1440p as the reference. Before, everything was a third larger at 1080p, and the battle boxes ran into the VirtualCam and the standings. At 1080p the modules are now a quarter smaller, and your own layouts shrink evenly with them. The broadcast picture in <code>/settings</code> uses the same measurements.</li>
+          <li><b>Edit layout:</b> every module shows content, even the ones that normally only appear on an event. With the grid on, offsets snap in steps of 20 and sizes in steps of 5%, and centred modules sit exactly in the middle; hold <kbd>Alt</kbd> to drag freely. Plus a <em>Race | Quali</em> switch, covered modules come to the front when you hover over them, and the bar with <em>Done</em> sits in the middle of the screen.</li>
+          <li><b>Best Sectors as a module of its own:</b> the best qualifying sectors with their drivers and the theoretical best lap, in every design, on the right halfway down by default. Switch it off under <em>Broadcast picture › Best Sectors</em>. Up to 0.3.4 they hung under the F1 TV tower.</li>
+          <li><b>UDP port and forwarding:</b> change the receive port in <code>/settings</code> under <em>UDP</em> or in the new <em>UDP receive</em> module on the control page, without a restart. With <em>+</em> the game data goes on to other programs such as NXT Client or SimHub, on this PC or across your home network.</li>
+          <li><b>Nameplate:</b> its switch on the control page is on after every launch, and in banner mode it comes in right at the start.</li>
+          <li><b>Control panel tidied up:</b> X, Y, width and height of the HUD window sit in one row. The <em>single-colour HUD window</em> switch is gone; the key colour applies to the OBS window.</li>
+          <li><b>League logos:</b> <code>GFL.png</code> and <code>WTV.png</code> are now the cropped ones. If you had one of the old <code>Cut</code> files in the tower, you get the new logo automatically.</li>
+          <li><b>Fix:</b> the start lights actually light up now. Until now the lamps stayed dark until “LIGHTS OUT”.</li>
+        </ul>
+        <div class="version-fuss"><a class="weiter" href="layout.html#layout">Edit layout</a><a class="weiter" href="bausteine.html#b-bestsectors">Best Sectors</a><a class="weiter" href="technik.html#udp">Forward UDP</a></div>
+      </div>
+    </article>
+
+    <article class="version" id="v034" data-nav="0.3.4 Control &amp; nameplate">
+      <div class="version-kopf"><b>0.3.4</b><span>December 2026</span></div>
       <div>
         <h2>New control page, nameplate and the race finish</h2>
         <p class="sub">The control page and the settings are rebuilt, a fifteenth module shows who is on

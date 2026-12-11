@@ -22,7 +22,8 @@
         <h3>Switch the window on</h3>
         <p>On the control panel under <em>OBS</em>, enable the <em>dedicated OBS window</em> and set
            the canvas size to whatever OBS is set to, usually 1920×1080.</p>
-        <p class="way-note">The desktop HUD may stay off. The OBS window runs independently.</p>
+        <p class="way-note">The desktop HUD may stay off. The OBS window runs independently and, since
+           0.3.5, shows the same picture as the HUD, whatever resolution the two run at.</p>
       </article>
       <article class="way">
         <span class="way-no">02</span>
@@ -33,7 +34,8 @@
       <article class="way">
         <span class="way-no">03</span>
         <h3>Colour key</h3>
-        <p>Put a <em>colour key</em> filter on the source, key colour <em>magenta</em>.</p>
+        <p>Put a <em>colour key</em> filter on the source, with the colour set on the control panel
+           (<em>key colour</em>): <em>magenta</em> by default.</p>
         <p class="way-note">Not a workaround but the plan: in the OBS window every panel is opaque so
            the key doesn't eat into it. Magenta because the colour appears nowhere in the overlay.
            Green clashes with sectors and DRS, blue with Alpine, Williams and RB.</p>
@@ -75,6 +77,9 @@
           Windows Graphics Capture, which feeds the OBS window capture, reads the DWM redirection
           surface instead, and that stops receiving new frames for such a window. One window can only
           do one: transparent for the desktop or opaque for the recording.</p>
+        <p>OBS can still find the HUD window (<em>make HUD window findable for OBS</em>, on by default).
+          In a window capture it tends to freeze on a still frame, though, which is why there is the
+          dedicated OBS window.</p>
       </div>
     </div>
   </div>

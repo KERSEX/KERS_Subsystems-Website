@@ -8,7 +8,7 @@
 
   <div class="wrap hero-in">
     <div class="hero-copy">
-      <!-- VOR 0.3.5 --><a class="bald" href="versionen.html#v034"><b>New</b>0.3.4: new control page, nameplate and the F1 TV race finish <i aria-hidden="true">→</i></a><!-- SONST --><a class="bald" href="versionen.html"><b>New</b>What came with version {{STAND}} <i aria-hidden="true">→</i></a><!-- ENDE -->
+      <!-- VOR 0.3.6 --><a class="bald" href="versionen.html#v035"><b>New</b>0.3.5: the same picture at any resolution, layout grid <i aria-hidden="true">→</i></a><!-- SONST --><a class="bald" href="versionen.html"><b>New</b>What came with version {{STAND}} <i aria-hidden="true">→</i></a><!-- ENDE -->
       <h1>Your race,<br><em id="wechsel" data-saetze="in numbers.|in real time.|at a glance.|from every angle.|instantly readable.">in numbers.</em></h1>
       <p class="lead">
         KERS Subsystems turns the telemetry from <strong>F1&nbsp;26</strong> into a live overlay:
@@ -27,7 +27,7 @@
         <li>Direct support from the developer via <a href="https://discord.gg/69PYNucFFX" target="_blank" rel="noopener">Discord</a></li>
       </ul>
       <ul class="hero-facts">
-        <li><strong><span data-gen="anzahl">15</span></strong><span>modules, each switchable</span></li>
+        <li><strong><span data-gen="anzahl">16</span></strong><span>modules, each switchable</span></li>
         <li><strong><span data-gen="groesse">56</span>&nbsp;MB</strong><span>one EXE, no installation</span></li>
         <li><strong>10–120&nbsp;Hz</strong><span>overlay render rate</span></li>
       </ul>
@@ -82,7 +82,7 @@
 <section class="sec" id="bausteine">
   <div class="wrap">
     <h2>The modules</h2>
-    <p class="sub"><span data-gen="anzahl-wort">Fifteen</span> parts, each one switched on and placed
+    <p class="sub"><span data-gen="anzahl-wort">Sixteen</span> parts, each one switched on and placed
       on its own. Whatever has nothing to show stays quiet.</p>
     <div class="uebersicht">
       <!-- UEBERSICHT:START -->
@@ -108,6 +108,7 @@
         <ul>
           <li><a href="bausteine.html#b-hotlaps">Hot lap boxes</a></li>
           <li><a href="bausteine.html#b-danger">Danger zone</a></li>
+          <li><a href="bausteine.html#b-bestsectors">Best Sectors</a></li>
         </ul>
       </div>
       <div class="ub-gruppe">
@@ -186,12 +187,16 @@
 <section class="sec" id="bilder">
   <div class="wrap">
     <h2>Screenshots</h2>
-    <p class="sub">Taken in the built-in demo race. The drivers and gaps are made up, the overlay is real.</p>
+    <p class="sub">The HUD shots come from the built-in demo race, the control page from a test race.
+      So the data is made up, the overlay is real. In the default layout a few things overlap, such as
+      the VirtualCam over the last tower row; every module can be moved, see
+      <a href="layout.html">Layout &amp; designs</a>.</p>
 
     <div class="galerie">
       <nav class="galerie-reiter" aria-label="Screenshots">
         <a href="#bild-rennen" aria-current="true">Race</a>
         <a href="#bild-quali">Qualifying</a>
+        <a href="#bild-f1tv">F1 TV</a>
         <a href="#bild-wm-stand">Standings</a>
         <a href="#bild-gap-verlauf">Gap chart</a>
         <a href="#bild-regie">Control page</a>
@@ -202,18 +207,27 @@
             <img src="../assets/img/bilder/rennen-800.webp"
                  srcset="../assets/img/bilder/rennen-800.webp 800w, ../assets/img/bilder/rennen-1600.webp 1600w"
                  sizes="(max-width: 1240px) 100vw, 1180px" width="1600" height="900"
-                 alt="The HUD in a race: timing tower on the left, track map top right, two battle boxes at the bottom" loading="lazy" decoding="async">
+                 alt="The HUD in a race under the virtual safety car: timing tower with weather forecast on the left, track map top right, VirtualCam bottom left, battle boxes in the middle, pit stop cards on the right" loading="lazy" decoding="async">
           </a>
-          <figcaption><b>In a race.</b> Timing tower with penalty pills, lapped cars and retirements, plus the track map and two battle boxes.</figcaption>
+          <figcaption><b>In a race,</b> here under the virtual safety car: timing tower with weather forecast, penalties and positions gained since the start, the track map, the VirtualCam bottom left, the battle boxes in the middle and the pit stop cards on the right.</figcaption>
         </figure>
         <figure class="galerie-bild" id="bild-quali">
           <a href="../assets/img/bilder/quali-1600.webp" data-lupe>
             <img src="../assets/img/bilder/quali-800.webp"
                  srcset="../assets/img/bilder/quali-800.webp 800w, ../assets/img/bilder/quali-1600.webp 1600w"
                  sizes="(max-width: 1240px) 100vw, 1180px" width="1600" height="900"
-                 alt="The HUD in qualifying with elimination zone, onboard, hot lap boxes and danger zone" loading="lazy" decoding="async">
+                 alt="The HUD in qualifying: tower with a red elimination zone, four hot lap cards at the bottom, the danger zone above them, Best Sectors on the right" loading="lazy" decoding="async">
           </a>
-          <figcaption><b>In qualifying.</b> Hot lap and in-lap status, the elimination zone, onboard and hot lap boxes. Red marks whoever would drop out right now.</figcaption>
+          <figcaption><b>In qualifying.</b> Hot lap cards, <a href="bausteine.html#b-bestsectors">Best Sectors</a>, the danger zone and the elimination zone in the tower. Red marks whoever would drop out right now.</figcaption>
+        </figure>
+        <figure class="galerie-bild" id="bild-f1tv">
+          <a href="../assets/img/bilder/f1tv-1600.webp" data-lupe>
+            <img src="../assets/img/bilder/f1tv-800.webp"
+                 srcset="../assets/img/bilder/f1tv-800.webp 800w, ../assets/img/bilder/f1tv-1600.webp 1600w"
+                 sizes="(max-width: 1240px) 100vw, 1180px" width="1600" height="900"
+                 alt="The HUD in the F1 TV design: tower with surnames and a red P1, track map, VirtualCam and a battle box" loading="lazy" decoding="async">
+          </a>
+          <figcaption><b>F1 TV design.</b> The recreation of the F1 TV graphics, switchable in <code>/settings</code> under <em>Look</em>. <a href="layout.html#designs">More on the designs</a></figcaption>
         </figure>
         <figure class="galerie-bild" id="bild-wm-stand">
           <a href="../assets/img/bilder/wm-stand-1600.webp" data-lupe>
@@ -233,14 +247,14 @@
           </a>
           <figcaption><b>Gap chart.</b> Every driver's gap to the leader over the whole race, cut in from the control page.</figcaption>
         </figure>
-        <figure class="galerie-bild oben" id="bild-regie">
+        <figure class="galerie-bild" id="bild-regie">
           <a href="../assets/img/bilder/regie-1600.webp" data-lupe>
             <img src="../assets/img/bilder/regie-800.webp"
                  srcset="../assets/img/bilder/regie-800.webp 800w, ../assets/img/bilder/regie-1600.webp 1600w"
-                 sizes="(max-width: 1240px) 100vw, 1180px" width="1600" height="1000"
-                 alt="The new control page in the browser: leaderboard, weather, cut-ins, VirtualCam, camera hint, battles and standings as modules on a grid, the chat bar on the right" loading="lazy" decoding="async">
+                 sizes="(max-width: 1240px) 100vw, 1180px" width="1600" height="900"
+                 alt="The control page in the browser: leaderboard, weather, camera hint, cut-ins, VirtualCam, battles, standings and track as modules on a grid" loading="lazy" decoding="async">
           </a>
-          <figcaption><b>The control page (0.3.4).</b> Modules on a grid: leaderboard with tyres, gaps and damage, weather, cut-ins, VirtualCam, camera hint, battles and standings, the chat bar on the right. With data from the demo race.</figcaption>
+          <figcaption><b>The control page.</b> Modules freely on a grid, here the leaderboard with tyres, gaps and damage, weather, camera hint, cut-ins, VirtualCam, battles, standings and track. <a href="regie.html">More on the control page</a></figcaption>
         </figure>
       </div>
     </div>
@@ -253,14 +267,14 @@
     <p class="sub">The program checks for updates on start and updates itself. A lot of this started as
       a request on Discord.</p>
     <ol class="verlauf">
+      <li><a href="versionen.html#v035"><span class="v">0.3.5</span><time datetime="2026-12">Dec 2026</time>
+        <span><b>The same picture at every resolution.</b> Edit layout with a grid, Best Sectors as a module of its own, a settable UDP port and forwarding to other programs.</span></a></li>
       <li><a href="versionen.html#v034"><span class="v">0.3.4</span><time datetime="2026-12">Dec 2026</time>
         <span><b>New control page and nameplate.</b> Control page with modules on a grid and a chat bar, new settings, the nameplate, the race finish in the F1 TV look.</span></a></li>
       <li><a href="versionen.html#v033"><span class="v">0.3.3</span><time datetime="2026-11">Nov 2026</time>
         <span><b>VirtualCam.</b> Picture-in-picture with its own 3D camera, auto director and replays. Your own logos from <code>data\logos</code>.</span></a></li>
       <li><a href="versionen.html#v032"><span class="v">0.3.2</span><time datetime="2026-11">Nov 2026</time>
         <span><b>Pick a monitor.</b> With several screens, the control panel puts the HUD straight onto the one you want.</span></a></li>
-      <li><a href="versionen.html#v031"><span class="v">0.3.1</span><time datetime="2026-10">Oct 2026</time>
-        <span><b>F1 TV design and OBS.</b> A second design, OBS control on the control page, team championship with your own points, access by code.</span></a></li>
     </ol>
     <p class="verlauf-mehr"><a class="weiter" href="versionen.html">All versions</a></p>
   </div>
@@ -270,7 +284,7 @@
   <div class="wrap dl-in">
     <div>
       <h2>Download</h2>
-      <p class="dl-text"><code>KERS_Subsystems.exe</code> for Windows, version <span data-gen="version">0.3.4</span>,
+      <p class="dl-text"><code>KERS_Subsystems.exe</code> for Windows, version <span data-gen="version">0.3.5</span>,
         about <span data-gen="groesse">56</span>&nbsp;MB. There is no installer: put the file wherever you
         like and run it. It fetches new versions by itself.</p>
       <div class="cta">

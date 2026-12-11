@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Versionen — KERS Subsystems</title>
-<meta name="description" content="Was in welcher Version von KERS Subsystems dazugekommen ist: neue Regie und Nameplate in 0.3.4, VirtualCam in 0.3.3, Monitor-Auswahl in 0.3.2, F1-TV-Design und OBS-Steuerung in 0.3.1, die Umstellung auf C++ in 0.3.0.">
+<meta name="description" content="Was in welcher Version von KERS Subsystems dazugekommen ist: gleiches Bild auf jeder Auflösung und UDP-Weiterleitung in 0.3.5, neue Regie und Nameplate in 0.3.4, VirtualCam in 0.3.3, die Umstellung auf C++ in 0.3.0.">
 <meta name="theme-color" content="#0e0e13">
 <link rel="icon" href="assets/img/favicon.ico" sizes="any">
 <link rel="icon" href="assets/img/icon.png" type="image/png">
@@ -19,7 +19,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="KERS Subsystems">
 <meta property="og:title" content="Versionen — KERS Subsystems">
-<meta property="og:description" content="Was in welcher Version von KERS Subsystems dazugekommen ist: neue Regie und Nameplate in 0.3.4, VirtualCam in 0.3.3, Monitor-Auswahl in 0.3.2, F1-TV-Design und OBS-Steuerung in 0.3.1, die Umstellung auf C++ in 0.3.0.">
+<meta property="og:description" content="Was in welcher Version von KERS Subsystems dazugekommen ist: gleiches Bild auf jeder Auflösung und UDP-Weiterleitung in 0.3.5, neue Regie und Nameplate in 0.3.4, VirtualCam in 0.3.3, die Umstellung auf C++ in 0.3.0.">
 <meta property="og:url" content="https://kersex.github.io/KERS_Subsystems-Website/versionen.html">
 <meta property="og:locale" content="de_DE">
 <meta property="og:image" content="https://kersex.github.io/KERS_Subsystems-Website/assets/img/vorschau-de.jpg">
@@ -29,7 +29,7 @@
 <meta name="twitter:card" content="summary_large_image">
 
 <link rel="preload" href="assets/fonts/Teko.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/site.css?v=32">
+<link rel="stylesheet" href="assets/css/site.css?v=33">
 <script>
 // Vor dem ersten Anstrich: .js schaltet die Einblend-Animationen frei, und wer
 // die Seite in der falschen Sprache aufruft, wird gleich hier umgeleitet - so
@@ -82,7 +82,7 @@ document.documentElement.className += " js";
         <button class="gruppe-knopf" type="button" aria-expanded="false" aria-controls="g-werkzeuge">Werkzeuge
           <svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
         <div class="gruppe-panel" id="g-werkzeuge">
-          <a href="regie.html"><b>Regie <span class="etikett">Neu</span></b><small>Einblendungen, Kamera und OBS steuern, auch vom Handy</small></a>
+          <a href="regie.html"><b>Regie</b><small>Einblendungen, Kamera und OBS steuern, auch vom Handy</small></a>
           <a href="obs.html"><b>Aufnahme & Stream</b><small>Eigenes Fenster, Fensteraufnahme, Farbschlüssel</small></a>
           <a href="builder.html"><b>Design Builder</b><small>Farben, Schriften und Lage im Browser zusammenstellen</small></a>
           <a href="leaks.html"><b>Leaks</b><small>Was gerade entsteht</small></a>
@@ -98,7 +98,7 @@ document.documentElement.className += " js";
         </div>
       </div>
       <span class="menu-rechts">
-        <a class="stand" href="versionen.html" title="Aktuelle Version: was neu ist" aria-current="page">v0.3.4</a>
+        <a class="stand" href="versionen.html" title="Aktuelle Version: was neu ist" aria-current="page">v0.3.5</a>
         <a class="sprachwahl" href="en/versionen.html" id="sprachwahl"
            title="Switch to English" lang="en">EN</a>
         <a class="btn btn-sm" href="https://github.com/KERSEX/KERS_Overlay/releases/latest/download/KERS_Subsystems.exe">Download</a>
@@ -122,6 +122,7 @@ document.documentElement.className += " js";
 <nav class="seitennav" aria-label="Auf dieser Seite">
   <div class="wrap seitennav-in">
     <span class="seitennav-titel">Auf dieser Seite</span>
+    <a href="#v035">0.3.5 Auflösung &amp; UDP</a>
     <a href="#v034">0.3.4 Regie &amp; Nameplate</a>
     <a href="#v033">0.3.3 VirtualCam</a>
     <a href="#v032">0.3.2 Monitor</a>
@@ -134,8 +135,28 @@ document.documentElement.className += " js";
 <section class="sec">
   <div class="wrap">
 
-    <article class="version aktuell" id="v034" data-nav="0.3.4 Regie &amp; Nameplate">
-      <div class="version-kopf"><b>0.3.4</b><span>Dezember 2026</span><span class="etikett">Aktuell</span></div>
+    <article class="version aktuell" id="v035" data-nav="0.3.5 Auflösung &amp; UDP">
+      <div class="version-kopf"><b>0.3.5</b><span>Dezember 2026</span><span class="etikett">Aktuell</span></div>
+      <div>
+        <h2>Gleiches Bild auf jeder Auflösung</h2>
+        <p class="sub">Das HUD sieht auf 1080p, 1440p und 4K gleich aus, <em>Layout bearbeiten</em> hat ein
+          Raster, Best Sectors ist ein eigener Baustein, und KERS gibt die Spieldaten an andere Programme weiter.</p>
+        <ul class="checks">
+          <li><b>Eine Bühne für jede Auflösung:</b> Das HUD rechnet auf 1440 Einheiten Höhe und skaliert das Ganze aufs Fenster, Maßstab ist 1440p. Vorher war auf 1080p alles ein Drittel größer, und die Battle-Boxen liefen bis in VirtualCam und WM-Stand. Auf 1080p sind die Bausteine jetzt ein Viertel kleiner, eigene Layouts schrumpfen gleichmäßig mit. Das Sendebild in <code>/settings</code> rechnet in denselben Maßen.</li>
+          <li><b>Layout bearbeiten:</b> Jeder Baustein steht mit Inhalt im Bild, auch was sonst nur bei einem Ereignis kommt. Mit Raster rasten Abstände in 20er-Schritten und Größen in 5-%-Schritten ein, mittige Bausteine sitzen genau in der Mitte; mit <kbd>Alt</kbd> ziehst du frei. Dazu der Umschalter <em>Rennen | Quali</em>, verdeckte Bausteine kommen beim Drüberfahren nach vorn, und die Leiste mit <em>Fertig</em> sitzt in der Bildmitte.</li>
+          <li><b>Best Sectors als eigener Baustein:</b> die besten Sektoren der Quali mit Fahrer und die theoretische Bestzeit, in jedem Design, ab Werk rechts in der Mitte. Abschaltbar unter <em>Sendebild › Best Sectors</em>. Bis 0.3.4 hingen sie unten am F1-TV-Tower.</li>
+          <li><b>UDP einstellbar und weiterleiten:</b> Den Empfangs-Port stellst du in <code>/settings</code> unter <em>UDP</em> oder im neuen Regie-Modul <em>UDP-Empfang</em> um, ohne Neustart. Mit <em>+</em> gehen die Spieldaten an weitere Programme wie NXT Client oder SimHub, auf diesem PC oder im Heimnetz.</li>
+          <li><b>Nameplate:</b> Der Schalter in der Regie steht nach jedem Start auf an, im Banner-Modus kommt sie gleich beim Start.</li>
+          <li><b>Schaltbrett aufgeräumt:</b> X, Y, Breite und Höhe des HUD-Fensters stehen in einer Zeile. Der Schalter <em>HUD-Fenster einfarbig</em> ist weg, die Schlüsselfarbe gilt fürs OBS-Fenster.</li>
+          <li><b>Liga-Logos:</b> <code>GFL.png</code> und <code>WTV.png</code> sind jetzt die zugeschnittenen. Wer eine der alten <code>Cut</code>-Dateien im Tower hatte, bekommt das neue Logo von selbst.</li>
+          <li><b>Korrektur:</b> Die Startampel leuchtet jetzt wirklich. Bisher blieben die Lampen dunkel bis „LIGHTS OUT“.</li>
+        </ul>
+        <div class="version-fuss"><a class="weiter" href="layout.html#layout">Layout bearbeiten</a><a class="weiter" href="bausteine.html#b-bestsectors">Best Sectors</a><a class="weiter" href="technik.html#udp">UDP weiterleiten</a></div>
+      </div>
+    </article>
+
+    <article class="version" id="v034" data-nav="0.3.4 Regie &amp; Nameplate">
+      <div class="version-kopf"><b>0.3.4</b><span>Dezember 2026</span></div>
       <div>
         <h2>Neue Regie, Nameplate und das Rennende</h2>
         <p class="sub">Regie und Einstellungen sind neu gebaut, ein fünfzehnter Baustein zeigt, wer im
@@ -241,7 +262,7 @@ document.documentElement.className += " js";
       <div>
         <a class="foot-brand" href="index.html"><img src="assets/img/logo.png" alt="" width="24" height="24"> KERS Subsystems</a>
         <p class="foot-text">Telemetrie-Overlay für F1 26. Kostenlos, quelloffen, entwickelt zusammen mit der Community im Discord.</p>
-        <a class="stand foot-stand" href="versionen.html">Version v0.3.4</a>
+        <a class="stand foot-stand" href="versionen.html">Version v0.3.5</a>
       </div>
       <div>
         <h4>Overlay</h4>
@@ -282,6 +303,6 @@ document.documentElement.className += " js";
   </div>
 </footer>
 
-<script src="assets/js/site.js?v=32"></script>
+<script src="assets/js/site.js?v=33"></script>
 </body>
 </html>

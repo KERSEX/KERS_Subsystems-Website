@@ -75,13 +75,20 @@
   opacity:.95}
 .bb-hg.hg-bild{background-color:#000}
 
-/* Raster und Hilfslinien liegen ueber allem, fangen aber keine Klicks */
-.bb-raster{position:absolute;inset:0;pointer-events:none;z-index:300;display:none;
-  background-image:linear-gradient(rgba(255,255,255,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.08) 1px,transparent 1px);
-  background-size:40px 40px}
-.bb-raster::before,.bb-raster::after{content:"";position:absolute;background:rgba(255,255,255,.22)}
-.bb-raster::before{left:50%;top:0;bottom:0;width:2px;margin-left:-1px}
-.bb-raster::after{top:50%;left:0;right:0;height:2px;margin-top:-1px}
+/* Raster wie im Overlay (ab 0.3.5): Linien alle 20 Einheiten von der Bildmitte aus, jede
+   vierte kraeftiger, die Mittellinien in der Akzentfarbe. Es liegt UNTER den Bausteinen und
+   bleibt trotz Verkleinerung mindestens 1 px dick (--bb-gegen = 1 / Massstab). */
+.bb-raster{position:absolute;inset:0;pointer-events:none;z-index:1;display:none;--d:calc(var(--bb-gegen,1) * 1px);
+  --l1:rgba(255,255,255,.16);--l2:rgba(255,255,255,.06);
+  background-image:
+    linear-gradient(90deg,transparent calc(50% - var(--d) / 2),var(--l1) calc(50% - var(--d) / 2),var(--l1) calc(50% + var(--d) / 2),transparent calc(50% + var(--d) / 2)),
+    linear-gradient(180deg,transparent calc(50% - var(--d) / 2),var(--l1) calc(50% - var(--d) / 2),var(--l1) calc(50% + var(--d) / 2),transparent calc(50% + var(--d) / 2)),
+    linear-gradient(90deg,transparent calc(50% - var(--d) / 2),var(--l2) calc(50% - var(--d) / 2),var(--l2) calc(50% + var(--d) / 2),transparent calc(50% + var(--d) / 2)),
+    linear-gradient(180deg,transparent calc(50% - var(--d) / 2),var(--l2) calc(50% - var(--d) / 2),var(--l2) calc(50% + var(--d) / 2),transparent calc(50% + var(--d) / 2));
+  background-size:80px 100%,100% 80px,20px 100%,100% 20px;background-position:center}
+.bb-raster::before,.bb-raster::after{content:"";position:absolute;background:var(--b-accent);opacity:.7}
+.bb-raster::before{left:50%;top:0;bottom:0;width:var(--d);transform:translateX(-50%)}
+.bb-raster::after{top:50%;left:0;right:0;height:var(--d);transform:translateY(-50%)}
 .bb-buehne.mit-raster .bb-raster{display:block}
 .bb-linie{position:absolute;z-index:301;pointer-events:none;background:#ff2bd6;display:none;box-shadow:0 0 8px rgba(255,43,214,.8)}
 .bb-linie.v{top:0;bottom:0;width:2px}
@@ -271,7 +278,8 @@ input[type=range]:focus-visible{outline:2px solid var(--accent);outline-offset:2
 .bb-buehne{--b-accent:#e10600;--b-text:#fff;--b-muted:#a6a6b4;--b-panel:rgba(14,14,19,.94);--b-row:#181821;--b-rowalt:#101017;
   --b-header:#0a0a0f;--b-th1:#16161e;--b-th2:#282832;--b-hb1:#1b1b22;--b-hb2:#111116;--b-border:rgba(255,255,255,.09);
   --b-radius:10px;--b-aw:3px;--b-rowh:62px;--b-sans:'Inter',sans-serif;--b-display:'Teko',sans-serif;
-  --b-purple:#8f2ad8;--b-p1:#e10600;--b-pos:#14151a;--b-lapbar:#2a2b33;--b-sc:#ffd200;--b-focus:#fff;--b-gain:#2ad04b;--b-loss:#e10600}
+  --b-purple:#8f2ad8;--b-p1:#e10600;--b-pos:#14151a;--b-lapbar:#2a2b33;--b-sc:#ffd200;--b-focus:#fff;--b-gain:#2ad04b;--b-loss:#e10600;
+  --b-bslila:#c44dff}
 .m-karte{background:var(--b-panel);border:1px solid var(--b-border);border-radius:var(--b-radius);overflow:hidden;
   box-shadow:0 12px 30px rgba(0,0,0,.45)}
 .m-kopf{position:relative;height:36px;display:flex;align-items:center;justify-content:center;gap:10px;
@@ -406,6 +414,21 @@ input[type=range]:focus-visible{outline:2px solid var(--accent);outline-offset:2
 
 /* Lower-Third */
 /* Nameplate (ab 0.3.4), Stil "Balken": 48 px je Zeile, rund 14 Grad schraeg */
+/* Best Sectors (ab 0.3.5) wie BestSectors.qml: 300 breit, mit 1,25 gezeichnet = 375 x 175 */
+.m-bs{width:375px;height:175px;box-sizing:border-box;display:grid;grid-template-rows:32.5px repeat(3,35px) 1fr;
+  background:var(--b-panel);border:1px solid var(--b-border);border-radius:var(--b-radius);overflow:hidden;
+  box-shadow:0 12px 30px rgba(0,0,0,.45);font-family:var(--b-display);font-weight:700;color:var(--b-text)}
+.m-bs-kopf{display:grid;place-items:center;background:var(--b-header);font-size:16.25px;letter-spacing:1.25px;padding-top:2px}
+.stil-f1tv .m-bs-kopf{background:var(--b-lapbar);padding-top:0}
+.m-bs-zeile{display:flex;align-items:center;gap:14px;padding:0 12.5px;text-transform:uppercase}
+.m-bs-s{width:30px;font-size:16.25px;color:var(--b-muted)}
+.m-bs-zeile .m-farbe{height:20px}
+.m-bs-zeile b{flex:1;min-width:0;font-size:17.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.m-bs-zeit{font-size:18.75px;color:var(--b-bslila);font-variant-numeric:tabular-nums}
+.m-bs-fuss{display:flex;align-items:center;justify-content:space-between;padding:0 12.5px}
+.m-bs-fuss span{font-size:16.25px;letter-spacing:.6px;color:var(--b-muted)}
+.m-bs-fuss b{font-size:20px;font-weight:900;font-variant-numeric:tabular-nums}
+
 .m-np{display:grid;gap:9px;padding-left:12px;filter:drop-shadow(0 12px 22px rgba(0,0,0,.5))}
 .m-np-zeile{display:flex;height:48px;transform:skewX(-14deg)}
 .m-np-zeile i{display:block;font-style:normal;transform:skewX(14deg);white-space:nowrap}

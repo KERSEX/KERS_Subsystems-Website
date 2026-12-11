@@ -8,9 +8,11 @@
      Layout        {baustein: {ecke, dx, dy, z, groesse}} - derselbe Block wie
                    "layout" in overlay_settings.json und je Eintrag in layouts.json
 
-   Die Lage rechnet wie Overlay.qml (lx/ly): Ankerpunkt plus Versatz in Pixeln
-   des HUD-Fensters. Kein Framework, keine externen Quellen; nichts verlaesst
-   den Browser - gemerkt wird nur lokal (localStorage) und im Teilen-Link.
+   Die Lage rechnet wie Overlay.qml (lx/ly): Ankerpunkt plus Versatz, gezaehlt in
+   Einheiten der Buehne. Die ist seit 0.3.5 immer 1440 hoch und wird aufs Fenster
+   skaliert (Buehne.qml) - auf 1080p ist also alles 0,75-mal so gross wie auf 1440p.
+   Kein Framework, keine externen Quellen; nichts verlaesst den Browser - gemerkt
+   wird nur lokal (localStorage) und im Teilen-Link.
    ═══════════════════════════════════════════════════════════════════════════ */
 (function () {
   "use strict";
@@ -69,6 +71,8 @@
     { key: "hotlaps", name: "Hotlap-Boxen", szene: ["quali"] },
     { key: "lowerthird", name: "Lower-Third", sicht: "lowerthird", szene: ["rennen", "quali"] },
     { key: "danger", name: "Gefahrenzone", sicht: "danger", szene: ["quali"] },
+    // Best Sectors (ab 0.3.5): eigener Baustein, vorher der Fuss des F1-TV-Towers
+    { key: "bestsectors", name: "Best Sectors", sicht: "bestsectors", szene: ["quali"] },
     // Onboard und VirtualCam teilen sich im Overlay die Ecke unten links (layoutStandard) -
     // in der Vorschau zeigt deshalb das Rennen die VirtualCam, die Quali das Onboard.
     { key: "onboard", name: "Onboard", sicht: "onboard", szene: ["quali"] },
@@ -145,7 +149,8 @@
     tower: e("tl", 48, 10, 30), trackmap: e("tr", 12, 12, 42), racemsg: e("tc", 0, 22, 46), flbanner: e("tc", 0, 84, 47),
     lights: e("tc", 0, 170, 80), battles: e("bc", 0, 28, 40), hotlaps: e("bc", 0, 28, 40), lowerthird: e("bc", 0, 380, 41),
     danger: e("bc", 0, 230, 46), onboard: e("bl", 24, 28, 44), pitproj: e("bl", 24, 296, 44), pitcards: e("br", 24, 28, 45),
-    champ: e("br", 24, 40, 45), virtualcam: e("bl", 24, 28, 44), nameplate: e("tr", 12, 430, 46)
+    champ: e("br", 24, 40, 45), virtualcam: e("bl", 24, 28, 44), nameplate: e("tr", 12, 430, 46),
+    bestsectors: e("rc", 12, 0, 46)
   };
   const LAYOUT_VORLAGEN = [
     { id: "standard", name: t("Standard", "Default"), L: STANDARD },
@@ -153,17 +158,20 @@
       tower: e("tl", 24, 10, 30, 0.85), trackmap: e("tr", 12, 12, 42, 0.75), racemsg: e("tc", 0, 16, 46, 0.9), flbanner: e("tc", 0, 70, 47, 0.9),
       lights: e("tc", 0, 150, 80, 0.85), battles: e("bc", 0, 20, 40, 0.85), hotlaps: e("bc", 0, 20, 40, 0.85), lowerthird: e("bc", 0, 300, 41, 0.9),
       danger: e("bc", 0, 190, 46, 0.85), onboard: e("bl", 16, 20, 44, 0.85), pitproj: e("bl", 16, 248, 44, 0.85), pitcards: e("br", 16, 20, 45, 0.85),
-      champ: e("br", 16, 24, 45, 0.85), virtualcam: e("bl", 16, 20, 44, 0.85), nameplate: e("tr", 12, 330, 46, 0.85) } },
+      champ: e("br", 16, 24, 45, 0.85), virtualcam: e("bl", 16, 20, 44, 0.85), nameplate: e("tr", 12, 330, 46, 0.85),
+      bestsectors: e("rc", 12, 0, 46, 0.85) } },
     { id: "gespiegelt", name: t("Gespiegelt", "Mirrored"), L: {
       tower: e("tr", 24, 10, 30), trackmap: e("tl", 12, 12, 42), racemsg: e("tc", 0, 22, 46), flbanner: e("tc", 0, 84, 47),
       lights: e("tc", 0, 170, 80), battles: e("bc", 0, 28, 40), hotlaps: e("bc", 0, 28, 40), lowerthird: e("bc", 0, 380, 41),
       danger: e("bc", 0, 230, 46), onboard: e("br", 24, 28, 44), pitproj: e("br", 24, 296, 44), pitcards: e("bl", 24, 28, 45),
-      champ: e("bl", 24, 40, 45), virtualcam: e("br", 24, 28, 44), nameplate: e("tl", 12, 430, 46) } },
+      champ: e("bl", 24, 40, 45), virtualcam: e("br", 24, 28, 44), nameplate: e("tl", 12, 430, 46),
+      bestsectors: e("lc", 12, 0, 46) } },
     { id: "stream", name: t("Stream mit Facecam", "Stream with facecam"), L: {
       tower: e("tl", 24, 10, 30, 0.9), trackmap: e("tr", 12, 12, 42, 0.8), racemsg: e("tc", 0, 22, 46), flbanner: e("tc", 0, 84, 47),
       lights: e("tc", 0, 170, 80), battles: e("bc", -150, 28, 40, 0.9), hotlaps: e("bc", -150, 28, 40, 0.9), lowerthird: e("bc", -150, 340, 41),
       danger: e("bc", -150, 220, 46), onboard: e("rc", 24, 40, 44, 0.9), pitproj: e("rc", 24, -170, 44, 0.9), pitcards: e("tr", 24, 360, 45, 0.9),
-      champ: e("rc", 270, 40, 45, 0.85), virtualcam: e("rc", 24, 40, 44, 0.9), nameplate: e("tr", 24, 600, 46, 0.9) } }
+      champ: e("rc", 270, 40, 45, 0.85), virtualcam: e("rc", 24, 40, 44, 0.9), nameplate: e("tr", 24, 600, 46, 0.9),
+      bestsectors: e("tr", 24, 360, 46, 0.9) } }
   ];
 
   /* ── Schriften ─────────────────────────────────────────────────────────── */
@@ -318,6 +326,14 @@
         + auto(a, 212, 156, -32) + auto(b, 176, 186, -36) + "</svg>"
         + schild(a, 5, 44, 47) + schild(b, 6, 37, 60) + "</div></div>";
     },
+    bestsectors() {
+      // Wie BestSectors.qml: Kopfband, je Sektor Fahrer und Zeit in Lila, darunter die
+      // theoretische Bestzeit. Masse schon mit dem Massstab 1,25 gerechnet (375 x 175).
+      const zeile = (s, f, zeit) => '<div class="m-bs-zeile"><span class="m-bs-s">S' + s + '</span><i class="m-farbe" style="--tc:' + farbe(f)
+        + '"></i><b>' + f[1] + '</b><span class="m-bs-zeit">' + zeit + "</span></div>";
+      return '<div class="m-bs"><div class="m-bs-kopf">BEST SECTORS</div>' + zeile(1, FELD[16], "28.816") + zeile(2, FELD[13], "30.258")
+        + zeile(3, FELD[0], "30.489") + '<div class="m-bs-fuss"><span>THEORETICAL BEST</span><b>1:29.476</b></div></div>';
+    },
     nameplate() {
       // Stil "Balken" wie Nameplate.qml: schraeg, Rolle auf heller Flaeche, Name gross, helle Kappe
       const zeile = (rolle, name) => '<div class="m-np-zeile"><span class="m-np-rolle"><i>' + rolle + '</i></span><span class="m-np-name"><i>'
@@ -467,8 +483,8 @@
     + '      <select class="bb-sel" data-ansicht="hg" aria-label="' + t("Hintergrund", "Background") + '">'
     + HG.map((h) => '<option value="' + h[0] + '">' + h[1] + "</option>").join("") + "</select>"
     + '      <input type="file" accept="image/*" hidden data-datei="bild">'
-    + '      <button type="button" class="bb-k" data-schalter="raster" title="' + t("Raster und Mittellinien", "Grid and centre lines") + '">' + t("Raster", "Grid") + "</button>"
-    + '      <button type="button" class="bb-k" data-schalter="einrasten" title="' + t("An Rändern und Mitte einrasten (Alt hält es auf)", "Snap to edges and centre (hold Alt to skip)") + '">' + t("Einrasten", "Snap") + "</button>"
+    + '      <button type="button" class="bb-k" data-schalter="raster" title="' + t("Raster wie im Overlay: Abstände in 20er-Schritten, Größen in 5-%-Schritten (Alt zieht frei)", "Grid as in the overlay: offsets in steps of 20, sizes in steps of 5% (Alt drags freely)") + '">' + t("Raster", "Grid") + "</button>"
+    + '      <button type="button" class="bb-k" data-schalter="einrasten" title="' + t("Ohne Raster an Rändern und Mitte einrasten (Alt hält es auf)", "Without the grid, snap to edges and centre (hold Alt to skip)") + '">' + t("Einrasten", "Snap") + "</button>"
     + '      <span class="bb-sp"></span>'
     + '      <button type="button" class="bb-k ico" data-tu="zurueck" title="' + t("Rückgängig (Strg+Z)", "Undo (Ctrl+Z)") + '" aria-label="' + t("Rückgängig", "Undo") + '">↶</button>'
     + '      <button type="button" class="bb-k ico" data-tu="vor" title="' + t("Wiederholen (Strg+Y)", "Redo (Ctrl+Y)") + '" aria-label="' + t("Wiederholen", "Redo") + '">↷</button>'
@@ -477,8 +493,8 @@
     + '    <div class="bb-rahmen" id="bbRahmen"><div class="bb-buehne" id="bbBuehne"><div class="bb-hg"></div>'
     + '      <div class="bb-raster"></div><i class="bb-linie v"></i><i class="bb-linie h"></i></div></div>'
     + '    <div class="bb-status"><span id="bbInfo"></span><span class="bb-tipp">'
-    + t("Ziehen verschiebt · Ecke unten rechts ändert die Größe · Pfeiltasten 1 px, mit Umschalt 10 px",
-        "Drag to move · bottom-right corner resizes · arrow keys 1 px, with Shift 10 px") + "</span></div>"
+    + t("Ziehen verschiebt · Ecke unten rechts ändert die Größe · Pfeiltasten 1 Einheit, mit Umschalt 10",
+        "Drag to move · bottom-right corner resizes · arrow keys 1 unit, with Shift 10") + "</span></div>"
     + "  </div>"
     + '  <aside class="bb-panel" aria-label="' + t("Einstellungen", "Settings") + '">'
     + '    <div class="bb-tabs" role="tablist">'
@@ -585,6 +601,7 @@
     setz("--b-sans", schriftStapel(d.fonts.sans, ["Inter", "system-ui", "sans-serif"]));
     setz("--b-display", schriftStapel(d.fonts.display, d.basis === "f1tv" ? ["Titillium Web", "Inter", "sans-serif"] : ["Teko", "Inter", "sans-serif"]));
     setz("--b-purple", hexOk(x.purple) || "#8f2ad8");
+    setz("--b-bslila", hexOk(x.purple) || "#c44dff");   // BestSectors.qml: ex.purple || "#c44dff"
     setz("--b-p1", hexOk(x.p1Bg) || c.accent);
     setz("--b-pos", hexOk(x.posBg) || "#14151a");
     setz("--b-lapbar", hexOk(x.lapBar) || "#2a2b33");
@@ -599,9 +616,13 @@
 
   /* ── Lage: wie lx/ly in Overlay.qml ────────────────────────────────────── */
   function aufl() { const p = V.aufl.split("x"); return { W: +p[0] || 1920, H: +p[1] || 1080 }; }
+  // Die Buehne wie Buehne.qml (ab 0.3.5): immer 1440 Einheiten hoch, die Breite folgt dem
+  // Seitenverhaeltnis des Fensters - auf 21:9 wird sie breiter, nicht alles kleiner.
+  const BUEHNE_H = 1440;
+  function buehneMass() { const A = aufl(); return { W: Math.round(BUEHNE_H * A.W / A.H), H: BUEHNE_H }; }
   function eigenSkala(key, h0) {
     if (key !== "tower") return 1;
-    const H = aufl().H, verfuegbar = (H - 40) * 0.8;
+    const H = BUEHNE_H, verfuegbar = (H - 40) * 0.8;
     if (S.design.basis === "f1tv") return Math.min(1.6, verfuegbar / (h0 + 2));   // + Platz fuers SC-Band
     return 1.12 * Math.min(1, verfuegbar / (h0 * 1.12));                           // Tower.qml: towerBase 1.12
   }
@@ -618,12 +639,12 @@
   function dxAus(ecke, x, w, W) {
     if (ecke === "tl" || ecke === "lc" || ecke === "bl") return Math.round(x);
     if (ecke === "tr" || ecke === "rc" || ecke === "br") return Math.round(W - w - x);
-    return Math.round(x - (W - w) / 2);
+    return Math.round(x - Math.round((W - w) / 2));   // wie dxAus in Overlay.qml
   }
   function dyAus(ecke, y, h, H) {
     if (ecke === "tl" || ecke === "tc" || ecke === "tr") return Math.round(y);
     if (ecke === "bl" || ecke === "bc" || ecke === "br") return Math.round(H - h - y);
-    return Math.round(y - (H - h) / 2);
+    return Math.round(y - Math.round((H - h) / 2));   // wie dyAus in Overlay.qml
   }
   function eckeNah(x, y, w, h, W, H) {
     const cx = x + w / 2, cy = y + h / 2;
@@ -635,7 +656,7 @@
     return V.szene === "alles" || TEIL[key].szene.indexOf(V.szene) >= 0;
   }
   function lageEins(key) {
-    const te = TE[key], L = S.layout[key], A = aufl();
+    const te = TE[key], L = S.layout[key], A = buehneMass();
     const w0 = te.inhalt.offsetWidth, h0 = te.inhalt.offsetHeight;
     te.s = eigenSkala(key, h0) * L.groesse;
     te.w = w0 * te.s;
@@ -656,7 +677,7 @@
 
   let skala = 1;
   function buehneEinpassen() {
-    const A = aufl();
+    const A = buehneMass();
     buehne.style.width = A.W + "px";
     buehne.style.height = A.H + "px";
     rahmen.style.aspectRatio = A.W + " / " + A.H;
@@ -692,27 +713,28 @@
   }
   function zeigeInfo() {
     if (!gewaehlt) {
-      const A = aufl();
-      info.innerHTML = t("HUD", "HUD") + " <b>" + A.W + " × " + A.H + "</b> · " + t("Baustein anklicken, um ihn zu bearbeiten", "Click a module to edit it");
+      const A = aufl(), B = buehneMass();
+      info.innerHTML = "HUD <b>" + A.W + " × " + A.H + "</b> · " + t("Bühne", "Stage") + " " + B.W + " × " + B.H + " · "
+        + t("Baustein anklicken, um ihn zu bearbeiten", "Click a module to edit it");
       return;
     }
     const L = S.layout[gewaehlt], te = TE[gewaehlt];
     info.innerHTML = "<b>" + esc(TEIL[gewaehlt].name) + "</b> · " + ECKE_NAME[L.ecke] + " · dx <code>" + L.dx + "</code> dy <code>" + L.dy + "</code> · "
       + t("Größe", "Size") + " <code>" + L.groesse.toFixed(2) + "</code> · " + t("Ebene", "Layer") + " <code>" + L.z + "</code> · "
-      + Math.round(te.w) + " × " + Math.round(te.h) + " px";
+      + Math.round(te.w) + " × " + Math.round(te.h) + " " + t("Einheiten", "units");
   }
 
   /* ── Ziehen, Groesse, Einrasten ────────────────────────────────────────── */
   let zug = null;
   function setzeLage(key, x, y, ecke) {
-    const L = S.layout[key], te = TE[key], A = aufl();
+    const L = S.layout[key], te = TE[key], A = buehneMass();
     if (ecke) L.ecke = ecke;
     L.dx = klemm(dxAus(L.ecke, x, te.w, A.W), -4000, 4000);
     L.dy = klemm(dyAus(L.ecke, y, te.h, A.H), -4000, 4000);
     lageEins(key);
   }
   function rasteEin(x, y, w, h, frei) {
-    const A = aufl(), weite = 10 / Math.max(skala, 0.2) * 0.5;
+    const A = buehneMass(), weite = 10 / Math.max(skala, 0.2) * 0.5;
     let fx = null, fy = null;
     if (!V.einrasten || frei) return { x: x, y: y, fx: fx, fy: fy };
     const xs = [[0, null], [A.W - w, null], [(A.W - w) / 2, A.W / 2], [24, null], [A.W - w - 24, null]];
@@ -720,6 +742,20 @@
     for (const [z, linie] of xs) if (Math.abs(x - z) < weite) { x = z; fx = linie; break; }
     for (const [z, linie] of ys) if (Math.abs(y - z) < weite) { y = z; fy = linie; break; }
     return { x: Math.round(x), y: Math.round(y), fx: fx, fy: fy };
+  }
+  // Mit Raster wie "Layout bearbeiten" im Overlay (ab 0.3.5): eingerastet wird der Versatz
+  // zum Ankerpunkt in 20er-Schritten, bei senkrecht mittigen Ankern (lc/cc/rc) die Oberkante.
+  // So steht ein mittig verankerter Baustein mit dx 0 genau in der Mitte.
+  const RASTER = 20;
+  const rasten = (v) => Math.round(v / RASTER) * RASTER;
+  function rasterLage(key, x, y) {
+    const L = S.layout[key], te = TE[key], A = buehneMass();
+    const ecke = V.autoAnker ? eckeNah(x, y, te.w, te.h, A.W, A.H) : L.ecke;
+    const mitte = ecke === "lc" || ecke === "cc" || ecke === "rc";
+    L.ecke = ecke;
+    L.dx = klemm(rasten(dxAus(ecke, x, te.w, A.W)), -4000, 4000);
+    L.dy = klemm(mitte ? dyAus(ecke, rasten(y), te.h, A.H) : rasten(dyAus(ecke, y, te.h, A.H)), -4000, 4000);
+    lageEins(key);
   }
   function linien(fx, fy) {
     linieV.classList.toggle("an", fx != null);
@@ -744,16 +780,22 @@
     if (!zug) return;
     const ddx = (ev.clientX - zug.px) / skala, ddy = (ev.clientY - zug.py) / skala;
     if (Math.abs(ddx) + Math.abs(ddy) > 1) zug.bewegt = true;
-    const te = TE[zug.key], A = aufl();
+    const te = TE[zug.key], A = buehneMass(), mitRaster = V.raster && !ev.altKey;
     if (zug.art === "lage") {
       let nx = klemm(zug.x + ddx, -te.w * 0.5, A.W - te.w * 0.5), ny = klemm(zug.y + ddy, -te.h * 0.5, A.H - te.h * 0.5);
-      const r = rasteEin(nx, ny, te.w, te.h, ev.altKey);
-      linien(r.fx, r.fy);
-      const ecke = V.autoAnker ? eckeNah(r.x, r.y, te.w, te.h, A.W, A.H) : null;
-      setzeLage(zug.key, r.x, r.y, ecke);
+      if (mitRaster) {
+        linien(null, null);
+        rasterLage(zug.key, nx, ny);
+      } else {
+        const r = rasteEin(nx, ny, te.w, te.h, ev.altKey);
+        linien(r.fx, r.fy);
+        const ecke = V.autoAnker ? eckeNah(r.x, r.y, te.w, te.h, A.W, A.H) : null;
+        setzeLage(zug.key, r.x, r.y, ecke);
+      }
     } else {
-      // Groesse: die obere linke Ecke bleibt, wo sie ist
-      const g = rund(klemm(zug.g * (zug.w + ddx) / zug.w, 0.5, 2), 2);
+      // Groesse: die obere linke Ecke bleibt, wo sie ist. Mit Raster in 5-%-Schritten.
+      const roh = klemm(zug.g * (zug.w + ddx) / zug.w, 0.5, 2);
+      const g = mitRaster ? Math.round(roh * 20) / 20 : rund(roh, 2);
       S.layout[zug.key].groesse = g;
       lageEins(zug.key);
       setzeLage(zug.key, zug.x, zug.y);
@@ -1193,7 +1235,7 @@
       box.append(rg, rz);
       const reihe = el("div", "bb-reihe");
       reihe.append(
-        knopf(t("Mittig ausrichten", "Centre horizontally"), "", () => { const te = TE[key], A = aufl(); setzeLage(key, Math.round((A.W - te.w) / 2), te.y, V.autoAnker ? eckeNah((A.W - te.w) / 2, te.y, te.w, te.h, A.W, A.H) : null); merke(); layoutPanel(); zeigeInfo(); }),
+        knopf(t("Mittig ausrichten", "Centre horizontally"), "", () => { const te = TE[key], A = buehneMass(); setzeLage(key, Math.round((A.W - te.w) / 2), te.y, V.autoAnker ? eckeNah((A.W - te.w) / 2, te.y, te.w, te.h, A.W, A.H) : null); merke(); layoutPanel(); zeigeInfo(); }),
         knopf(t("Zurücksetzen", "Reset"), "", () => { S.layout[key] = klon(STANDARD[key]); lageEins(key); merke(); layoutPanel(); zeigeInfo(); })
       );
       box.append(reihe);

@@ -29,7 +29,7 @@
 <meta name="twitter:card" content="summary_large_image">
 
 <link rel="preload" href="../assets/fonts/Teko.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/css/site.css?v=32">
+<link rel="stylesheet" href="../assets/css/site.css?v=33">
 <script>
 // Vor dem ersten Anstrich: .js schaltet die Einblend-Animationen frei, und wer
 // die Seite in der falschen Sprache aufruft, wird gleich hier umgeleitet - so
@@ -82,7 +82,7 @@ document.documentElement.className += " js";
         <button class="gruppe-knopf" type="button" aria-expanded="false" aria-controls="g-werkzeuge">Tools
           <svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
         <div class="gruppe-panel" id="g-werkzeuge">
-          <a href="regie.html"><b>Control <span class="etikett">New</span></b><small>Control cut-ins, camera and OBS, from your phone too</small></a>
+          <a href="regie.html"><b>Control</b><small>Control cut-ins, camera and OBS, from your phone too</small></a>
           <a href="obs.html"><b>Recording & stream</b><small>Own window, window capture, colour key</small></a>
           <a href="builder.html"><b>Design Builder</b><small>Put colours, fonts and positions together in the browser</small></a>
           <a href="leaks.html"><b>Leaks</b><small>What is being built right now</small></a>
@@ -98,7 +98,7 @@ document.documentElement.className += " js";
         </div>
       </div>
       <span class="menu-rechts">
-        <a class="stand" href="versionen.html" title="Current version: what's new">v0.3.4</a>
+        <a class="stand" href="versionen.html" title="Current version: what's new">v0.3.5</a>
         <a class="sprachwahl" href="../technik.html" id="sprachwahl"
            title="Auf Deutsch wechseln" lang="de">DE</a>
         <a class="btn btn-sm" href="https://github.com/KERSEX/KERS_Overlay/releases/latest/download/KERS_Subsystems.exe">Download</a>
@@ -131,7 +131,7 @@ document.documentElement.className += " js";
     <h2>Architecture</h2>
     <div class="tech">
       <div class="tech-flow">
-        <div class="node"><b>F1 26</b><span>UDP · port 20777</span></div>
+        <div class="node"><b>F1 26</b><span>UDP · port 20777, changeable</span></div>
         <div class="arrow" aria-hidden="true"></div>
         <div class="node"><b>KERS_Subsystems.exe</b><span>server and HUD in one process · port 5100</span></div>
         <div class="arrow" aria-hidden="true"></div>
@@ -155,6 +155,7 @@ document.documentElement.className += " js";
           <div><dt>Game</dt><dd>F1 26, UDP format “2026”. Older titles send a different format and are not read.</dd></div>
           <div><dt>Program</dt><dd>One EXE of about <span data-gen="groesse">56</span>&nbsp;MB, C++20 and Qt&nbsp;6, statically linked. No Python, no Chromium, no DLLs alongside. Server and HUD run in the same process.</dd></div>
           <div><dt>Rendering</dt><dd>The QML scene, straight from the EXE. The renderer choice from 0.2.x is gone.</dd></div>
+          <div><dt>Resolution</dt><dd>Since 0.3.5 a stage 1440 units tall that is scaled to the window: 1080p, 1440p and 4K show the same picture, with 1440p as the reference. At 21:9 the stage gets wider instead of everything getting smaller. At 4K with 100&nbsp;% Windows scaling, logos, track map and VirtualCam get a little softer; at 150&nbsp;% everything is sharp.</dd></div>
           <div><dt>Render rate</dt><dd>10 to 120&nbsp;Hz. The game sends at most 60 packets/s; above that only the smooth counters run more fluidly.</dd></div>
           <div><dt>VirtualCam</dt><dd>Its own small 3D renderer on top of Qt Quick (QRhi, Direct3D&nbsp;11 on Windows): one mesh for the track, one for the car, drawn for the whole field in a single go. Deliberately not Qt Quick 3D, because that is only available under the GPLv3. It renders at the monitor’s refresh rate; the frame rate can be capped.</dd></div>
         </dl>
@@ -164,7 +165,8 @@ document.documentElement.className += " js";
       <h3 class="block-titel">Network &amp; access</h3>
       <div class="block-inhalt">
         <dl class="specs">
-          <div><dt>Ports</dt><dd><code>5100</code> web interface · <code>20777</code> telemetry</dd></div>
+          <div><dt>Ports</dt><dd><code>5100</code> web interface · <code>20777</code> telemetry. Since 0.3.5 you change the UDP port in <code>/settings</code> under <em>UDP</em> or in the <em>UDP receive</em> module on the control page, without a restart.</dd></div>
+          <div id="udp"><dt>Forwarding</dt><dd>KERS takes the UDP port for itself. If other programs should get the game data, such as NXT Client or SimHub, add a forward with <em>+</em> in the same place (up to eight): enter the other program's port and pick <em>PC</em> (programs on this PC) or <em>Network</em> (broadcast to every device on your home network, about 3&nbsp;Mbit/s, noticeable on Wi-Fi; VPNs such as Radmin or Hamachi are left out). Every program needs a port of its own. The packets go on unchanged, and the setup is saved in <code>data\udp.json</code>.</dd></div>
           <div><dt>Access</dt><dd>Only this PC gets to the control page, settings and camera keys as it is. Every other device enters the 6-digit code from the control panel once; devices and IPs can be blocked, and five failed attempts mean a 60&nbsp;s pause. Other websites in this PC's browser can't reach the server.</dd></div>
           <div><dt>Interface</dt><dd><code>/api/live</code> also delivers height and heading per driver (<code>pos_y</code>, <code>heading</code>), positions to the centimetre and, with <code>session.motion_t</code>, when the motion packet arrived. That is what the VirtualCam works from.</dd></div>
         </dl>
@@ -195,14 +197,22 @@ document.documentElement.className += " js";
             <summary>Nothing arrives.</summary>
             <p>The status line on the control panel shows separately whether the server runs and whether
                UDP packets arrive. If the game sends a format other than 2026, packets do arrive but are
-               not read. When testing, only <em>one</em> source may send to port 20777, either the game
-               or a test sender, otherwise the data mixes.</p>
+               not read. If the game uses a different port than KERS (<code>/settings</code> › <em>UDP</em>),
+               nothing arrives at all. When testing, only <em>one</em> source may send to the UDP port, either
+               the game or a test sender, otherwise the data mixes.</p>
           </details>
           <details>
             <summary>The control panel says “port in use”.</summary>
-            <p>Something is already running on 5100 or 20777, usually an old 0.2.x or a second
-               KERS. The server takes the UDP port for itself, so two programs never split the game's
-               packets between them. Close the other program, then press <b>Start Server</b>.</p>
+            <p>Something is already running on 5100 or the UDP port (20777 by default), usually an old
+               0.2.x or a second KERS. The server takes the UDP port for itself, so two programs never split
+               the game's packets between them. Close the other program, then press <b>Start Server</b>.</p>
+          </details>
+          <details>
+            <summary>SimHub or another program no longer gets any data.</summary>
+            <p>Only one program can listen on the UDP port, and that is KERS. So the others still get the
+               game data, KERS passes it on: in <code>/settings</code> under <em>UDP</em>, add a forward with
+               <em>+</em>, enter the other program's port and pick <em>PC</em> or <em>Network</em>. Every
+               program needs a port of its own, not the one KERS listens on. <a href="#udp">More on forwarding</a></p>
           </details>
           <details>
             <summary>My phone can't reach the control page.</summary>
@@ -256,11 +266,20 @@ document.documentElement.className += " js";
           </details>
           <details>
             <summary>OBS can't find the window.</summary>
-            <p>You are looking for <code>[KERS_Subsystems]: KERS OBS</code>, not the HUD window. If you
-               do want to capture the HUD itself: <em>make findable in OBS</em> on the control panel is on
-               out of the box since 0.3.4. If it is off, the HUD runs as a tool window, and those are
-               exactly what OBS drops from its list. The price of being findable is an entry in the taskbar,
-               because both hang on the same property. A setting saved earlier stays as it was.</p>
+            <p>You are looking for <code>[KERS_Subsystems]: KERS OBS</code>, not the HUD window. OBS always
+               finds that one as soon as the <em>dedicated OBS window</em> is on in the control panel. If you
+               do want to capture the HUD itself: <em>make HUD window findable for OBS</em> is on out of the
+               box since 0.3.4. If it is off, the HUD runs as a tool window, and those are exactly what OBS
+               drops from its list. The price of being findable is an entry in the taskbar. In a window
+               capture the HUD window also tends to freeze on a still frame; the dedicated OBS window is
+               the safe choice.</p>
+          </details>
+          <details>
+            <summary>At 1080p the HUD is smaller than it used to be.</summary>
+            <p>Intended since 0.3.5: the HUD works on a stage 1440 units tall and looks the same at every
+               resolution. Up to 0.3.4 everything was a third larger at 1080p, and the battle boxes ran into
+               the VirtualCam and the standings. If a module is too small for you, drag its corners under
+               <em>Edit layout</em> or set its <em>size</em> in the broadcast picture.</p>
           </details>
         </div>
       </div>
@@ -314,7 +333,7 @@ document.documentElement.className += " js";
       <div>
         <a class="foot-brand" href="index.html"><img src="../assets/img/logo.png" alt="" width="24" height="24"> KERS Subsystems</a>
         <p class="foot-text">Telemetry overlay for F1 26. Free, open source, built together with the community on Discord.</p>
-        <a class="stand foot-stand" href="versionen.html">Version v0.3.4</a>
+        <a class="stand foot-stand" href="versionen.html">Version v0.3.5</a>
       </div>
       <div>
         <h4>Overlay</h4>
@@ -355,6 +374,6 @@ document.documentElement.className += " js";
   </div>
 </footer>
 
-<script src="../assets/js/site.js?v=32"></script>
+<script src="../assets/js/site.js?v=33"></script>
 </body>
 </html>
